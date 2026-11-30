@@ -1039,6 +1039,57 @@
     });
   }
 
+  // Enlaces de cobro reales (pega aquí tus links de Hotmart o Mercado Pago en cuanto los tengas)
+  const CHECKOUT_LINKS = {
+    esencial: '',
+    completa: ''
+  };
+
+  function isInAppBrowser() {
+    const ua = navigator.userAgent || '';
+    return /Instagram|FBAN|FBAV|TikTok|Bytedance|musical_ly|Line\/|WhatsApp/i.test(ua);
+  }
+
+  function handleCheckoutClick(tier) {
+    const url = CHECKOUT_LINKS[tier];
+    if (url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    const waitlistBox = document.querySelector('.waitlist-box');
+    if (waitlistBox) {
+      waitlistBox.hidden = false;
+      waitlistBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (state.interest) {
+      state.interest.tier = tier === 'esencial' ? 'Esencial $99' : 'Completa $199';
+      saveState();
+      syncFeedbackInputs();
+    }
+    showToast('Déjanos tu correo o WhatsApp abajo para enviarte el enlace directo de pago');
+  }
+
+  const btnBuyEsencial = document.getElementById('btn-buy-esencial');
+  const btnBuyCompleta = document.getElementById('btn-buy-completa');
+  if (btnBuyEsencial) btnBuyEsencial.addEventListener('click', () => handleCheckoutClick('esencial'));
+  if (btnBuyCompleta) btnBuyCompleta.addEventListener('click', () => handleCheckoutClick('completa'));
+
+  // Mostrar formulario de pruebas familiares solo si viene ?beta=1 o ?prueba=1
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const betaMode = params.get('beta') === '1' || params.get('prueba') === '1';
+    const secOpinion = document.getElementById('sec-opinion');
+    if (secOpinion) secOpinion.hidden = !betaMode;
+  } catch (e) {
+    // Ignorar
+  }
+
+  // Aviso amable si se abre desde navegador interno de Instagram / TikTok
+  const safariBanner = document.getElementById('inapp-safari-banner');
+  if (safariBanner && isInAppBrowser()) {
+    safariBanner.hidden = false;
+  }
+
   // Inicialización
   refreshIntroButtons();
   showView('intro');

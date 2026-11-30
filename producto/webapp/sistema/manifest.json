@@ -1,0 +1,16 @@
+{
+  "name": "VIDA EN ORDEN — App de 30 Días",
+  "short_name": "VIDA EN ORDEN",
+  "description": "App interactiva de 30 días (10 min/día): Hoja SOS, Descarga Mental, Día Base, Triple Ancla y Regla 3-2-1.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#4A5D4E",
+  "icons": [
+    {
+      "src": "../../../m/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

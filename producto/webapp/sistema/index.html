@@ -5,14 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sistema de 30 Días — VIDA EN ORDEN</title>
   <meta name="description" content="App interactiva de 30 días de VIDA EN ORDEN: 10 minutos al día, Hoja SOS, Descarga Mental, Día Base, Triple Ancla, Regla 3-2-1 y comparativa Día 1 vs. Día 30." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="App Interactiva de 30 Días — VIDA EN ORDEN" />
+  <meta property="og:description" content="Prueba gratis el Día 1 sin crear cuenta: 10 minutos al día para bajar el ruido mental, ordenar tu semana y controlar tus gastos en pesos." />
+  <meta property="og:image" content="https://karocris-design.github.io/vida-en-orden/marketing/carruseles/output/01-dia-base/slide-01.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="VIDA EN ORDEN" />
   <meta name="theme-color" content="#FAF7F2" />
+  <link rel="apple-touch-icon" href="../../../m/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
+  <div id="inapp-safari-banner" hidden style="background:#FFF4E5; color:#663C00; border-bottom:1px solid #F0D5A8; padding:10px 14px; font-size:0.84rem; text-align:center; line-height:1.4;">
+    <strong>Tip para iPhone/Instagram:</strong> Para no perder tu avance ni tu clave, toca los 3 puntos (⋯) arriba y elige <strong>«Abrir en Safari»</strong>.
+  </div>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="../index.html">
@@ -75,10 +85,12 @@
           <div class="invest-box">
             <strong>Edición Esencial · $99 MXN</strong>
             <p><strong>App de Arranque en tu celular:</strong> Fase 1 interactiva (Días 1–7) + Botón SOS con temporizador 4-2-6 + Descarga Mental + <strong>Cuaderno de Trabajo PDF incluido</strong> (Digital e Impresión).</p>
+            <button type="button" class="btn btn-secondary btn-sm btn-full js-buy-esencial" style="margin-top:8px;">Obtener Esencial ($99 MXN)</button>
           </div>
           <div class="invest-box invest-featured">
             <strong>Edición Completa · $199 MXN (menos de $7 pesos por día)</strong>
             <p><strong>App Completa de 30 Días en tu celular:</strong> las 4 Fases (30 retos con ejemplos en pesos y Plan B), Hoja SOS, Día Base, Triple Ancla, Registro de Gastos 3-2-1 y Gráfica Día 1 vs. Día 30 + <strong>Cuaderno PDF + Bono Cuaderno Diario imprimible (30 hojas)</strong>.</p>
+            <button type="button" class="btn btn-accent btn-sm btn-full js-buy-completa" style="margin-top:8px;">Obtener Completa ($199 MXN) →</button>
           </div>
         </div>
         <div class="btn-row">
@@ -292,14 +304,14 @@
               </div>
               <div class="field">
                 <label for="exp-amount">Monto ($ MXN)</label>
-                <input id="exp-amount" type="number" step="0.5" min="0.5" class="input" required placeholder="Ej. 85" />
+                <input id="exp-amount" type="number" step="0.01" min="0.01" inputmode="decimal" class="input" required placeholder="Ej. 49.90" />
               </div>
               <div class="cat-row" id="exp-cat-row" role="radiogroup" aria-label="Categoría Regla 3-2-1">
                 <button type="button" class="cat-btn active" data-cat="N">3 · Necesario</button>
                 <button type="button" class="cat-btn" data-cat="U">2 · Útil</button>
                 <button type="button" class="cat-btn" data-cat="I">1 · Impulso</button>
               </div>
-              <button type="button" id="btn-add-expense" class="btn btn-primary btn-full">Agregar gasto</button>
+              <button type="submit" id="btn-add-expense" class="btn btn-primary btn-full">Agregar gasto</button>
             </form>
 
             <div class="exp-summary">
@@ -331,6 +343,7 @@
           <p id="plan-desc" class="copy"></p>
           <div class="btn-row">
             <button type="button" id="btn-manage-key" class="btn btn-primary btn-sm">Ingresar o cambiar clave</button>
+            <button type="button" id="btn-copy-access-link" class="btn btn-secondary btn-sm" hidden>Guardar mi enlace de acceso</button>
             <a href="../index.html" class="btn btn-secondary btn-sm">Ir al Test V.I.D.A.</a>
           </div>
         </article>
@@ -340,6 +353,9 @@
           <p class="eyebrow">Cierre del sistema · Día 1 vs. Día 30</p>
           <h2 class="section-title">Comparativa de tu transformación</h2>
           <p class="copy">Compara cómo empezaste (se importa automático si hiciste el Test V.I.D.A. aquí) contra cómo terminas en el Día 30.</p>
+          <div class="btn-row" style="margin-bottom: 12px;">
+            <button type="button" id="btn-reimport-test" class="btn btn-secondary btn-sm">Traer mi resultado del Test V.I.D.A.</button>
+          </div>
 
           <div style="display:flex; flex-direction:column; align-items:center; margin-bottom: 16px;">
             <svg id="compare-radar" viewBox="-40 0 420 340" style="width:100%; max-width:320px; height:auto;" role="img" aria-label="Comparativa Día 1 vs Día 30"></svg>
@@ -365,13 +381,17 @@
         <article class="card">
           <p class="eyebrow">Respaldo sin cuentas ($0)</p>
           <h2 class="section-title">Guarda o mueve tu progreso</h2>
-          <p class="copy">Tus avances viven en este dispositivo. Si cambias de celular, exporta tu respaldo y cárgalo en tu nuevo equipo.</p>
+          <p class="copy">Tus avances viven en este dispositivo. Si cambias de celular, exporta o copia tu respaldo y pégalo en tu equipo nuevo.</p>
           <div class="btn-row">
             <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm">Descargar respaldo (.json)</button>
             <button type="button" id="btn-copy-backup" class="btn btn-secondary btn-sm">Copiar código</button>
-            <label class="btn btn-ghost btn-sm" for="input-import-json" style="cursor:pointer;">Importar respaldo</label>
+            <button type="button" id="btn-paste-backup" class="btn btn-secondary btn-sm">Pegar código</button>
+            <label class="btn btn-ghost btn-sm" for="input-import-json" style="cursor:pointer;">Importar archivo</label>
             <input id="input-import-json" type="file" accept=".json,application/json" hidden />
           </div>
+          <p class="copy-sm" style="margin-top: 10px; opacity: 0.85;">
+            <strong>Tip iPhone:</strong> abre en Safari → toca Compartir → <strong>«Agregar a pantalla de inicio»</strong> para proteger tu avance contra limpiezas automáticas.
+          </p>
         </article>
       </section>
     </main>
@@ -425,6 +445,6 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

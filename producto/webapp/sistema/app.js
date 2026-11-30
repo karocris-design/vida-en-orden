@@ -3,10 +3,22 @@
   const TEST_STORAGE_KEY = 'vida_en_orden_test_v1';
   const CONTENT_URL = '../../sistema-30-dias/contenido.json';
 
+  // Claves activas no adivinables (puedes rotarlas cuando quieras y pegarlas en Hotmart / Mercado Pago)
   const ACCESS_KEYS = {
-    esencial: ['ESENCIAL-2026', 'VIDA-ESENCIAL', 'ORDEN99', 'ESENCIAL99'],
-    completa: ['COMPLETA-2026', 'VIDA-COMPLETA', 'ORDEN199', 'VIDA30', 'COMPLETA199']
+    esencial: ['VOE-7492-MX', 'VOE-3185-MX'],
+    completa: ['VOC-8641-MX', 'VOC-5297-MX']
   };
+
+  // Enlaces de cobro reales (pega aquí tus links de Hotmart o Mercado Pago en cuanto los tengas)
+  const CHECKOUT_LINKS = {
+    esencial: '',
+    completa: ''
+  };
+
+  function isInAppBrowser() {
+    const ua = navigator.userAgent || '';
+    return /Instagram|FBAN|FBAV|TikTok|Bytedance|musical_ly|Line\/|WhatsApp/i.test(ua);
+  }
 
   const DIMS = [
     { id: 'mente', name: 'Mente', color: '#4A5D4E' },
@@ -46,6 +58,7 @@
     const d1 = importDay1FromTest();
     return {
       tier: 'demo', // 'demo' | 'esencial' | 'completa'
+      lastKey: '',
       seenWelcome: false,
       activeWeek: 1,
       selectedDay: 1,
@@ -168,14 +181,19 @@
       const params = new URLSearchParams(window.location.search);
       const urlKey = params.get('clave') || params.get('key');
       if (urlKey) {
-        const tier = resolveKey(urlKey);
+        const clean = String(urlKey).trim().toUpperCase().replace(/\s+/g, '');
+        const tier = resolveKey(clean);
         if (tier) {
           state.tier = tier;
+          state.lastKey = clean;
           saveState();
-          params.delete('clave');
-          params.delete('key');
-          const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
-          history.replaceState(null, '', cleanUrl);
+          // En navegador interno (Instagram/TikTok) NO borramos ?clave= para que "Abrir en Safari" conserve el acceso
+          if (!isInAppBrowser()) {
+            params.delete('clave');
+            params.delete('key');
+            const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+            history.replaceState(null, '', cleanUrl);
+          }
           showToast(tier === 'completa' ? '✓ Edición Completa (30 Días) activada' : '✓ Edición Esencial (Semana 1 + SOS) activada');
         }
       }
@@ -184,11 +202,32 @@
     }
   }
 
+  function handleCheckout(tier) {
+    const url = CHECKOUT_LINKS[tier];
+    if (url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    renderWelcome();
+    setWelcomeVisible(true);
+    setTimeout(() => {
+      const card = document.getElementById('welcome-invest-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 80);
+    showToast(
+      tier === 'esencial'
+        ? 'Enlace de pago Esencial ($99) pendiente de conectar — escríbenos a contacto.vidaenorden@gmail.com'
+        : 'Enlace de pago Completa ($199) pendiente de conectar — escríbenos a contacto.vidaenorden@gmail.com'
+    );
+  }
+
   // Lock card reusable
   function buildLockHtml(title, desc, requiredTier) {
     const badge = requiredTier === 'esencial'
-      ? 'Disponible desde Edición Esencial ($99 MXN)'
-      : 'Exclusivo de Edición Completa ($199 MXN)';
+      ? 'Disponible desde Edición Esencial ($99 MXN · Pago único)'
+      : 'Exclusivo de Edición Completa ($199 MXN · Pago único)';
+    const buyClass = requiredTier === 'esencial' ? 'js-buy-esencial' : 'js-buy-completa';
+    const buyLabel = requiredTier === 'esencial' ? 'Obtener Esencial ($99)' : 'Obtener Completa ($199)';
     return `
       <div class="lock-card">
         <div class="lock-icon">🔒</div>
@@ -196,8 +235,9 @@
         <h3>${esc(title)}</h3>
         <p>${esc(desc)}</p>
         <div class="btn-row" style="justify-content: center;">
-          <button type="button" class="btn btn-primary js-open-modal">Ingresar clave de acceso</button>
-          <a href="../index.html#bridge-heading" class="btn btn-secondary">Ver ediciones ($99 / $199)</a>
+          <button type="button" class="btn btn-accent ${buyClass}">${buyLabel}</button>
+          <button type="button" class="btn btn-primary js-open-modal">Ya tengo clave</button>
+          <button type="button" class="btn btn-secondary js-open-welcome">Ver 4 Fases</button>
         </div>
       </div>
     `;
@@ -227,23 +267,40 @@
     if (e.target === modal) closeAccessModal();
   });
 
-  document.getElementById('btn-submit-key').addEventListener('click', () => {
-    const tier = resolveKey(keyInput.value);
+  function submitAccessKey() {
+    const clean = String(keyInput.value || '').trim().toUpperCase().replace(/\s+/g, '');
+    const tier = resolveKey(clean);
     if (!tier) {
-      keyError.textContent = 'Clave no reconocida. Revisa el código de tu compra (ej. ESENCIAL-2026 o COMPLETA-2026).';
+      keyError.textContent = 'Clave no reconocida. Revisa el correo o comprobante de tu compra.';
       keyError.hidden = false;
       return;
     }
     state.tier = tier;
+    state.lastKey = clean;
     saveState();
     closeAccessModal();
     renderAll();
     showToast(tier === 'completa' ? '🎉 Edición Completa activada (30 días)' : '✓ Edición Esencial activada (Semana 1 + SOS)');
+  }
+
+  document.getElementById('btn-submit-key').addEventListener('click', submitAccessKey);
+  keyInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submitAccessKey();
+    }
   });
 
   document.addEventListener('click', e => {
     if (e.target.closest('.js-open-modal')) {
       openAccessModal();
+    } else if (e.target.closest('.js-open-welcome')) {
+      renderWelcome();
+      setWelcomeVisible(true);
+    } else if (e.target.closest('.js-buy-esencial')) {
+      handleCheckout('esencial');
+    } else if (e.target.closest('.js-buy-completa')) {
+      handleCheckout('completa');
     }
   });
 
@@ -374,6 +431,11 @@
       planH.textContent = 'Modo Muestra (Día 1 gratis)';
       planD.textContent = 'Estás explorando el Día 1 de muestra. Activa tu clave de Edición Esencial ($99) o Edición Completa ($199) para abrir tu sistema.';
     }
+
+    const copyAccessBtn = document.getElementById('btn-copy-access-link');
+    if (copyAccessBtn) {
+      copyAccessBtn.hidden = state.tier === 'demo';
+    }
   }
 
   // TAB 1: 30 DÍAS
@@ -394,11 +456,19 @@
   }
 
   function computeStreak() {
+    let lastDone = 0;
+    for (let i = 30; i >= 1; i--) {
+      if (state.days[String(i)] && state.days[String(i)].done) {
+        lastDone = i;
+        break;
+      }
+    }
+    if (!lastDone) return 0;
     let streak = 0;
-    for (let i = 1; i <= 30; i++) {
+    for (let i = lastDone; i >= 1; i--) {
       if (state.days[String(i)] && state.days[String(i)].done) {
         streak++;
-      } else if (streak > 0) {
+      } else {
         break;
       }
     }
@@ -412,7 +482,8 @@
     const pct = Math.round((doneCount / 30) * 100);
     document.getElementById('progress-label').textContent = `${doneCount} de 30 días completados (${pct}%)`;
     document.getElementById('overall-progress-fill').style.width = `${pct}%`;
-    document.getElementById('streak-pill').textContent = `Racha: ${computeStreak()} días`;
+    const st = computeStreak();
+    document.getElementById('streak-pill').textContent = `Racha: ${st} ${st === 1 ? 'día' : 'días'}`;
 
     // Tabs de semanas
     const wWrap = document.getElementById('week-tabs');
@@ -871,7 +942,7 @@
     document.querySelectorAll('#exp-cat-row .cat-btn').forEach(b => b.classList.toggle('active', b === btn));
   });
 
-  document.getElementById('btn-add-expense').addEventListener('click', () => {
+  function addExpenseFromForm() {
     const descEl = document.getElementById('exp-desc');
     const amtEl = document.getElementById('exp-amount');
     const desc = descEl.value.trim();
@@ -892,10 +963,20 @@
     amtEl.value = '';
     renderDineroTab();
     showToast('Gasto registrado');
+  }
+
+  document.getElementById('expense-form').addEventListener('submit', e => {
+    e.preventDefault();
+    addExpenseFromForm();
   });
 
   function fmtMoney(n) {
-    return '$' + Number(n || 0).toLocaleString('es-MX', { maximumFractionDigits: 0 });
+    const num = Number(n || 0);
+    const hasCents = Math.abs(num % 1) > 0.001;
+    return '$' + num.toLocaleString('es-MX', {
+      minimumFractionDigits: hasCents ? 2 : 0,
+      maximumFractionDigits: 2
+    });
   }
 
   function renderDineroTab() {
@@ -927,13 +1008,13 @@
 
     const impPct = total > 0 ? Math.round((sums.I / total) * 100) : 0;
     document.getElementById('exp-total-line').textContent = total > 0
-      ? `Total registrado: ${fmtMoney(total)} MXN · Impulso representa ${impPct}%`
+      ? `Total registrado (${state.expenses.length}): ${fmtMoney(total)} MXN · Impulso representa ${impPct}%`
       : 'Aún no registras gastos. Empieza anotando 1 gasto hoy.';
 
     const listEl = document.getElementById('expense-list');
     listEl.innerHTML = '';
     const catNames = { N: 'Necesario', U: 'Útil', I: 'Impulso' };
-    state.expenses.slice(0, 40).forEach(item => {
+    state.expenses.forEach(item => {
       const row = document.createElement('div');
       row.className = 'exp-item';
       row.innerHTML = `
@@ -1061,7 +1142,39 @@
     renderCompareRadar();
   }
 
-  // Respaldo JSON
+  // Guardar enlace directo de acceso para Safari / nuevo celular (C5)
+  const btnCopyAccess = document.getElementById('btn-copy-access-link');
+  if (btnCopyAccess) {
+    btnCopyAccess.addEventListener('click', async () => {
+      const keyToUse = state.lastKey || (state.tier === 'completa' ? ACCESS_KEYS.completa[0] : ACCESS_KEYS.esencial[0]);
+      const accessUrl = `${window.location.origin}${window.location.pathname}?clave=${encodeURIComponent(keyToUse)}`;
+      try {
+        await navigator.clipboard.writeText(accessUrl);
+        showToast('✓ Enlace de acceso copiado (pégalo en Notas o Safari)');
+      } catch (e) {
+        window.prompt('Copia y guarda tu enlace de acceso:', accessUrl);
+      }
+    });
+  }
+
+  // Re-importar resultado del Test V.I.D.A. al Día 1 (H4)
+  const btnReimportTest = document.getElementById('btn-reimport-test');
+  if (btnReimportTest) {
+    btnReimportTest.addEventListener('click', () => {
+      const raw = localStorage.getItem(TEST_STORAGE_KEY);
+      if (!raw) {
+        showToast('Aún no hay un Test V.I.D.A. guardado en este navegador');
+        return;
+      }
+      const fresh = importDay1FromTest();
+      state.compare.day1 = { ...fresh };
+      saveState();
+      renderAvanceTab();
+      showToast('✓ Resultado del Test V.I.D.A. importado al Día 1');
+    });
+  }
+
+  // Respaldo JSON (archivo + copiar + pegar código en iPhone H7)
   document.getElementById('btn-export-json').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -1083,22 +1196,42 @@
     }
   });
 
+  function restoreBackupJson(rawText) {
+    try {
+      const imported = JSON.parse(String(rawText || '').trim());
+      if (!imported || typeof imported !== 'object') throw new Error('inválido');
+      state = { ...defaultState(), ...imported };
+      saveState();
+      renderAll();
+      showToast('✓ Progreso restaurado con éxito');
+    } catch (err) {
+      showToast('El código o archivo de respaldo no es válido');
+    }
+  }
+
+  const btnPasteBackup = document.getElementById('btn-paste-backup');
+  if (btnPasteBackup) {
+    btnPasteBackup.addEventListener('click', async () => {
+      let pasted = '';
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          pasted = await navigator.clipboard.readText();
+        }
+      } catch (e) {
+        pasted = '';
+      }
+      if (!pasted || !pasted.trim().startsWith('{')) {
+        pasted = window.prompt('Pega aquí el código de respaldo que copiaste:') || '';
+      }
+      if (pasted.trim()) restoreBackupJson(pasted);
+    });
+  }
+
   document.getElementById('input-import-json').addEventListener('change', e => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const imported = JSON.parse(String(reader.result));
-        if (!imported || typeof imported !== 'object') throw new Error('inválido');
-        state = { ...defaultState(), ...imported };
-        saveState();
-        renderAll();
-        showToast('✓ Progreso restaurado con éxito');
-      } catch (err) {
-        showToast('El archivo de respaldo no es válido');
-      }
-    };
+    reader.onload = () => restoreBackupJson(reader.result);
     reader.readAsText(file);
     e.target.value = '';
   });
@@ -1111,6 +1244,12 @@
     renderBaseTab();
     renderDineroTab();
     renderAvanceTab();
+  }
+
+  // Mostrar aviso de Safari si se abrió dentro de Instagram / TikTok (C5)
+  const safariBanner = document.getElementById('inapp-safari-banner');
+  if (safariBanner && isInAppBrowser()) {
+    safariBanner.hidden = false;
   }
 
   // Inicialización

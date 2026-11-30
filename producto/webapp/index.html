@@ -5,12 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Test V.I.D.A. — VIDA EN ORDEN | Menos ruido. Más vida.</title>
   <meta name="description" content="Evalúa en 3 minutos tus 5 dimensiones (Mente, Tiempo, Energía, Dinero y Hábitos) con el Test V.I.D.A. y recibe tu primera micro-acción de orden." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Test V.I.D.A. gratis — VIDA EN ORDEN" />
+  <meta property="og:description" content="Evalúa en 3 minutos tus 5 áreas clave (sin crear cuenta), mira tu gráfica y prueba el Día 1 de la App de 30 Días." />
+  <meta property="og:image" content="https://karocris-design.github.io/vida-en-orden/marketing/carruseles/output/01-dia-base/slide-01.png" />
+  <link rel="apple-touch-icon" href="../../m/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
+  <div id="inapp-safari-banner" hidden style="background:#FFF4E5; color:#663C00; border-bottom:1px solid #F0D5A8; padding:10px 14px; font-size:0.84rem; text-align:center; line-height:1.4;">
+    <strong>Tip para iPhone/Instagram:</strong> Para no perder tu resultado, toca los 3 puntos (⋯) arriba y elige <strong>«Abrir en Safari»</strong>.
+  </div>
   <div class="page-shell">
     <header class="top-bar" aria-label="Encabezado de marca">
       <button type="button" id="brand-home-btn" class="brand-mark" aria-label="Volver al inicio del Test V.I.D.A.">
@@ -87,7 +95,7 @@
         </div>
 
         <p class="privacy-note">
-          20 preguntas breves · Sin crear cuenta · Tus respuestas se guardan solo en este dispositivo.
+          20 preguntas breves · Sin crear cuenta · Tu resultado se guarda en tu celular (registramos datos anónimos para mejorar el Test).
         </p>
       </section>
 
@@ -170,7 +178,7 @@
             <a href="#sec-mapa" class="guide-pill">1. Tu mapa</a>
             <a href="#sec-diagnostico" class="guide-pill">2. Lo mejor y lo más bajo</a>
             <a href="#sec-tip" class="guide-pill">3. Tu tip de hoy</a>
-            <a href="#sec-opinion" class="guide-pill">4. Tu opinión</a>
+            <a href="#bridge-heading" class="guide-pill">4. App de 30 Días</a>
           </nav>
         </div>
 
@@ -187,10 +195,10 @@
 
         <!-- PASO 1: RESUMEN VISUAL: RADAR + BARRAS + EXPLICACIÓN GENERAL -->
         <section id="sec-mapa" class="paper-card chart-section" aria-label="Mapa de tus 5 dimensiones">
-          <p class="step-kicker">Bloque 1 de 4 · Tu mapa general</p>
+          <p class="step-kicker">Bloque 1 de 3 · Tu mapa general (toma captura o guarda abajo)</p>
           <div class="chart-grid">
             <div class="radar-wrap">
-              <svg id="radar-svg" viewBox="0 0 360 360" role="img" aria-label="Gráfica de las 5 dimensiones de VIDA EN ORDEN"></svg>
+              <svg id="radar-svg" viewBox="-40 0 440 360" role="img" aria-label="Gráfica de las 5 dimensiones de VIDA EN ORDEN"></svg>
               <div class="overall-score">
                 <span class="overall-label">Nivel de orden actual</span>
                 <strong id="overall-score-value">0.0 / 5.0</strong>
@@ -270,10 +278,10 @@
           </div>
         </section>
 
-        <!-- PASO 4: MODO PRUEBA FAMILIAR / BETA (ETAPA 1) -->
-        <section id="sec-opinion" class="paper-card feedback-card" aria-labelledby="feedback-heading">
-          <p class="step-kicker">Bloque 4 de 4 · Último paso: cuéntanos qué te pareció</p>
-          <details id="feedback-details" open>
+        <!-- PASO 4: MODO PRUEBA FAMILIAR / BETA (OCULTO EN PRODUCCIÓN; VISIBLE CON ?beta=1) -->
+        <section id="sec-opinion" class="paper-card feedback-card" hidden aria-labelledby="feedback-heading">
+          <p class="step-kicker">Modo prueba interna (?beta=1)</p>
+          <details id="feedback-details">
             <summary class="feedback-summary">
               <div>
                 <p class="eyebrow">Etapa 1 · Validación</p>
@@ -342,11 +350,17 @@
               <strong>Edición Esencial (App de Arranque + Cuaderno PDF)</strong>
               <span>App interactiva de Semana 1 (Días 1–7) + Botón SOS con temporizador 4-2-6 + Descarga Mental de 3 min + Cuaderno de Trabajo PDF incluido (Digital e Impresión)</span>
               <em>$99 MXN · Pago único · Garantía 7 días</em>
+              <button type="button" id="btn-buy-esencial" class="btn btn-secondary" style="margin-top:10px; width:100%;">
+                Obtener Esencial ($99 MXN)
+              </button>
             </div>
             <div class="format-box format-featured">
               <strong>Edición Completa (App 30 Días + Cuaderno + Bono Imprimible)</strong>
               <span>App completa de 30 días en tu celular (30 retos con ejemplos en pesos y Plan B + Hoja SOS + Día Base + Triple Ancla + Registro de Gastos 3-2-1 + Gráfica Día 1 vs. Día 30) + Cuaderno PDF + Bono Cuaderno Diario imprimible (30 hojas)</span>
               <em>$199 MXN · Pago único · Garantía 7 días</em>
+              <button type="button" id="btn-buy-completa" class="btn btn-accent" style="margin-top:10px; width:100%;">
+                Obtener Completa ($199 MXN) →
+              </button>
             </div>
           </div>
           <div class="feedback-actions" style="margin: 14px 0 12px;">
@@ -358,9 +372,9 @@
             Pruébalo antes de pagar: haz gratis tu Test V.I.D.A. y usa el Día 1 completo sin crear cuenta. Paga una sola vez solo si te sirve · 5/5 en claridad en pruebas iniciales con adultos.
           </p>
 
-          <div class="waitlist-box" aria-label="Avisarme cuando salga el programa">
-            <p class="waitlist-title">¿Te gustaría adquirirlo o que te avisemos en el lanzamiento?</p>
-            <p class="waitlist-sub">Elige la opción que te llama más la atención y déjanos tu correo o WhatsApp (opcional):</p>
+          <div class="waitlist-box" aria-label="Recibir enlace de compra o avisos">
+            <p class="waitlist-title">¿Prefieres recibir el enlace directo de pago por correo o WhatsApp?</p>
+            <p class="waitlist-sub">Elige tu edición y déjanos tu correo o WhatsApp (opcional):</p>
             <div class="waitlist-tiers" id="waitlist-tier-group" role="radiogroup" aria-label="Edición de interés">
               <button type="button" class="tier-pick" data-tier="Esencial $99">Esencial ($99 MXN)</button>
               <button type="button" class="tier-pick active" data-tier="Completa $199">Completa ($199 MXN)</button>
@@ -373,7 +387,7 @@
               placeholder="Tu correo o WhatsApp (opcional)"
             />
             <button type="button" id="btn-waitlist-submit" class="btn btn-primary btn-lg">
-              Quiero que me avisen cuando salga
+              Enviarme enlace de acceso
             </button>
             <p id="waitlist-status" class="feedback-status" hidden></p>
           </div>
@@ -381,7 +395,7 @@
 
         <div class="completion-end-note">
           <strong>✓ ¡Listo! Ya terminaste tu Test V.I.D.A.</strong>
-          <p>Tu resultado ya quedó guardado. Puedes explorar el Día 1 de la app gratis arriba o cerrar esta ventana con tranquilidad.</p>
+          <p>Tu resultado ya quedó guardado en este dispositivo. Puedes tomar captura, copiar tu resumen arriba o probar el Día 1 gratis.</p>
         </div>
       </section>
     </main>
@@ -396,6 +410,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>
