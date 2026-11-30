@@ -60,7 +60,126 @@ def icon_svg(name: str, size: int = 20) -> str:
     return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">{body}</svg>'
 
 
-def page_shell(page_num: int, running_section: str, body_html: str, extra_class: str = "", hide_chrome: bool = False) -> str:
+def diagram_vida_cycle_svg() -> str:
+    """Diagrama editorial 1: Ciclo visual del Método V.I.D.A."""
+    return """
+    <svg viewBox="0 0 620 92" width="100%" height="92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo del Método V.I.D.A.">
+      <rect x="4" y="10" width="132" height="72" rx="10" fill="#EEF3EE" stroke="#4A5D4E" stroke-width="1.5"/>
+      <circle cx="28" cy="34" r="13" fill="#4A5D4E"/>
+      <text x="28" y="39" text-anchor="middle" fill="#FAF7F2" font-size="13" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">V</text>
+      <text x="48" y="33" fill="#232320" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">VIDA</text>
+      <text x="48" y="48" fill="#5A5A54" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">Ves cómo llegas</text>
+      <text x="16" y="69" fill="#4A5D4E" font-size="9" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Bajar ruido mental</text>
+
+      <path d="M140 46 L156 46" stroke="#8A8A82" stroke-width="1.8" stroke-linecap="round"/>
+      <polygon points="155,42 162,46 155,50" fill="#8A8A82"/>
+
+      <rect x="165" y="10" width="132" height="72" rx="10" fill="#F1F4F0" stroke="#6E8572" stroke-width="1.5"/>
+      <circle cx="189" cy="34" r="13" fill="#6E8572"/>
+      <text x="189" y="39" text-anchor="middle" fill="#FAF7F2" font-size="13" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">I</text>
+      <text x="209" y="33" fill="#232320" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">INTENCIÓN</text>
+      <text x="209" y="48" fill="#5A5A54" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">Eliges 2-3 frentes</text>
+      <text x="177" y="69" fill="#6E8572" font-size="9" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Cuidar tu energía</text>
+
+      <path d="M301 46 L317 46" stroke="#8A8A82" stroke-width="1.8" stroke-linecap="round"/>
+      <polygon points="316,42 323,46 316,50" fill="#8A8A82"/>
+
+      <rect x="326" y="10" width="132" height="72" rx="10" fill="#FBF3EE" stroke="#C67D5B" stroke-width="1.5"/>
+      <circle cx="350" cy="34" r="13" fill="#C67D5B"/>
+      <text x="350" y="39" text-anchor="middle" fill="#FAF7F2" font-size="13" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">D</text>
+      <text x="370" y="33" fill="#232320" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">DIRECCIÓN</text>
+      <text x="370" y="48" fill="#5A5A54" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">TPU y Regla 3-2-1</text>
+      <text x="338" y="69" fill="#C67D5B" font-size="9" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Tiempo y dinero</text>
+
+      <path d="M462 46 L478 46" stroke="#8A8A82" stroke-width="1.8" stroke-linecap="round"/>
+      <polygon points="477,42 484,46 477,50" fill="#8A8A82"/>
+
+      <rect x="487" y="10" width="129" height="72" rx="10" fill="#EFF2F5" stroke="#5F6F7E" stroke-width="1.5"/>
+      <circle cx="511" cy="34" r="13" fill="#5F6F7E"/>
+      <text x="511" y="39" text-anchor="middle" fill="#FAF7F2" font-size="13" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">A</text>
+      <text x="531" y="33" fill="#232320" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">ACCIÓN</text>
+      <text x="531" y="48" fill="#5A5A54" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">10 min al día</text>
+      <text x="499" y="69" fill="#5F6F7E" font-size="9" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Triple Ancla</text>
+    </svg>
+    """
+
+
+def diagram_rule_321_svg() -> str:
+    """Diagrama editorial 2: Barra visual de referencia Regla 3-2-1 con ejemplo en MXN."""
+    return """
+    <svg viewBox="0 0 600 94" width="100%" height="94" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Referencia visual Regla 3-2-1">
+      <text x="0" y="14" fill="#5A5A54" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">REFERENCIA SEMANAL PRÁCTICA (EJEMPLO SOBRE $2,000 MXN DE GASTO SEMANAL)</text>
+      <rect x="0" y="24" width="360" height="32" rx="6" fill="#4A5D4E"/>
+      <text x="180" y="44" text-anchor="middle" fill="#FAF7F2" font-size="11.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">3 · Necesario (~60% · $1,200)</text>
+      <rect x="364" y="24" width="146" height="32" rx="6" fill="#9B7B54"/>
+      <text x="437" y="44" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">2 · Útil (~25% · $500)</text>
+      <rect x="514" y="24" width="86" height="32" rx="6" fill="#C67D5B"/>
+      <text x="557" y="44" text-anchor="middle" fill="#FAF7F2" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">1 · Imp. ≤15%</text>
+      <text x="0" y="74" fill="#4A5D4E" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">Despensa, transporte, servicios, salud</text>
+      <text x="364" y="74" fill="#7C5E3B" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">Trabajo, cuidado, ahorro</text>
+      <text x="514" y="74" fill="#B06A49" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">Tope ~$300</text>
+    </svg>
+    """
+
+
+def diagram_radar_pentagon_svg() -> str:
+    """Diagrama editorial 3: Pentágono imprimible para trazar Día 1 vs Día 30."""
+    return """
+    <svg viewBox="0 0 280 230" width="240" height="198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa pentágono de 5 dimensiones">
+      <g transform="translate(140,120)">
+        <polygon points="0,-80 76,-25 47,65 -47,65 -76,-25" fill="none" stroke="#D8D2C7" stroke-width="1.2"/>
+        <polygon points="0,-64 61,-20 38,52 -38,52 -61,-20" fill="none" stroke="#E4DFD6" stroke-width="1"/>
+        <polygon points="0,-48 46,-15 28,39 -28,39 -46,-15" fill="none" stroke="#E4DFD6" stroke-width="1"/>
+        <polygon points="0,-32 30,-10 19,26 -19,26 -30,-10" fill="none" stroke="#E4DFD6" stroke-width="1"/>
+        <polygon points="0,-16 15,-5 9,13 -9,13 -15,-5" fill="none" stroke="#ECE8E1" stroke-width="1"/>
+        <line x1="0" y1="0" x2="0" y2="-80" stroke="#D8D2C7" stroke-width="1"/>
+        <line x1="0" y1="0" x2="76" y2="-25" stroke="#D8D2C7" stroke-width="1"/>
+        <line x1="0" y1="0" x2="47" y2="65" stroke="#D8D2C7" stroke-width="1"/>
+        <line x1="0" y1="0" x2="-47" y2="65" stroke="#D8D2C7" stroke-width="1"/>
+        <line x1="0" y1="0" x2="-76" y2="-25" stroke="#D8D2C7" stroke-width="1"/>
+        <text x="0" y="-89" text-anchor="middle" fill="#4A5D4E" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Mente</text>
+        <text x="86" y="-22" text-anchor="start" fill="#C67D5B" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Tiempo</text>
+        <text x="54" y="80" text-anchor="start" fill="#6E8572" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Energía</text>
+        <text x="-54" y="80" text-anchor="end" fill="#9B7B54" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Dinero</text>
+        <text x="-86" y="-22" text-anchor="end" fill="#5F6F7E" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Hábitos</text>
+      </g>
+    </svg>
+    """
+
+
+def diagram_breath_426_svg() -> str:
+    """Diagrama editorial 4: Guía visual de respiración 4-2-6 (60 segundos) para la Hoja SOS."""
+    return """
+    <svg viewBox="0 0 600 72" width="100%" height="72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Respiración 4-2-6 en 60 segundos">
+      <rect x="0" y="8" width="175" height="54" rx="10" fill="#EEF3EE" stroke="#4A5D4E" stroke-width="1.4"/>
+      <text x="87" y="30" text-anchor="middle" fill="#4A5D4E" font-size="13" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">1. INHALA · 4 seg</text>
+      <text x="87" y="48" text-anchor="middle" fill="#5A5A54" font-size="10" font-family="Plus Jakarta Sans, sans-serif">Por la nariz, suave</text>
+
+      <path d="M181 35 L199 35" stroke="#8A8A82" stroke-width="1.8"/>
+      <polygon points="198,31 205,35 198,39" fill="#8A8A82"/>
+
+      <rect x="208" y="8" width="144" height="54" rx="10" fill="#FBF3EE" stroke="#C67D5B" stroke-width="1.4"/>
+      <text x="280" y="30" text-anchor="middle" fill="#C67D5B" font-size="13" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">2. RETÉN · 2 seg</text>
+      <text x="280" y="48" text-anchor="middle" fill="#5A5A54" font-size="10" font-family="Plus Jakarta Sans, sans-serif">Suelta los hombros</text>
+
+      <path d="M358 35 L376 35" stroke="#8A8A82" stroke-width="1.8"/>
+      <polygon points="375,31 382,35 375,39" fill="#8A8A82"/>
+
+      <rect x="385" y="8" width="215" height="54" rx="10" fill="#EFF2F5" stroke="#5F6F7E" stroke-width="1.4"/>
+      <text x="492" y="30" text-anchor="middle" fill="#5F6F7E" font-size="13" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">3. EXHALA · 6 seg (×5 ciclos)</text>
+      <text x="492" y="48" text-anchor="middle" fill="#5A5A54" font-size="10" font-family="Plus Jakarta Sans, sans-serif">Lento por la boca · Total: 60 seg</text>
+    </svg>
+    """
+
+
+def page_shell(
+    page_num: int,
+    running_section: str,
+    body_html: str,
+    extra_class: str = "",
+    hide_chrome: bool = False,
+    page_id: str = "",
+) -> str:
     header = "" if hide_chrome else f"""
       <header class="p-header">
         <span class="p-brand">VIDA EN ORDEN</span>
@@ -69,12 +188,13 @@ def page_shell(page_num: int, running_section: str, body_html: str, extra_class:
     """
     footer = "" if hide_chrome else f"""
       <footer class="p-footer">
-        <span>Sistema de 30 Días · Menos ruido. Más vida.</span>
+        <span>App de 30 Días + Cuaderno de Trabajo · Menos ruido. Más vida.</span>
         <span class="p-num">{page_num:02d}</span>
       </footer>
     """
+    id_attr = f' id="{esc(page_id)}"' if page_id else ""
     return f"""
-    <section class="page {extra_class}" data-page="{page_num}">
+    <section class="page {extra_class}"{id_attr} data-page="{page_num}">
       {header}
       <div class="p-body">{body_html}</div>
       {footer}
@@ -82,8 +202,8 @@ def page_shell(page_num: int, running_section: str, body_html: str, extra_class:
     """
 
 
-def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
-    """Construye las 87 páginas en orden exacto y devuelve (lista_html_paginas, mapa_indice)."""
+def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tuple[int, str, int]]]:
+    """Construye el Cuaderno de Trabajo principal (denso, sin hojas vacías repetidas) y devuelve (paginas, toc_map, outline)."""
     dim_colors = tokens["colors"]["dimensions"]
     meta = content["meta"]
     pages: list[str] = []
@@ -91,12 +211,13 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
 
     def add_page(running: str, body: str, extra_class: str = "", hide_chrome: bool = False, toc_key: str = "") -> int:
         pnum = len(pages) + 1
+        page_id = f"sec-{toc_key}" if toc_key else ""
         if toc_key:
             toc_map[toc_key] = pnum
-        pages.append(page_shell(pnum, running, body, extra_class=extra_class, hide_chrome=hide_chrome))
+        pages.append(page_shell(pnum, running, body, extra_class=extra_class, hide_chrome=hide_chrome, page_id=page_id))
         return pnum
 
-    # PÁG 1 — PORTADA
+    # PÁG 1 — PORTADA (APP AL FRENTE + CUADERNO DE TRABAJO INCLUIDO)
     add_page("", f"""
       <div class="cover-page">
         <div class="cover-top">
@@ -107,14 +228,14 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
               <div class="cover-edition">{esc(meta['edition'])} · {esc(meta['instagram'])}</div>
             </div>
           </div>
-          <div class="cover-pill">Sistema práctico · 10 min/día</div>
+          <div class="cover-pill">App de 30 Días + Cuaderno · 10 min/día</div>
         </div>
 
         <div class="cover-center">
           <div class="accent-rule"></div>
-          <p class="eyebrow">CUADERNO DE TRABAJO Y MÉTODO</p>
+          <p class="eyebrow">CUADERNO DE TRABAJO · INCLUIDO CON TU APP INTERACTIVA</p>
           <h1 class="cover-h1">VIDA EN ORDEN</h1>
-          <h2 class="cover-h2">Sistema de 30 Días</h2>
+          <h2 class="cover-h2">Sistema Interactivo de 30 Días</h2>
           <p class="cover-slogan">{esc(meta['subtitle'])}</p>
 
           <div class="cover-card">
@@ -138,7 +259,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
       </div>
     """, extra_class="page-cover", hide_chrome=True)
 
-    # PÁG 2 — MANIFIESTO
+    # PÁG 2 — MANIFIESTO + TRANSPARENCIA EDITORIAL
     m = content["manifesto"]
     m_paras = "".join(f"<p class='manifesto-p'>{esc(p)}</p>" for p in m["paragraphs"])
     add_page("Bienvenida", f"""
@@ -149,28 +270,53 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
         <p class="manifesto-lead">{esc(m['lead'])}</p>
         <div class="manifesto-body">{m_paras}</div>
         <div class="manifesto-close">{esc(m['closing'])}</div>
+
+        <div class="transparency-box mt-md">
+          <strong>Nota editorial y soporte:</strong> {esc(meta.get('transparencyNote', ''))}
+          <br/><span>¿Dudas con tu App o respaldo? Escribe a <strong>{esc(meta.get('supportEmail', 'contacto.vidaenorden@gmail.com'))}</strong> (respuesta en menos de 24 h).</span>
+        </div>
       </div>
     """)
 
-    # PÁG 3 — ÍNDICE (placeholder que llenamos al final con números reales verificados)
+    # PÁG 3 — POR QUÉ EXISTE ESTE SISTEMA (QUÉ PROBAMOS QUE NO FUNCIONÓ)
+    orig = content["originStory"]
+    disc_html = "".join(
+        f"<div class='card card-compact card-terra-border'><h3 class='card-h3' style='color:#C67D5B;'>✕ {esc(d['title'])}</h3><p class='card-p'>{esc(d['body'])}</p></div>"
+        for d in orig["discarded"]
+    )
+    kept_li = "".join(f"<li><span class='mk-good'>✓</span><span>{esc(k)}</span></li>" for k in orig["kept"])
+    add_page("Bienvenida · Por qué existe", f"""
+      <p class="eyebrow">{esc(orig['eyebrow'])}</p>
+      <h1 class="h1">{esc(orig['title'])}</h1>
+      <p class="lead-sm">{esc(orig['lead'])}</p>
+
+      <div class="stack-sm">{disc_html}</div>
+
+      <div class="card card-sage-border mt-md">
+        <h3 class="card-h3" style="color:#4A5D4E;">Lo que sí dejamos en VIDA EN ORDEN</h3>
+        <ul class="icon-list">{kept_li}</ul>
+      </div>
+    """, toc_key="origen")
+
+    # PÁG 4 — ÍNDICE (placeholder que llenamos al final con números reales y enlaces clicables)
     toc_index = len(pages)
     add_page("Índice", "__TOC_PLACEHOLDER__")
 
-    # PÁG 4 — CÓMO FUNCIONA (CALMA... DAME 10 MINUTOS)
+    # PÁG 5 — CÓMO FUNCIONA (APP + CUADERNO)
     intro = content["intro"]
     intro_blocks = ""
     for blk in intro["blocks"]:
         if "bullets" in blk:
             lis = "".join(f"<li>{esc(b)}</li>" for b in blk["bullets"])
             intro_blocks += f"""
-              <div class="card card-tinted">
+              <div class="card card-tinted card-compact">
                 <h3 class="card-h3">{esc(blk['title'])}</h3>
                 <ul class="clean-list">{lis}</ul>
               </div>
             """
         else:
             intro_blocks += f"""
-              <div class="card">
+              <div class="card card-compact">
                 <h3 class="card-h3">{esc(blk['title'])}</h3>
                 <p class="card-p">{esc(blk['body'])}</p>
               </div>
@@ -178,12 +324,12 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
     add_page("Parte I · Fundamento", f"""
       <p class="eyebrow">{esc(intro['eyebrow'])}</p>
       <h1 class="h1">{esc(intro['title'])}</h1>
-      <p class="lead">{esc(intro['lead'])}</p>
-      <div class="stack-md">{intro_blocks}</div>
-      <div class="callout-bar">{esc(intro['closing'])}</div>
+      <p class="lead-sm">{esc(intro['lead'])}</p>
+      <div class="stack-sm">{intro_blocks}</div>
+      <div class="callout-bar mt-sm">{esc(intro['closing'])}</div>
     """, toc_key="parte1")
 
-    # PÁG 5 — MÉTODO V.I.D.A.
+    # PÁG 6 — MÉTODO V.I.D.A. + DIAGRAMA DE CICLO
     pillars_html = ""
     for p in content["vidaPillars"]:
         col = dim_colors[p["accent"]]
@@ -204,11 +350,12 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
     add_page("Parte I · Método V.I.D.A.", f"""
       <p class="eyebrow">Arquitectura del sistema</p>
       <h1 class="h1">El Método V.I.D.A.</h1>
-      <p class="lead">Un sistema claro y aterrizado para ordenar tu vida desde adentro hacia afuera.</p>
-      <div class="pillar-grid">{pillars_html}</div>
+      <p class="lead-sm">Cuatro pasos concretos que se repiten cada semana para pasar del ruido a la acción.</p>
+      <div class="diagram-box">{diagram_vida_cycle_svg()}</div>
+      <div class="pillar-grid mt-sm">{pillars_html}</div>
     """, toc_key="metodo_vida")
 
-    # PÁG 6 — TEST INICIAL (5 DIMENSIONES HOMOLOGADO 1–5 + PUENTE A 3 BASES)
+    # PÁG 7 — TEST INICIAL (5 DIMENSIONES 1-5)
     dim_rows = ""
     for d in content["dimensions"]:
         col = dim_colors[d["id"]]
@@ -217,7 +364,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
           <div class="test-row">
             <div class="test-row-top">
               <div class="test-dim-label"><span class="dim-dot" style="background:{col};"></span><strong>{esc(d['name'])}</strong> — {esc(d['question'])}</div>
-              <div class="score-box">Puntaje (1–5): ______</div>
+              <div class="score-box">Puntaje (1-5): ______</div>
             </div>
             <div class="scale-chips">{opts}</div>
           </div>
@@ -225,7 +372,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
     add_page("Parte I · Diagnóstico", f"""
       <p class="eyebrow">Punto de partida · 5 Dimensiones</p>
       <h1 class="h1">Test Inicial — ¿Dónde estás hoy?</h1>
-      <p class="lead-sm">Responde con honestidad antes de empezar. No hay respuestas «buenas»: solo claridad para medir tu avance en el Día 30.</p>
+      <p class="lead-sm">Responde tal como estuvo tu última semana para comparar tu avance real al llegar al Día 30.</p>
       <div class="test-list">{dim_rows}</div>
       <div class="card card-compact mt-sm">
         <div class="two-col-tight">
@@ -237,28 +384,28 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
           <div class="total-score-box">
             <div class="total-label">PUNTAJE INICIAL</div>
             <div class="total-val">____ / 25</div>
-            <div class="total-hint">Guarda este número para compararlo en la pág. 41.</div>
+            <div class="total-hint">Guarda este dato para tu Evaluación Final del Día 30.</div>
           </div>
         </div>
       </div>
       <div class="bridge-note">
-        <strong>Cómo se conecta con tus 30 días:</strong> este test evalúa tus <strong>5 dimensiones</strong> (Mente, Tiempo, Energía, Dinero y Hábitos). Durante el mes las ordenarás a través de <strong>3 bases prácticas</strong> (Sem. 1: Mente y Energía · Sem. 2: Tiempo y Entorno · Sem. 3: Dinero) más <strong>1 semana de Integración y Hábitos</strong> (Sem. 4). También puedes hacer la versión interactiva con gráfica radar en <strong>{esc(meta['linktree'])}</strong>.
+        <strong>Versión interactiva con gráfica:</strong> también puedes hacer este test gratis en tu celular (sin crear cuenta) en <strong>{esc(meta['linktree'])}</strong> y tu puntaje Día 1 se importa automático a la App de 30 Días.
       </div>
     """, toc_key="test_inicial")
 
-    # PÁG 7 — MINI-MANUAL (3 PASOS SIMPLES)
+    # PÁG 8 — MINI-MANUAL (3 PASOS SIMPLES)
     add_page("Parte I · Guía rápida", f"""
-      <p class="eyebrow">Cómo usar este cuaderno</p>
-      <h1 class="h1">Mini-Manual en 3 pasos simples</h1>
-      <p class="lead">No necesitas leer capítulos interminables. Solo sigue este ciclo de 10 minutos cada día.</p>
+      <p class="eyebrow">Cómo usar la App y este cuaderno</p>
+      <h1 class="h1">Mini-Manual en 3 pasos diarios</h1>
+      <p class="lead-sm">Sigue este ciclo corto de 10 minutos cada día (en tu celular o en papel):</p>
 
       <div class="step-flow">
         <div class="flow-card">
           <div class="flow-num">01</div>
           <div class="flow-content">
-            <div class="flow-tag">20 segundos</div>
+            <div class="flow-tag">30 segundos</div>
             <h3>Lee la Idea Clave del día</h3>
-            <p>Una sola idea clara que da contexto a tu jornada. Sin teoría extra ni ruido innecesario.</p>
+            <p>Una idea aterrizada que le da contexto a tu jornada antes de empezar a apagar incendios.</p>
           </div>
         </div>
         <div class="flow-arrow">↓</div>
@@ -266,28 +413,28 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
           <div class="flow-num" style="background:#C67D5B;">02</div>
           <div class="flow-content">
             <div class="flow-tag" style="color:#C67D5B;">3 a 10 minutos</div>
-            <h3>Haz tu Microacción</h3>
-            <p>Pequeña, concreta y realizable incluso en un día pesado. Lo que se hace diario es lo que transforma.</p>
+            <h3>Haz tu Microacción (o tu Plan B de 2 min)</h3>
+            <p>Un paso concreto que cabe en una semana ocupada. Si hoy llegaste fundido, aplica el Plan B sin soltar el ritmo.</p>
           </div>
         </div>
         <div class="flow-arrow">↓</div>
         <div class="flow-card">
           <div class="flow-num" style="background:#5F6F7E;">03</div>
           <div class="flow-content">
-            <div class="flow-tag" style="color:#5F6F7E;">1 a 2 minutos</div>
-            <h3>Registra en tu Cuaderno Diario</h3>
-            <p>Anota tu estado mental (1–5), tu intención, tu gasto consciente y una reflexión breve (págs. 44–73).</p>
+            <div class="flow-tag" style="color:#5F6F7E;">1 minuto</div>
+            <h3>Marca tu avance y anota 1 gasto</h3>
+            <p>Registra en tu App Interactiva (o en el bono imprimible Cuaderno Diario) tu gasto del día y una nota breve.</p>
           </div>
         </div>
       </div>
 
       <div class="golden-rule">
         <div class="golden-kicker">REGLA DE ORO</div>
-        <p class="golden-text">No busques un día perfecto. <strong>Busca un día ordenado.</strong></p>
+        <p class="golden-text"><strong>Un día ordenado con 10 minutos reales vale más que un plan perfecto que abandonas el miércoles.</strong></p>
       </div>
     """, toc_key="mini_manual")
 
-    # PÁG 8 — HOJA MAESTRA (10 REGLAS)
+    # PÁG 9 — HOJA MAESTRA (10 REGLAS)
     rule_icons = ["leaf", "play", "spark", "clock", "check", "anchor", "wallet", "heart", "book", "compass"]
     rules_html = ""
     for idx, rule in enumerate(content["tenRules"], 1):
@@ -301,23 +448,24 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
           </div>
         """
     add_page("Parte I · Hoja Maestra", f"""
-      <p class="eyebrow">Principios del sistema</p>
+      <p class="eyebrow">Principios prácticos del sistema</p>
       <h1 class="h1">Hoja Maestra — Las 10 Reglas</h1>
-      <p class="lead">Vuelve a esta página cada vez que sientas prisa, saturación o ganas de complicar tu rutina.</p>
+      <p class="lead-sm">Vuelve a esta página cada vez que sientas prisa, saturación o ganas de complicar tu rutina.</p>
       <div class="rules-grid">{rules_html}</div>
-      <div class="callout-bar mt-md">Lo simple se repite. Lo que se repite construye calma.</div>
+      <div class="callout-bar mt-md">Lo sencillo se repite. Lo que se repite te da calma.</div>
     """, toc_key="hoja_maestra")
 
-    # PÁGS 9–11 — LAS 3 BASES DEL MÉTODO
+    # PÁGS 10-12 — LAS 3 BASES DEL MÉTODO (+ DIAGRAMA REGLA 3-2-1 EN BASE 3)
     for idx, base in enumerate(content["threeBases"]):
         col = dim_colors[base["accent"]]
         tools_li = "".join(f"<li>{esc(t)}</li>" for t in base["tools"])
         extra_note = ""
         if idx == 2:
-            extra_note = """
-              <div class="card card-tinted mt-md">
+            extra_note = f"""
+              <div class="diagram-box mt-sm">{diagram_rule_321_svg()}</div>
+              <div class="card card-tinted card-compact mt-sm">
                 <h3 class="card-h3">¿Y la cuarta semana? — Integración y Hábitos (Días 22 al 30)</h3>
-                <p class="card-p">En la Semana 4 unirás las 3 bases dentro de tu <strong>Triple Ancla</strong> y tu <strong>Día Base</strong>, para que el orden deje de depender de fuerza de voluntad y se vuelva tu forma natural de vivir.</p>
+                <p class="card-p">En la Semana 4 unes las 3 bases dentro de tu <strong>Triple Ancla</strong> y tu <strong>Día Base</strong>, para sostener el ritmo en semanas pesadas sin depender de fuerza de voluntad.</p>
               </div>
             """
         add_page(f"Parte I · Las 3 Bases ({idx + 1}/3)", f"""
@@ -331,20 +479,20 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
               <p class="statement-sub">{esc(base['body'])}</p>
             </div>
 
-            <div class="card mt-md">
-              <h3 class="card-h3">Lo trabajarás con:</h3>
+            <div class="card mt-sm">
+              <h3 class="card-h3">Herramientas que vas a practicar:</h3>
               <ul class="clean-list clean-list-lg">{tools_li}</ul>
             </div>
 
             {extra_note}
 
             <blockquote class="editorial-quote" style="border-top-color:{col};">
-              «{esc(base['quote'])}»
+              "{esc(base['quote'])}"
             </blockquote>
           </div>
         """, toc_key="tres_bases" if idx == 0 else "")
 
-    # PÁG 12 — MAPA DEL MÉTODO (VISTA GENERAL — 5 PASOS DIARIOS)
+    # PÁG 13 — MAPA DEL MÉTODO (5 PASOS DIARIOS)
     steps_html = ""
     for st in content["methodSteps"]:
         steps_html += f"""
@@ -359,48 +507,94 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
     add_page("Parte I · Mapa del Método", f"""
       <p class="eyebrow">Vista general diaria</p>
       <h1 class="h1">Mapa del Método — Tu ciclo diario</h1>
-      <p class="lead">Es simple a propósito: lo que puedes sostener todos los días es lo que de verdad transforma.</p>
+      <p class="lead-sm">Cinco pasos breves diseñados para caber en 10 minutos entre semana.</p>
       <div class="map-timeline">{steps_html}</div>
       <div class="golden-rule mt-md">
-        <div class="golden-kicker">EL MÉTODO COMPLETO EN UNA FRASE</div>
-        <p class="golden-text"><strong>Haz menos, pero hazlo cada día.</strong></p>
+        <div class="golden-kicker">EL MÉTODO EN UNA FRASE</div>
+        <p class="golden-text"><strong>Haz menos cosas, pero repítelas cada semana.</strong></p>
       </div>
     """, toc_key="mapa_metodo")
 
-    # PÁG 13 — PREPARACIÓN ANTES DE EMPEZAR
+    # PÁG 14 — PREPARACIÓN ANTES DE EMPEZAR
     need_li = "".join(f"<li><span class='mk-good'>✓</span><span>{esc(x)}</span></li>" for x in content["preparation"]["need"])
     avoid_li = "".join(f"<li><span class='mk-bad'>✕</span><span>{esc(x)}</span></li>" for x in content["preparation"]["avoid"])
     add_page("Parte I · Preparación", f"""
       <p class="eyebrow">Antes del Día 1</p>
       <h1 class="h1">Preparación antes de empezar</h1>
-      <p class="lead">El orden no nace del entusiasmo del lunes: <strong>nace de la intención bien puesta</strong>.</p>
+      <p class="lead-sm">Cinco cosas prácticas que conviene tener listas (y cinco trampas comunes que vale la pena evitar).</p>
       <div class="stack-md">
         <div class="card card-sage-border">
-          <h3 class="card-h3" style="color:#4A5D4E;">Qué necesitas</h3>
+          <h3 class="card-h3" style="color:#4A5D4E;">Qué te ayuda a arrancar</h3>
           <ul class="icon-list">{need_li}</ul>
         </div>
         <div class="card card-terra-border">
-          <h3 class="card-h3" style="color:#C67D5B;">Qué evitar</h3>
+          <h3 class="card-h3" style="color:#C67D5B;">Qué conviene evitar</h3>
           <ul class="icon-list">{avoid_li}</ul>
         </div>
       </div>
     """)
 
-    # PÁG 14 — CÓMO SE VE UN DÍA ORDENADO
+    # PÁG 15 — CÓMO SE VE UN DÍA ORDENADO
     ord_li = "".join(f"<li><span class='ord-dot'></span><span>{esc(x)}</span></li>" for x in content["orderedDay"])
-    add_page("Parte I · Horizonte", f"""
+    add_page("Parte I · Referencia diaria", f"""
       <p class="eyebrow">Tu referencia cotidiana</p>
       <h1 class="h1">Cómo se ve un día ordenado</h1>
-      <p class="lead">Un día ordenado no es un día lleno de pendientes tachados… <strong>es un día claro.</strong></p>
+      <p class="lead-sm">Así luce un martes o jueves normal cuando ya tienes tu estructura mínima en marcha:</p>
       <div class="card mt-md">
         <ul class="ordered-list">{ord_li}</ul>
       </div>
       <div class="hero-quote-box mt-lg">
-        <p class="hero-quote">«Un día ordenado no es perfecto.<br/>Es un día donde tú llevas el volante.»</p>
+        <p class="hero-quote">"Un día ordenado se nota al llegar a la noche sabiendo qué avanzaste y en qué se fue tu dinero."</p>
       </div>
     """)
 
-    # PARTE II — SEMANAS 1 A 4 (Págs 15 a 39)
+    # PARTE II — SEMANAS 1 A 4 (DÍAS CLAVE EN PÁGINA COMPLETA CON EJEMPLO + PLAN B; DÍAS LIGEROS EN PARES)
+    def render_day_card(d: dict, wcol: str, expanded: bool = False) -> str:
+        ex_html = ""
+        if d.get("example"):
+            ex_html = f"""
+              <div class="day-example-box">
+                <div class="day-sub-label" style="color:#4A5D4E;">EJEMPLO REAL EN LA VIDA COTIDIANA</div>
+                <p>{esc(d['example'])}</p>
+              </div>
+            """
+        planb_html = ""
+        if d.get("planB"):
+            planb_html = f"""
+              <div class="day-planb-box">
+                <div class="day-sub-label" style="color:#C67D5B;">PLAN B (SI HOY LLEGASTE FUNDIDO O SIN TIEMPO)</div>
+                <p>{esc(d['planB'])}</p>
+              </div>
+            """
+        cls = "day-card day-card-full" if expanded else "day-card"
+        note_lines = '<div class="write-line"></div><div class="write-line"></div>' if expanded else '<div class="write-line-inline"></div>'
+        note_wrap = (
+            f'<div class="mt-sm"><div class="field-label">Notas rápidas del Día {d["day"]:02d}:</div>{note_lines}</div>'
+            if expanded
+            else f'<div class="day-note-wrap"><span class="day-note-label">Nota rápida:</span>{note_lines}</div>'
+        )
+        return f"""
+          <article class="{cls}" style="border-top: 3px solid {wcol};">
+            <div class="day-head">
+              <span class="day-check">☐</span>
+              <span class="day-num" style="color:{wcol};">DÍA {d['day']:02d}</span>
+              <h2 class="day-title">{esc(d['title'])}</h2>
+            </div>
+            <p class="day-idea"><strong>Idea clave:</strong> {esc(d['idea'])}</p>
+            <div class="day-box">
+              <div class="day-box-label" style="color:{wcol};">MICROACCIÓN (3-10 MIN)</div>
+              <p>{esc(d['microaction'])}</p>
+            </div>
+            {ex_html}
+            {planb_html}
+            <p class="day-expense"><strong>Orden del dinero hoy:</strong> {esc(d['expense'])}</p>
+            {note_wrap}
+            <p class="day-quote">"{esc(d['quote'])}"</p>
+          </article>
+        """
+
+    weekly_checklists = content.get("weeklyChecklists", {})
+
     for w in content["weeks"]:
         wcol = dim_colors[w["accent"]]
         running = f"Semana {w['number']} · {w['title']} ({w['daysRange']})"
@@ -411,7 +605,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
             <div class="week-badge" style="background:{wcol};">SEMANA {w['number']} · {esc(w['daysRange'].upper())}</div>
             <h1 class="week-cover-title">{esc(w['title'])}</h1>
             <div class="week-rule" style="background:{wcol};"></div>
-            <p class="week-motto">«{esc(w['motto'])}»</p>
+            <p class="week-motto">"{esc(w['motto'])}"</p>
             <p class="week-focus">{esc(w['focus'])}</p>
             <div class="week-days-preview">
               {"".join(f"<div class='wdp-row'><span>Día {d['day']:02d}</span><strong>{esc(d['title'])}</strong></div>" for d in w['days'])}
@@ -419,128 +613,110 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
           </div>
         """, extra_class="page-week-cover", toc_key=f"semana_{w['number']}")
 
-        # Días en pares (2 días por página; el último impar comparte página con Resultado Esperado)
+        # Renderizado adaptativo: días con ejemplo+planB van en 1 página completa; días cortos van en pares
         days = w["days"]
-        i = 0
-        while i < len(days):
-            pair = days[i:i + 2]
-            if len(pair) == 2:
-                blocks = ""
-                for d in pair:
-                    blocks += f"""
-                      <article class="day-card" style="border-top: 3px solid {wcol};">
-                        <div class="day-head">
-                          <span class="day-check">☐</span>
-                          <span class="day-num" style="color:{wcol};">DÍA {d['day']:02d}</span>
-                          <h2 class="day-title">{esc(d['title'])}</h2>
-                        </div>
-                        <p class="day-idea"><strong>Idea clave:</strong> {esc(d['idea'])}</p>
-                        <div class="day-box">
-                          <div class="day-box-label" style="color:{wcol};">MICROACCIÓN (3–10 MIN)</div>
-                          <p>{esc(d['microaction'])}</p>
-                        </div>
-                        <p class="day-expense"><strong>Gasto consciente:</strong> {esc(d['expense'])}</p>
-                        <div class="day-note-wrap">
-                          <span class="day-note-label">Nota rápida:</span>
-                          <div class="write-line-inline"></div>
-                        </div>
-                        <p class="day-quote">«{esc(d['quote'])}»</p>
-                      </article>
-                    """
-                add_page(running, f'<div class="day-pair">{blocks}</div>')
+        outcomes_li = "".join(f"<li>{esc(o)}</li>" for o in w["expectedOutcome"])
+        outcome_block = f"""
+          <div class="outcome-card" style="border-left: 5px solid {wcol};">
+            <div class="outcome-kicker" style="color:{wcol};">CIERRE DE SEMANA {w['number']} · {esc(w['title'].upper())}</div>
+            <h3 class="outcome-title">Lo que logras al cerrar la Semana {w['number']}</h3>
+            <ul class="clean-list">{outcomes_li}</ul>
+          </div>
+        """
+
+        buffer_short: list[dict] = []
+        outcome_placed = False
+
+        def flush_short_pair(force_with_outcome: bool = False) -> None:
+            nonlocal buffer_short, outcome_placed
+            while len(buffer_short) >= 2:
+                d1, d2 = buffer_short.pop(0), buffer_short.pop(0)
+                add_page(running, f'<div class="day-pair">{render_day_card(d1, wcol)}{render_day_card(d2, wcol)}</div>')
+            if force_with_outcome and len(buffer_short) == 1:
+                d1 = buffer_short.pop(0)
+                add_page(running, f'<div class="day-pair">{render_day_card(d1, wcol)}{outcome_block}</div>')
+                outcome_placed = True
+
+        for d in days:
+            is_rich = bool(d.get("example") or d.get("planB"))
+            if is_rich:
+                if len(buffer_short) == 1:
+                    # Colocar el día corto pendiente junto a una nota breve si no hay otro par, o flush después
+                    pass
+                flush_short_pair(force_with_outcome=False)
+                if len(buffer_short) == 1:
+                    # Guardamos el día corto en buffer para emparejarlo con el siguiente día corto
+                    pass
+                add_page(running, render_day_card(d, wcol, expanded=True))
             else:
-                d = pair[0]
-                outcomes_li = "".join(f"<li>{esc(o)}</li>" for o in w["expectedOutcome"])
-                add_page(running, f"""
-                  <div class="day-pair">
-                    <article class="day-card" style="border-top: 3px solid {wcol};">
-                      <div class="day-head">
-                        <span class="day-check">☐</span>
-                        <span class="day-num" style="color:{wcol};">DÍA {d['day']:02d}</span>
-                        <h2 class="day-title">{esc(d['title'])}</h2>
-                      </div>
-                      <p class="day-idea"><strong>Idea clave:</strong> {esc(d['idea'])}</p>
-                      <div class="day-box">
-                        <div class="day-box-label" style="color:{wcol};">MICROACCIÓN (3–10 MIN)</div>
-                        <p>{esc(d['microaction'])}</p>
-                      </div>
-                      <p class="day-expense"><strong>Gasto consciente:</strong> {esc(d['expense'])}</p>
-                      <div class="day-note-wrap">
-                        <span class="day-note-label">Nota rápida:</span>
-                        <div class="write-line-inline"></div>
-                      </div>
-                      <p class="day-quote">«{esc(d['quote'])}»</p>
-                    </article>
+                buffer_short.append(d)
+                if len(buffer_short) == 2:
+                    flush_short_pair(force_with_outcome=False)
 
-                    <div class="outcome-card" style="border-left: 5px solid {wcol};">
-                      <div class="outcome-kicker" style="color:{wcol};">CIERRE DE SEMANA {w['number']} · {esc(w['title'].upper())}</div>
-                      <h3 class="outcome-title">Resultado esperado de la Semana {w['number']}</h3>
-                      <ul class="clean-list">{outcomes_li}</ul>
-                    </div>
-                  </div>
-                """)
-            i += 2
+        flush_short_pair(force_with_outcome=True)
 
-        # Checklist semanal
-        chk_li = "".join(f"<li><span class='chk-box'>☐</span><span>{esc(item)}</span></li>" for item in content["weeklyChecklist"])
+        # Checklist semanal DIFERENCIADO por semana (+ resultado esperado si aún no se colocó)
+        chk_items = weekly_checklists.get(str(w["number"]), content["weeklyChecklist"])
+        chk_li = "".join(f"<li><span class='chk-box'>☐</span><span>{esc(item)}</span></li>" for item in chk_items)
+        extra_outcome = f'<div class="mt-sm">{outcome_block}</div>' if not outcome_placed else ""
         add_page(f"Checklist · Semana {w['number']}", f"""
           <p class="eyebrow" style="color:{wcol};">Revisión semanal · Semana {w['number']} ({esc(w['daysRange'])})</p>
-          <h1 class="h1">Checklist Semanal — ¿Cómo voy?</h1>
-          <p class="lead-sm">Marca con honestidad lo que sostuviste esta semana. Recuerda: avanzar imperfecto vale más que no empezar.</p>
-          <div class="card">
-            <ul class="checklist">{chk_li}</ul>
+          <h1 class="h1">Checklist Semana {w['number']} — {esc(w['title'])}</h1>
+          <p class="lead-sm">Marca lo que sí cumpliste esta semana. Avanzar 5 de 8 ya construye un hábito real.</p>
+          <div class="card card-compact">
+            <ul class="checklist checklist-tight">{chk_li}</ul>
           </div>
-          <div class="card mt-md">
-            <div class="field-label">Comentario final de la Semana {w['number']} (qué me funcionó mejor y qué ajustaré):</div>
-            <div class="write-line"></div>
+          {extra_outcome}
+          <div class="card card-compact mt-sm">
+            <div class="field-label">Qué me funcionó mejor esta semana y qué ajustaré la siguiente:</div>
             <div class="write-line"></div>
             <div class="write-line"></div>
           </div>
         """)
 
-    # PÁG 40 — MANTENIMIENTO MENSUAL (CORREGIDO: 3 LÍNEAS EN TRIPLE ANCLA + LÍNEA EN ESTADO INTERIOR)
+    # MANTENIMIENTO MENSUAL
     add_page("Cierre del Ciclo · Mantenimiento", f"""
       <p class="eyebrow">Reseteo mensual · 10 minutos</p>
       <h1 class="h1">Mantenimiento Mensual</h1>
-      <p class="lead-sm">Repite esta hoja al cerrar cada mes para mantener tu sistema vivo, ligero y adaptado a tu realidad.</p>
+      <p class="lead-sm">Repite esta hoja el último domingo de cada mes para mantener tu sistema ligero y útil.</p>
 
       <div class="stack-sm">
         <div class="card card-compact">
           <h3 class="card-h3">1. Día Base</h3>
-          <p class="inline-q">¿Lo tengo claro y vigente? &nbsp;&nbsp; ☐ Sí &nbsp;&nbsp;&nbsp; ☐ Necesita ajuste</p>
+          <p class="inline-q">¿Sigue encajando con mis horarios actuales? &nbsp;&nbsp; ☐ Sí &nbsp;&nbsp;&nbsp; ☐ Necesita ajuste</p>
           <div class="field-label mt-xs">Ajustes para el próximo mes:</div>
           <div class="write-line"></div>
         </div>
 
         <div class="card card-compact">
-          <h3 class="card-h3">2. Triple Ancla (tus 3 hábitos esenciales)</h3>
+          <h3 class="card-h3">2. Triple Ancla (tus 3 hábitos cortos)</h3>
           <div class="num-line"><span>1.</span><div class="write-line-inline"></div></div>
           <div class="num-line"><span>2.</span><div class="write-line-inline"></div></div>
           <div class="num-line"><span>3.</span><div class="write-line-inline"></div></div>
         </div>
 
         <div class="card card-compact">
-          <h3 class="card-h3">3. Dinero — Piloto Simple</h3>
+          <h3 class="card-h3">3. Dinero — Tope Semanal</h3>
           <div class="two-col-even">
-            <div><div class="field-label">Límite semanal ($):</div><div class="write-line"></div></div>
-            <div><div class="field-label">Impulsos permitidos (máx. 1–2):</div><div class="write-line"></div></div>
+            <div><div class="field-label">Límite semanal variable ($ MXN):</div><div class="write-line"></div></div>
+            <div><div class="field-label">Mini-colchón semanal ($ MXN):</div><div class="write-line"></div></div>
           </div>
         </div>
 
         <div class="card card-compact">
           <h3 class="card-h3">4. Microorden del Hogar</h3>
-          <div class="field-label">Espacio clave a despejar o mantener este mes:</div>
+          <div class="field-label">Espacio clave a mantener despejado este mes:</div>
           <div class="write-line"></div>
         </div>
 
         <div class="card card-compact">
-          <h3 class="card-h3">5. Estado interior (en una palabra o frase corta)</h3>
+          <h3 class="card-h3">5. Estado interior al cerrar el mes</h3>
           <div class="write-line"></div>
         </div>
       </div>
     """, toc_key="mantenimiento")
 
-    # PÁG 41 — EVALUACIÓN FINAL: COMPARATIVA DÍA 1 VS. DÍA 30 + 10 LOGROS
+    # EVALUACIÓN FINAL: COMPARATIVA DÍA 1 VS. DÍA 30 + PENTÁGONO IMPRIMIBLE + 10 LOGROS
     comp_rows = ""
     for d in content["dimensions"]:
         col = dim_colors[d["id"]]
@@ -552,39 +728,47 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
             <td class="td-center">______</td>
           </tr>
         """
-    ach_li = "".join(f"<li><span class='chk-box'>☐</span><span>{esc(a)}</span></li>" for a in content["finalAchievements"])
+    ach_li = "".join(f"<li><span class='chk-box'>☐</span><span>{esc(a)}</span></li>" for a in content["finalAchievements"][:8])
     add_page("Cierre del Ciclo · Evaluación Final", f"""
       <p class="eyebrow">Día 1 vs. Día 30</p>
       <h1 class="h1">Evaluación Final — Tu avance real</h1>
-      <p class="lead-sm">Después de 30 días no busques perfección: busca verdad. Traslada tus puntajes de la pág. 06 y evalúa cómo llegas hoy.</p>
+      <p class="lead-sm">Traslada tus puntajes del Test Inicial y traza tu evolución en el mapa de 5 dimensiones (también disponible con gráfica automática en tu App).</p>
 
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>Dimensión V.I.D.A.</th>
-            <th class="td-center">Día 1 (pág. 06)</th>
-            <th class="td-center">Día 30 (hoy)</th>
-            <th class="td-center">Cambio (+ / =)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {comp_rows}
-          <tr class="tr-total">
-            <td><strong>Puntaje Total</strong></td>
-            <td class="td-center"><strong>____ / 25</strong></td>
-            <td class="td-center"><strong>____ / 25</strong></td>
-            <td class="td-center"><strong>______</strong></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="eval-split">
+        <div>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimensión</th>
+                <th class="td-center">Día 1</th>
+                <th class="td-center">Día 30</th>
+                <th class="td-center">Cambio</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comp_rows}
+              <tr class="tr-total">
+                <td><strong>Total</strong></td>
+                <td class="td-center"><strong>___/25</strong></td>
+                <td class="td-center"><strong>___/25</strong></td>
+                <td class="td-center"><strong>_____</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pentagon-wrap">
+          {diagram_radar_pentagon_svg()}
+          <div class="pentagon-legend">Traza Día 1 (lápiz) y Día 30 (pluma)</div>
+        </div>
+      </div>
 
-      <div class="card card-compact mt-md">
-        <h3 class="card-h3">Marca lo que hoy forma parte de tu vida:</h3>
+      <div class="card card-compact mt-sm">
+        <h3 class="card-h3">Marca los cambios que ya ves en tu semana:</h3>
         <ul class="checklist checklist-tight">{ach_li}</ul>
       </div>
     """, toc_key="evaluacion_final")
 
-    # PÁG 42 — CARTA DE CIERRE (REINVENCIÓN EN 30 DÍAS)
+    # CARTA DE CIERRE
     cl = content["closingLetter"]
     cl_paras = "".join(f"<p class='letter-p'>{esc(p)}</p>" for p in cl["paragraphs"])
     cl_close = "".join(f"<p class='letter-close-line'>{esc(c)}</p>" for c in cl["closingLines"])
@@ -598,118 +782,138 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
       </div>
     """)
 
-    # PARTE III — CUADERNO DIARIO (PORTADA + EXACTAMENTE 30 PÁGINAS NUMERADAS DÍA 01 A DÍA 30)
-    add_page("Parte III · Cuaderno Diario", f"""
-      <div class="section-cover">
-        <div class="week-badge" style="background:#4A5D4E;">PARTE III · REGISTRO DIARIO</div>
-        <h1 class="week-cover-title">Cuaderno Diario</h1>
-        <h2 class="section-cover-sub">30 Días · 30 Frases</h2>
-        <div class="week-rule" style="background:#4A5D4E;"></div>
-        <p class="section-cover-copy">
-          Este cuaderno es tu espacio diario para respirar, enfocarte y volver a lo esencial.
-          Aquí no necesitas perfección, solo honestidad y una microacción que mantenga tu vida en orden, un día a la vez.
-        </p>
-        <p class="section-cover-copy">
-          Cada hoja corresponde a un día exacto del sistema, con su frase guía y el registro rápido de tu estado mental, intención, microacción y gasto consciente.
-        </p>
-        <div class="section-cover-quote">«Lo pequeño que registres aquí… será lo grande que cambie allá afuera.»</div>
+    # PARTE III — 3 EJEMPLOS REALES RESUELTOS (CUADERNO DIARIO, FINANZAS 3-2-1, DÍA BASE)
+    se = content["solvedExamples"]
+
+    # EJEMPLO RESUELTO 1: CUADERNO DIARIO LLENO
+    sd = se["diario"]
+    sd_exp_rows = "".join(
+        f"<tr><td>{esc(e['concept'])}</td><td>{esc(e['amount'])}</td><td class='td-center'><strong>{esc(e['cat'])}</strong></td></tr>"
+        for e in sd["expenses"]
+    )
+    add_page("Ejemplos Resueltos · 1 de 3", f"""
+      <p class="eyebrow" style="color:#4A5D4E;">Ejemplo real resuelto 1 de 3 · Así se llena en 2 minutos</p>
+      <h1 class="h1">Ejemplo de Hoja Diaria Resuelta</h1>
+      <p class="lead-sm"><strong>Contexto:</strong> {esc(sd['persona'])} ({esc(sd['date'])}).</p>
+
+      <div class="card card-compact card-sage-border">
+        <div class="diario-top-row">
+          <span class="diario-day-tag" style="background:#4A5D4E;">{esc(sd['dayLabel'])}</span>
+          <span class="diario-date">{esc(sd['date'])}</span>
+        </div>
+        <p class="card-p mt-xs"><strong>1. Estado mental:</strong> {esc(sd['moodLabel'])}</p>
+        <p class="card-p mt-xs"><strong>2. Intención / TPU:</strong> {esc(sd['intention'])}</p>
+        <p class="card-p mt-xs"><strong>3. Microacción ({'✓ Cumplida' if sd['microactionDone'] else 'Pendiente'}):</strong> {esc(sd['microactionNote'])}</p>
       </div>
-    """, extra_class="page-week-cover", toc_key="cuaderno_diario")
 
-    all_days = []
-    for w in content["weeks"]:
-        for d in w["days"]:
-            all_days.append((w, d))
+      <div class="card card-compact mt-sm">
+        <h3 class="card-h3">4. Gastos registrados ese día (Regla 3-2-1)</h3>
+        <table class="expense-mini-table solved-table">
+          <thead>
+            <tr>
+              <th style="width:58%;">Concepto</th>
+              <th style="width:22%;">Monto</th>
+              <th style="width:20%; text-align:center;">Etiqueta</th>
+            </tr>
+          </thead>
+          <tbody>{sd_exp_rows}</tbody>
+        </table>
+      </div>
 
-    assert len(all_days) == 30, f"Se esperaban 30 días exactos, hay {len(all_days)}"
+      <div class="card card-tinted card-compact mt-sm">
+        <h3 class="card-h3">5. Cierre breve del día</h3>
+        <p class="card-p">{esc(sd['reflection'])}</p>
+      </div>
+    """, toc_key="ejemplos_resueltos")
 
-    for w, d in all_days:
-        wcol = dim_colors[w["accent"]]
-        add_page(f"Cuaderno Diario · Semana {w['number']}", f"""
-          <div class="diario-head" style="border-left: 4px solid {wcol};">
-            <div class="diario-top-row">
-              <span class="diario-day-tag" style="background:{wcol};">DÍA {d['day']:02d} / 30</span>
-              <span class="diario-date">Fecha: _____ / _____ / _______</span>
-            </div>
-            <h2 class="diario-title">{esc(d['title'])}</h2>
-            <p class="diario-quote">«{esc(d['quote'])}»</p>
-          </div>
+    # EJEMPLO RESUELTO 2: FINANZAS SEMANALES 3-2-1 EN PESOS MXN
+    sf = se["finanzas"]
+    sf_rows = "".join(
+        f"<tr><td><strong>{esc(r['day'])}</strong></td><td>{esc(r['concept'])}</td><td class='td-center'>${r['amount']:,}</td><td class='td-center'><strong>{esc(r['cat'])}</strong></td></tr>"
+        for r in sf["rows"]
+    )
+    add_page("Ejemplos Resueltos · 2 de 3", f"""
+      <p class="eyebrow" style="color:#9B7B54;">Ejemplo real resuelto 2 de 3 · Semana completa en pesos</p>
+      <h1 class="h1">Ejemplo de Finanzas Semanales 3-2-1</h1>
+      <p class="lead-sm">{esc(sf['persona'])}.</p>
 
-          <div class="diario-section">
-            <div class="diario-label">1. Estado mental hoy <span class="diario-hint">(encierra cómo llegas)</span></div>
-            <div class="mood-scale">
-              <span><strong>1</strong> Saturada</span>
-              <span><strong>2</strong> Inquieta</span>
-              <span><strong>3</strong> Neutra</span>
-              <span><strong>4</strong> Enfocada</span>
-              <span><strong>5</strong> Clara</span>
-            </div>
-          </div>
+      <table class="compare-table solved-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">Día</th>
+            <th style="width:48%;">Concepto</th>
+            <th class="td-center" style="width:18%;">Monto MXN</th>
+            <th class="td-center" style="width:16%;">3-2-1</th>
+          </tr>
+        </thead>
+        <tbody>{sf_rows}</tbody>
+      </table>
 
-          <div class="diario-section">
-            <div class="diario-label">2. Intención del día <span class="diario-hint">(tu foco o TPU de hoy)</span></div>
-            <div class="write-line"></div>
-            <div class="write-line"></div>
-          </div>
+      <div class="three-col-box mt-sm">
+        <div class="card card-compact"><div class="cat-badge cat-3">3 · Necesario</div><p class="card-p mt-xs"><strong>{esc(sf['totals']['N'])}</strong></p></div>
+        <div class="card card-compact"><div class="cat-badge cat-2">2 · Útil</div><p class="card-p mt-xs"><strong>{esc(sf['totals']['U'])}</strong></p></div>
+        <div class="card card-compact"><div class="cat-badge cat-1">1 · Impulso</div><p class="card-p mt-xs"><strong>{esc(sf['totals']['I'])}</strong></p></div>
+      </div>
 
-          <div class="diario-section">
-            <div class="diario-label-row">
-              <span class="diario-label">3. Microacción del día</span>
-              <span class="diario-done">☐ Cumplida</span>
-            </div>
-            <div class="diario-micro-reminder">{esc(d['microaction'])}</div>
-            <div class="write-line"></div>
-            <div class="write-line"></div>
-          </div>
+      <div class="card card-terra-border card-compact mt-sm">
+        <h3 class="card-h3" style="color:#C67D5B;">Total semanal: {esc(sf['totals']['total'])} — Lectura práctica</h3>
+        <p class="card-p">{esc(sf['insight'])}</p>
+      </div>
+    """)
 
-          <div class="diario-section">
-            <div class="diario-label">4. Gasto consciente <span class="diario-hint">(marca N = Necesario · U = Útil · I = Impulso)</span></div>
-            <table class="expense-mini-table">
-              <thead>
-                <tr>
-                  <th style="width:52%;">Concepto</th>
-                  <th style="width:24%;">Monto ($)</th>
-                  <th style="width:24%; text-align:center;">Regla 3–2–1</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td></td><td></td><td class="td-center">N &nbsp;·&nbsp; U &nbsp;·&nbsp; I</td></tr>
-                <tr><td></td><td></td><td class="td-center">N &nbsp;·&nbsp; U &nbsp;·&nbsp; I</td></tr>
-                <tr><td></td><td></td><td class="td-center">N &nbsp;·&nbsp; U &nbsp;·&nbsp; I</td></tr>
-              </tbody>
-            </table>
-          </div>
+    # EJEMPLO RESUELTO 3: DÍA BASE LLENO DE UN ADULTO OCUPADO
+    sb = se["diaBase"]
+    sb_tasks = "".join(f"<li>{esc(t)}</li>" for t in sb["tasks"])
+    add_page("Ejemplos Resueltos · 3 de 3", f"""
+      <p class="eyebrow" style="color:#4A5D4E;">Ejemplo real resuelto 3 de 3 · Cómo se arma tu salvavidas</p>
+      <h1 class="h1">Ejemplo de Día Base Resuelto</h1>
+      <p class="lead-sm"><strong>Perfil:</strong> {esc(sb['persona'])}.</p>
 
-          <div class="diario-section">
-            <div class="diario-label">5. Reflexión breve del día <span class="diario-hint">(¿avancé 1% hoy? ¿qué aprendí?)</span></div>
-            <div class="write-line"></div>
-            <div class="write-line"></div>
-            <div class="write-line"></div>
-            <div class="write-line"></div>
-          </div>
-        """)
+      <div class="stack-sm">
+        <div class="card card-compact card-terra-border">
+          <h3 class="card-h3" style="color:#C67D5B;">1. Tres tareas indispensables (la #1 es la TPU)</h3>
+          <ul class="clean-list">{sb_tasks}</ul>
+        </div>
+        <div class="card card-compact">
+          <h3 class="card-h3">2. Cuidado físico mínimo</h3>
+          <p class="card-p">{esc(sb['care'])}</p>
+        </div>
+        <div class="card card-compact">
+          <h3 class="card-h3">3. Pausa de centro</h3>
+          <p class="card-p">{esc(sb['center'])}</p>
+        </div>
+        <div class="card card-compact">
+          <h3 class="card-h3">4. Límite diario de gasto variable</h3>
+          <p class="card-p">{esc(sb['budget'])}</p>
+        </div>
+        <div class="card card-compact card-sage-border">
+          <h3 class="card-h3" style="color:#4A5D4E;">5. Microacción V.I.D.A. de respaldo</h3>
+          <p class="card-p">{esc(sb['vida'])}</p>
+        </div>
+      </div>
+    """)
 
-    # PARTE IV — KIT DE HERRAMIENTAS, TABLAS Y PLANTILLAS (Págs 74 a 85)
-    add_page("Parte IV · Kit de Herramientas", f"""
+    # PARTE III — KIT DE HERRAMIENTAS, TABLAS Y PLANTILLAS
+    add_page("Parte III · Kit de Herramientas", f"""
       <div class="section-cover">
-        <div class="week-badge" style="background:#C67D5B;">PARTE IV · ANEXOS Y PLANTILLAS</div>
+        <div class="week-badge" style="background:#C67D5B;">PARTE III · HERRAMIENTAS Y PLANTILLAS</div>
         <h1 class="week-cover-title">Kit de Herramientas</h1>
-        <h2 class="section-cover-sub">2 Tablas Semanales + 6 Plantillas Prácticas</h2>
+        <h2 class="section-cover-sub">2 Tablas Semanales + 6 Plantillas Imprimibles</h2>
         <div class="week-rule" style="background:#C67D5B;"></div>
         <p class="section-cover-copy">
-          Herramientas simples para sostener tu semana, tu energía y tu dinero mucho más allá del Día 30.
+          Todas estas herramientas funcionan en vivo dentro de tu App Interactiva de 30 Días, y aquí las tienes en formato limpio para imprimir las veces que necesites.
         </p>
         <p class="section-cover-copy">
-          Úsalas en tu tableta digital o imprímelas y pégalas en un lugar visible. Prácticas. Claras. Repetibles.
+          Si prefieres llevar un registro escrito a mano cada día, recuerda que incluimos aparte el archivo <strong>Cuaderno Diario Imprimible (30 hojas)</strong>.
         </p>
-        <div class="section-cover-quote">«Menos ruido. Más vida.»</div>
+        <div class="section-cover-quote">"Menos ruido. Más vida."</div>
       </div>
     """, extra_class="page-week-cover", toc_key="kit_herramientas")
 
-    # PÁG 75 — INTRODUCCIÓN AL KIT + TPU
+    # INTRODUCCIÓN AL KIT + TPU
     ki = content["kitIntro"]
     ki_items = "".join(f"<li><strong>{esc(it['label'])}:</strong> {esc(it['desc'])}</li>" for it in ki["items"])
-    add_page("Parte IV · Introducción al Kit", f"""
+    add_page("Parte III · Introducción al Kit", f"""
       <p class="eyebrow">{esc(ki['eyebrow'])}</p>
       <h1 class="h1">{esc(ki['title'])}</h1>
       <p class="lead-sm">{esc(ki['lead'])}</p>
@@ -720,24 +924,24 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
       </div>
 
       <div class="card mt-md">
-        <h3 class="card-h3">Qué incluye este Kit (8 recursos)</h3>
+        <h3 class="card-h3">Recursos incluidos en tu sistema</h3>
         <ul class="clean-list">{ki_items}</ul>
       </div>
 
-      <div class="callout-bar mt-md">Úsalas sin perfeccionismo. Úsalas para sostenerte y afinar tu vida en orden.</div>
+      <div class="callout-bar mt-md">Imprime solo las hojas que uses cada semana y deja el resto en tu App.</div>
     """)
 
-    # PÁG 76 — TABLA 1: REGISTRO SIMPLE DE LA SEMANA (CORREGIDA)
-    add_page("Parte IV · Finanzas Semanales", f"""
+    # TABLA 1: REGISTRO SIMPLE DE LA SEMANA
+    add_page("Parte III · Finanzas Semanales", f"""
       <p class="eyebrow" style="color:#9B7B54;">Anexo financiero · Semana 3 (Días 15 al 21) o cualquier semana</p>
       <h1 class="h1">Tabla 1 — Registro Simple de la Semana</h1>
-      <p class="lead-sm">Marca solo lo esencial. Nada de adornos ni culpa: claridad en blanco y negro.</p>
+      <p class="lead-sm">Anota tus totales reales en pesos sin juzgarte: ver tus números con calma baja el estrés.</p>
 
       <div class="stack-sm">
         <div class="card card-compact">
           <div class="two-col-even">
             <div><div class="field-label">Semana del:</div><div class="write-line"></div></div>
-            <div><div class="field-label">1. Gasto total de la semana ($):</div><div class="write-line"></div></div>
+            <div><div class="field-label">1. Gasto total de la semana ($ MXN):</div><div class="write-line"></div></div>
           </div>
         </div>
 
@@ -749,7 +953,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
         </div>
 
         <div class="card card-compact">
-          <h3 class="card-h3">3. Clasificación según Regla 3–2–1</h3>
+          <h3 class="card-h3">3. Clasificación según Regla 3-2-1</h3>
           <div class="three-col-box">
             <div>
               <div class="cat-badge cat-3">3 · Necesarios</div>
@@ -786,23 +990,23 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
       </div>
     """, toc_key="tablas_finanzas")
 
-    # PÁG 77 — TABLA 2: SEGUIMIENTO DE MINI-METAS (CORREGIDA)
-    add_page("Parte IV · Finanzas Semanales", f"""
+    # TABLA 2: SEGUIMIENTO DE MINI-METAS
+    add_page("Parte III · Finanzas Semanales", f"""
       <p class="eyebrow" style="color:#9B7B54;">Anexo financiero · Constancia semanal</p>
       <h1 class="h1">Tabla 2 — Seguimiento de Mini-Metas</h1>
-      <p class="lead-sm">Pequeños acuerdos semanales que entrenan tu calma financiera sin sacrificios extremos.</p>
+      <p class="lead-sm">Pequeños acuerdos semanales que protegen tu quincena sin sacrificios imposibles.</p>
 
       <div class="stack-sm">
         <div class="card card-compact">
           <h3 class="card-h3">1. Mini-colchón semanal definido</h3>
           <div class="two-col-even mt-xs">
-            <div><div class="field-label">Monto apartado ($):</div><div class="write-line"></div></div>
+            <div><div class="field-label">Monto apartado ($ MXN):</div><div class="write-line"></div></div>
             <div><div class="field-label">¿Lo respeté hasta el domingo?</div><p class="inline-q">☐ Sí &nbsp;&nbsp;&nbsp;&nbsp; ☐ No (¿por qué?)</p></div>
           </div>
         </div>
 
         <div class="card card-compact">
-          <h3 class="card-h3">2. Reducción de impulsos (Nivel 1 de la Regla 3–2–1)</h3>
+          <h3 class="card-h3">2. Reducción de impulsos (Nivel 1 de la Regla 3-2-1)</h3>
           <div class="field-label">Impulso o fuga que reduje esta semana:</div>
           <div class="write-line"></div>
           <p class="inline-q mt-xs">¿Lo cumplí? &nbsp;&nbsp; ☐ Sí &nbsp;&nbsp;&nbsp;&nbsp; ☐ Parcialmente &nbsp;&nbsp;&nbsp;&nbsp; ☐ No</p>
@@ -831,11 +1035,11 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
       </div>
     """)
 
-    # PÁG 78 — PLANTILLA 1: MI RUTINA BASE
-    add_page("Parte IV · Plantilla 1", f"""
+    # PLANTILLA 1: MI RUTINA BASE
+    add_page("Parte III · Plantilla 1", f"""
       <p class="eyebrow">Plantilla 1 · Días normales</p>
       <h1 class="h1">Mi Rutina Base</h1>
-      <p class="lead-sm">Tu esqueleto diario simple y repetible para días regulares. Imprime y pega esta hoja donde la puedas ver todos los días.</p>
+      <p class="lead-sm">Tu esqueleto diario de una hoja para días regulares. Imprímela y pégala donde la veas cada mañana.</p>
 
       <div class="stack-sm">
         <div class="card">
@@ -844,7 +1048,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
           <div class="write-line"></div>
         </div>
         <div class="card">
-          <div class="field-label-lg">2. Primer cuidado del día (cuerpo / mente)</div>
+          <div class="field-label-lg">2. Primer cuidado del día (agua / descanso / cuerpo)</div>
           <div class="write-line"></div>
           <div class="write-line"></div>
         </div>
@@ -858,16 +1062,16 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
           <div class="write-line"></div>
         </div>
         <div class="card">
-          <div class="field-label-lg">5. Cierre del día (agradecimiento / evaluación breve / 1 gasto)</div>
+          <div class="field-label-lg">5. Cierre del día (anotar pendiente de mañana + 1 gasto)</div>
           <div class="write-line"></div>
           <div class="write-line"></div>
         </div>
       </div>
 
-      <div class="callout-bar mt-md">Frase guía: «Menos ruido. Más vida.»</div>
+      <div class="callout-bar mt-md">Menos ruido. Más vida.</div>
     """, toc_key="plantilla_rutina")
 
-    # PÁG 79 — PLANTILLA 2: MI SEMANA ESTABLE
+    # PLANTILLA 2: MI SEMANA ESTABLE
     weekdays = ["LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES"]
     wk_cards = ""
     for wd in weekdays:
@@ -880,10 +1084,10 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
             <div class="dp-line"><span>Gasto:</span><i></i></div>
           </div>
         """
-    add_page("Parte IV · Plantilla 2", f"""
-      <p class="eyebrow">Plantilla 2 · Menos es más</p>
+    add_page("Parte III · Plantilla 2", f"""
+      <p class="eyebrow">Plantilla 2 · Mapa semanal ligero</p>
       <h1 class="h1">Mi Semana Estable</h1>
-      <p class="lead-sm">Una agenda semanal ligera para no reinventar tu vida cada lunes. Imprime y pega esta hoja donde la puedas ver todos los días.</p>
+      <p class="lead-sm">Una vista semanal sin saturación para organizar tus prioridades el domingo en 5 minutos.</p>
 
       <div class="week-plan-grid">
         <div class="week-plan-col">{wk_cards}</div>
@@ -896,7 +1100,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
           </div>
           <div class="day-plan-card">
             <div class="dp-title">DOMINGO</div>
-            <div class="field-label mt-xs">Reflexión / Pausa personal (opcional: espiritual):</div>
+            <div class="field-label mt-xs">Pausa personal (silencio, familia u oración opcional):</div>
             <div class="write-line"></div>
             <div class="write-line"></div>
             <div class="write-line"></div>
@@ -906,29 +1110,29 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
             <div class="write-line"></div>
           </div>
           <div class="quote-mini-card">
-            <div class="golden-kicker">FRASE GUÍA</div>
-            <p>«Lo que repites, te sostiene.»</p>
+            <div class="golden-kicker">RECORDATORIO</div>
+            <p>"Lo que repites te sostiene."</p>
           </div>
         </div>
       </div>
     """, toc_key="plantilla_semana")
 
-    # PÁG 80 — PLANTILLA 3: MI DINERO EN ORDEN (COHERENTE: 6 NECESARIOS, 6 ÚTILES, 2 IMPULSOS)
+    # PLANTILLA 3: MI DINERO EN ORDEN
     def numbered_two_col(count: int) -> str:
         half = count // 2
         left = "".join(f"<div class='num-line'><span>{n}.</span><div class='write-line-inline'></div></div>" for n in range(1, half + 1))
         right = "".join(f"<div class='num-line'><span>{n}.</span><div class='write-line-inline'></div></div>" for n in range(half + 1, count + 1))
         return f"<div class='two-col-even'><div>{left}</div><div>{right}</div></div>"
 
-    add_page("Parte IV · Plantilla 3", f"""
-      <p class="eyebrow" style="color:#9B7B54;">Plantilla 3 · Regla 3–2–1</p>
+    add_page("Parte III · Plantilla 3", f"""
+      <p class="eyebrow" style="color:#9B7B54;">Plantilla 3 · Regla 3-2-1</p>
       <h1 class="h1">Mi Dinero en Orden</h1>
-      <p class="lead-sm">Controla tus gastos semanales en menos de 2 minutos. Imprime y pega esta hoja donde la puedas ver todos los días.</p>
+      <p class="lead-sm">Controla tus gastos semanales en menos de 2 minutos (o llévalo en vivo en la pestaña Dinero de tu App).</p>
 
       <div class="card card-compact">
         <div class="two-col-even">
           <div><div class="field-label">Semana del:</div><div class="write-line"></div></div>
-          <div><div class="field-label">Dinero que entra esta semana ($):</div><div class="write-line"></div></div>
+          <div><div class="field-label">Dinero disponible esta semana ($ MXN):</div><div class="write-line"></div></div>
         </div>
       </div>
 
@@ -938,7 +1142,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
       </div>
 
       <div class="card card-compact mt-sm">
-        <div class="cat-row"><span class="cat-badge cat-2">2 · Útiles</span><span class="diario-hint">No indispensables, pero aportan valor real (hasta 6)</span></div>
+        <div class="cat-row"><span class="cat-badge cat-2">2 · Útiles</span><span class="diario-hint">Aportan valor real o ahorran desgaste (hasta 6)</span></div>
         {numbered_two_col(6)}
       </div>
 
@@ -952,16 +1156,16 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
 
       <div class="card card-tinted card-compact mt-sm">
         <div class="two-col-even">
-          <div><div class="field-label">Límite semanal ($):</div><div class="write-line"></div></div>
-          <div><div class="field-label">Total gastado ($):</div><div class="write-line"></div></div>
+          <div><div class="field-label">Límite semanal ($ MXN):</div><div class="write-line"></div></div>
+          <div><div class="field-label">Total gastado ($ MXN):</div><div class="write-line"></div></div>
         </div>
       </div>
 
-      <div class="callout-bar mt-sm">Frase guía: «El dinero fluye mejor cuando tú mandas.»</div>
+      <div class="callout-bar mt-sm">Decidir antes de gastar te quita el estrés de fin de quincena.</div>
     """, toc_key="plantilla_dinero")
 
-    # PÁG 81 — HERRAMIENTA 4: HOJA SOS (INCLUSIVA + RESETEO FÍSICO)
-    add_page("Parte IV · Herramienta 4", f"""
+    # HERRAMIENTA 4: HOJA SOS (+ DIAGRAMA DE RESPIRACIÓN 4-2-6)
+    add_page("Parte III · Herramienta 4", f"""
       <div class="sos-header">
         <div>
           <p class="eyebrow" style="color:#C67D5B;">Herramienta 4 · Días difíciles</p>
@@ -969,34 +1173,36 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
         </div>
         <div class="sos-badge">SOS</div>
       </div>
-      <p class="lead-sm"><strong>Cuando el día se caiga, no te caigas tú.</strong> Sigue estos 6 pasos en orden exacto:</p>
+      <p class="lead-sm"><strong>Para cuando el día se desarma por trabajo, cansancio o imprevistos.</strong> Sigue estos 6 pasos (en tu App incluye temporizador interactivo):</p>
+
+      <div class="diagram-box mb-xs">{diagram_breath_426_svg()}</div>
 
       <div class="sos-steps">
         <div class="sos-step">
           <div class="sos-num">1</div>
           <div>
-            <h3>Respira 60 segundos</h3>
-            <p>Inhala 4 segundos · retén 2 segundos · exhala lento en 6 segundos (repite 5 veces).</p>
+            <h3>Respira 60 segundos (ritmo 4-2-6)</h3>
+            <p>Inhala 4 segundos · retén 2 segundos · exhala lento en 6 segundos (repite 5 ciclos completos).</p>
           </div>
         </div>
         <div class="sos-step">
           <div class="sos-num">2</div>
           <div>
-            <h3>Aplica el Reseteo Físico de 5 minutos</h3>
-            <p>Lava tu cara con agua fresca · bebe un vaso de agua · despeja 1 microespacio · camina 3 minutos sin pantalla.</p>
+            <h3>Reseteo físico de 5 minutos</h3>
+            <p>Lava tu cara con agua fresca · bebe un vaso grande de agua · despeja una superficie · camina 3 minutos sin pantalla.</p>
           </div>
         </div>
         <div class="sos-step">
           <div class="sos-num">3</div>
           <div>
-            <h3>Regresa a tu base</h3>
+            <h3>Regresa a tu base (solo tu TPU)</h3>
             <p>Suelta lo secundario por hoy. Haz únicamente tu <strong>TPU (Tarea Prioritaria Única)</strong>.</p>
           </div>
         </div>
         <div class="sos-step">
           <div class="sos-num">4</div>
           <div>
-            <h3>Reduce el ruido</h3>
+            <h3>Reduce el ruido digital</h3>
             <p>Silencia notificaciones y redes sociales durante 1 hora completa.</p>
           </div>
         </div>
@@ -1004,67 +1210,63 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
           <div class="sos-num">5</div>
           <div>
             <h3>Frase de anclaje o práctica personal (opcional)</h3>
-            <p>Repite en calma —o haz una breve oración si forma parte de tu vida—: <em>«Hoy elijo claridad, calma y dirección.»</em></p>
+            <p>Repite con calma (o haz una breve oración si forma parte de tu vida): <em>"Respiro, suelto lo secundario y resuelvo una sola cosa a la vez."</em></p>
           </div>
         </div>
         <div class="sos-step">
           <div class="sos-num">6</div>
           <div>
-            <h3>Escribe una sola cosa buena de hoy</h3>
+            <h3>Escribe una sola cosa que sí salió bien hoy</h3>
             <div class="write-line mt-xs"></div>
-            <div class="write-line"></div>
           </div>
         </div>
       </div>
     """, toc_key="hoja_sos")
 
-    # PÁG 82 — HERRAMIENTA 5: MI TRIPLE ANCLA (GUÍA — NUMERACIÓN 1–3 CORREGIDA)
-    add_page("Parte IV · Herramienta 5", f"""
+    # HERRAMIENTA 5: MI TRIPLE ANCLA (GUÍA)
+    add_page("Parte III · Herramienta 5", f"""
       <p class="eyebrow" style="color:#5F6F7E;">Herramienta 5 · Constancia real</p>
       <h1 class="h1">Mi Triple Ancla</h1>
-      <p class="lead">Tres hábitos esenciales. Mínimo esfuerzo. Máximo impacto.</p>
+      <p class="lead-sm">Tres hábitos cortos de menos de 5 minutos cada uno que sostienen tu semana incluso cuando llegas agotado.</p>
 
       <div class="card">
-        <p class="card-p">Tu vida no cambia por intentar hacer veinte cosas nuevas, sino por sostener lo que de verdad importa.</p>
-        <p class="card-p mt-xs">La <strong>Triple Ancla</strong> es tu sistema mínimo de estabilidad diaria: tres hábitos tan pequeños que puedes cumplir incluso en tus peores días, pero tan estratégicos que mantienen tu mente, tu energía y tu rumbo en orden.</p>
+        <p class="card-p">Cuando intentas cambiar diez cosas a la vez, al primer día pesado abandonas todo. La <strong>Triple Ancla</strong> recorta tu compromiso diario a tres acciones tan chicas que caben en cualquier jornada.</p>
         <div class="triple-mantra">
-          <span>Son tus no negociables.</span>
-          <span>Tu estructura interna.</span>
-          <span>Tu «aunque sea esto, hoy lo cumplo».</span>
+          <span>1 paso para tu mente · 1 paso para tu día · 1 paso para tu dinero u orden.</span>
         </div>
       </div>
 
       <div class="card card-tinted mt-md">
-        <h3 class="card-h3">¿Cómo elegir tu Triple Ancla? (3 reglas exactas)</h3>
+        <h3 class="card-h3">3 reglas para elegir tu Triple Ancla</h3>
         <div class="three-rules">
           <div class="tr-item">
             <div class="tr-num">1</div>
             <div>
-              <strong>Que no dependan de motivación.</strong>
-              <p>Si necesitas «tener ganas» para hacerlos, son demasiado grandes.</p>
+              <strong>Que funcionen incluso con poca energía.</strong>
+              <p>Si necesitas "amanecer inspirado" para hacerlos, recórtalos a la mitad.</p>
             </div>
           </div>
           <div class="tr-item">
             <div class="tr-num">2</div>
             <div>
               <strong>Que tarden menos de 5 minutos cada uno.</strong>
-              <p>Lo micro es lo sostenible. Las tres juntas toman menos de 10–15 minutos al día.</p>
+              <p>Las tres juntas toman menos de 10 minutos al día.</p>
             </div>
           </div>
           <div class="tr-item">
             <div class="tr-num">3</div>
             <div>
-              <strong>Que impacten directamente tu claridad, tu energía o tu dirección.</strong>
-              <p>Nada decorativo: solo acciones que sostienen tu día real.</p>
+              <strong>Que resuelvan un dolor real de tu semana.</strong>
+              <p>Escoge acciones que bajen ruido, ordenen tu prioridad o cuiden tu quincena.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="callout-bar mt-md">Si estos tres hábitos suceden, tu día ya no se derrumba.</div>
+      <div class="callout-bar mt-md">Si cumples tus tres anclas, tu semana se mantiene en pie.</div>
     """, toc_key="triple_ancla")
 
-    # PÁG 83 — HERRAMIENTA 5: EJEMPLOS Y PLANTILLA TRIPLE ANCLA (PARES LIMPIOS, NO 10 VIÑETAS)
+    # HERRAMIENTA 5: EJEMPLOS Y PLANTILLA TRIPLE ANCLA
     ex_html = ""
     for ex in content["tripleAnclaExamples"]:
         ex_html += f"""
@@ -1073,23 +1275,23 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
             <p>{esc(ex['desc'])}</p>
           </div>
         """
-    add_page("Parte IV · Herramienta 5", f"""
-      <p class="eyebrow" style="color:#5F6F7E;">Herramienta 5 · Inspiración y definición</p>
+    add_page("Parte III · Herramienta 5", f"""
+      <p class="eyebrow" style="color:#5F6F7E;">Herramienta 5 · Ejemplos y plantilla</p>
       <h1 class="h1">Ejemplos y Tu Triple Ancla</h1>
-      <p class="lead-sm">No copies por copiar: inspírate y escoge solo tres que encajen con tu vida real.</p>
+      <p class="lead-sm">Toma estas ideas como referencia y elige solo tres que encajen con tus horarios reales.</p>
 
       <div class="ex-list">{ex_html}</div>
 
       <div class="card card-sage-border mt-md">
-        <h3 class="card-h3" style="color:#4A5D4E;">Define aquí tu Triple Ancla (tus 3 fundamentos diarios)</h3>
-        <p class="diario-hint">Escoge los mismos tres todos los días durante al menos 30 días.</p>
+        <h3 class="card-h3" style="color:#4A5D4E;">Define aquí tu Triple Ancla (y guárdala en tu App)</h3>
+        <p class="diario-hint">Conserva las mismas tres durante 30 días antes de cambiarlas.</p>
         <div class="num-line mt-sm"><span>1.</span><div class="write-line-inline"></div></div>
         <div class="num-line mt-xs"><span>2.</span><div class="write-line-inline"></div></div>
         <div class="num-line mt-xs"><span>3.</span><div class="write-line-inline"></div></div>
       </div>
     """)
 
-    # PÁG 84 — HERRAMIENTA 6: MI DÍA BASE (CONSOLIDADO SIN DUPLICACIÓN + ÍCONO NEUTRO)
+    # HERRAMIENTA 6: MI DÍA BASE (GUÍA)
     db_html = ""
     for el in content["diaBaseElements"]:
         db_html += f"""
@@ -1101,24 +1303,24 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
             </div>
           </div>
         """
-    add_page("Parte IV · Herramienta 6", f"""
+    add_page("Parte III · Herramienta 6", f"""
       <p class="eyebrow" style="color:#4A5D4E;">Herramienta 6 · Modo estabilidad</p>
       <h1 class="h1">Mi Día Base — Qué es y qué incluye</h1>
-      <p class="lead-sm">Cuando la vida se complica —y se va a complicar— no necesitas planes perfectos: necesitas una estructura mínima para <strong>no retroceder</strong> y cuidar tu palabra contigo mismo.</p>
+      <p class="lead-sm">Cuando la semana se complica por trabajo, familia o cansancio, tu Día Base es la estructura mínima que activas para sostener lo importante sin agotarte.</p>
 
       <div class="db-list">{db_html}</div>
 
       <div class="golden-rule mt-md">
         <div class="golden-kicker">TU SUELO FIRME</div>
-        <p class="golden-text">Un Día Base bien hecho hace que los días difíciles no te destruyan… y que los días buenos te encuentren preparado.</p>
+        <p class="golden-text">Tener un Día Base escrito de antemano evita que decidas por impulso cuando ya estás cansado.</p>
       </div>
     """, toc_key="dia_base")
 
-    # PÁG 85 — HERRAMIENTA 6: PLANTILLA RELLENABLE DE MI DÍA BASE (LA HOJA QUE FALTABA!)
-    add_page("Parte IV · Herramienta 6", f"""
+    # HERRAMIENTA 6: PLANTILLA RELLENABLE DE MI DÍA BASE
+    add_page("Parte III · Herramienta 6", f"""
       <p class="eyebrow" style="color:#4A5D4E;">Herramienta 6 · Hoja rellenable</p>
       <h1 class="h1">Plantilla — Mi Día Base</h1>
-      <p class="lead-sm">Tu plan mínimo de estabilidad para días pesados, cansados o con imprevistos. Guárdalo visible junto a tu Hoja SOS.</p>
+      <p class="lead-sm">Tu plan mínimo para días pesados o con imprevistos. Guárdalo visible junto a tu Hoja SOS y en la pestaña Base de tu App.</p>
 
       <div class="stack-sm">
         <div class="card card-compact card-terra-border">
@@ -1129,17 +1331,17 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
         </div>
 
         <div class="card card-compact">
-          <h3 class="card-h3">2. Mi cuidado personal mínimo</h3>
+          <h3 class="card-h3">2. Mi cuidado físico mínimo</h3>
           <div class="write-line"></div>
         </div>
 
         <div class="card card-compact">
-          <h3 class="card-h3">3. Mi pausa de centro (silencio, gratitud, lectura u oración opcional)</h3>
+          <h3 class="card-h3">3. Mi pausa de centro (silencio, respiración, lectura u oración opcional)</h3>
           <div class="write-line"></div>
         </div>
 
         <div class="card card-compact">
-          <h3 class="card-h3">4. Mi límite diario de gastos en días difíciles ($)</h3>
+          <h3 class="card-h3">4. Mi límite diario de gastos variables en días difíciles ($ MXN)</h3>
           <div class="write-line"></div>
         </div>
 
@@ -1149,29 +1351,28 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
         </div>
       </div>
 
-      <div class="callout-bar mt-sm">Cuando todo falle, regreso a mi base.</div>
+      <div class="callout-bar mt-sm">Cuando la semana se complica, regreso a mi base.</div>
     """)
 
-    # PÁG 86 — CIERRE INSTITUCIONAL (SIN FIRMA PERSONAL)
+    # CIERRE INSTITUCIONAL
     add_page("Cierre", f"""
       <div class="goodbye-wrap">
         {logo_svg(68, "#4A5D4E")}
         <div class="goodbye-brand">VIDA EN ORDEN</div>
         <div class="short-rule" style="margin: 18px auto;"></div>
-        <h1 class="goodbye-title">Gracias por darte esta oportunidad.</h1>
-        <p class="goodbye-p">Te mereces la vida que estás construyendo: más clara, más firme y con más paz.</p>
-        <p class="goodbye-p">Ojalá este método te acompañe muchos años. Ojalá sigas avanzando simple, constante, con intención y dirección.</p>
-        <p class="goodbye-p"><strong>Lo mejor todavía viene.</strong></p>
-        <div class="goodbye-sign">— VIDA EN ORDEN · Menos ruido. Más vida.</div>
+        <h1 class="goodbye-title">Gracias por darte estos 30 días.</h1>
+        <p class="goodbye-p">Conserva tu App Interactiva en la pantalla de inicio de tu celular y vuelve a tu Día Base o a tu Hoja SOS cada vez que una semana se ponga pesada.</p>
+        <p class="goodbye-p">Si necesitas ayuda con tu acceso o respaldo, escríbenos a <strong>{esc(meta.get('supportEmail', 'contacto.vidaenorden@gmail.com'))}</strong>.</p>
+        <div class="goodbye-sign">VIDA EN ORDEN · Menos ruido. Más vida.</div>
       </div>
     """, hide_chrome=True)
 
-    # PÁG 87 — CONTRAPORTADA INSTITUCIONAL (SIN INICIALES PERSONALES)
+    # CONTRAPORTADA INSTITUCIONAL
     add_page("", f"""
       <div class="back-cover">
         {logo_svg(84, "#232320")}
         <div class="back-brand">VIDA EN ORDEN</div>
-        <div class="back-sub">Sistema de 30 Días · Método V.I.D.A.</div>
+        <div class="back-sub">App Interactiva de 30 Días + Cuaderno de Trabajo</div>
         <div class="back-slogan">{esc(meta['subtitle'])}</div>
         <div class="back-meta">
           <span>{esc(meta['edition'])}</span>
@@ -1183,55 +1384,183 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict]:
       </div>
     """, extra_class="page-cover", hide_chrome=True)
 
-    # RELLENAR ÍNDICE (PÁG 3) CON LOS NÚMEROS REALES VERIFICADOS
+    # RELLENAR ÍNDICE CLICABLE + CONSTRUIR MARCADORES PDF (OUTLINE)
     toc_entries = [
         ("Parte I · Fundamento y Punto de Partida", [
-            ("Bienvenido al Método V.I.D.A. (10 min/día)", toc_map["parte1"]),
-            ("El Método V.I.D.A. (4 pilares)", toc_map["metodo_vida"]),
-            ("Test Inicial — ¿Dónde estás hoy? (5 Dimensiones)", toc_map["test_inicial"]),
-            ("Mini-Manual en 3 pasos + Hoja Maestra (10 Reglas)", toc_map["mini_manual"]),
-            ("Las 3 Bases del Método (Mente, Día y Dinero)", toc_map["tres_bases"]),
-            ("Mapa del Método, Preparación y Día Ordenado", toc_map["mapa_metodo"]),
+            ("Por qué existe este sistema (qué descartamos)", "origen"),
+            ("Tu App Interactiva + este Cuaderno (10 min/día)", "parte1"),
+            ("El Método V.I.D.A. y Diagrama de Ciclo", "metodo_vida"),
+            ("Test Inicial — ¿Dónde estás hoy? (5 Dimensiones)", "test_inicial"),
+            ("Mini-Manual en 3 pasos + Hoja Maestra (10 Reglas)", "mini_manual"),
+            ("Las 3 Bases del Método + Regla 3-2-1 visual", "tres_bases"),
+            ("Mapa del Método, Preparación y Día Ordenado", "mapa_metodo"),
         ]),
-        ("Parte II · Los 30 Días del Sistema", [
-            ("Semana 1 · Orden Mental y Calma (Días 1–7)", toc_map["semana_1"]),
-            ("Semana 2 · Claridad y Estructura Diaria (Días 8–14)", toc_map["semana_2"]),
-            ("Semana 3 · Orden del Dinero (Días 15–21)", toc_map["semana_3"]),
-            ("Semana 4 · Integración y Hábitos (Días 22–30)", toc_map["semana_4"]),
-            ("Mantenimiento Mensual y Evaluación Día 1 vs. Día 30", toc_map["mantenimiento"]),
+        ("Parte II · Los 30 Días del Sistema (con Ejemplos y Plan B)", [
+            ("Semana 1 · Orden Mental y Calma (Días 1-7)", "semana_1"),
+            ("Semana 2 · Claridad y Estructura Diaria (Días 8-14)", "semana_2"),
+            ("Semana 3 · Orden del Dinero en Pesos (Días 15-21)", "semana_3"),
+            ("Semana 4 · Integración y Hábitos (Días 22-30)", "semana_4"),
+            ("Mantenimiento Mensual y Evaluación Día 1 vs. Día 30", "mantenimiento"),
         ]),
-        ("Parte III · Cuaderno Diario", [
-            ("Cuaderno Diario — 30 Días · 30 Frases (Día 01 al Día 30)", toc_map["cuaderno_diario"]),
-        ]),
-        ("Parte IV · Kit de Herramientas y Plantillas", [
-            ("Introducción al Kit y qué es la TPU", toc_map["kit_herramientas"]),
-            ("Tablas 1 y 2 — Registro Semanal y Mini-Metas de Dinero", toc_map["tablas_finanzas"]),
-            ("Plantilla 1 — Mi Rutina Base", toc_map["plantilla_rutina"]),
-            ("Plantilla 2 — Mi Semana Estable", toc_map["plantilla_semana"]),
-            ("Plantilla 3 — Mi Dinero en Orden (Regla 3–2–1)", toc_map["plantilla_dinero"]),
-            ("Herramienta 4 — Hoja SOS (Días Difíciles)", toc_map["hoja_sos"]),
-            ("Herramienta 5 — Mi Triple Ancla (Guía + Plantilla)", toc_map["triple_ancla"]),
-            ("Herramienta 6 — Mi Día Base (Guía + Plantilla)", toc_map["dia_base"]),
+        ("Parte III · Ejemplos Resueltos y Kit de Herramientas", [
+            ("3 Ejemplos Reales Resueltos (Diario, Finanzas 3-2-1 y Día Base)", "ejemplos_resueltos"),
+            ("Kit de Herramientas y qué es la TPU", "kit_herramientas"),
+            ("Tablas 1 y 2 — Registro Semanal y Mini-Metas de Dinero", "tablas_finanzas"),
+            ("Plantilla 1 — Mi Rutina Base", "plantilla_rutina"),
+            ("Plantilla 2 — Mi Semana Estable", "plantilla_semana"),
+            ("Plantilla 3 — Mi Dinero en Orden (Regla 3-2-1)", "plantilla_dinero"),
+            ("Herramienta 4 — Hoja SOS + Respiración 4-2-6", "hoja_sos"),
+            ("Herramienta 5 — Mi Triple Ancla (Guía + Plantilla)", "triple_ancla"),
+            ("Herramienta 6 — Mi Día Base (Guía + Plantilla)", "dia_base"),
         ]),
     ]
 
     toc_html_groups = ""
+    outline: list[tuple[int, str, int]] = []
     for group_title, rows in toc_entries:
-        rows_html = "".join(
-            f"<div class='toc-row'><span class='toc-label'>{esc(lbl)}</span><span class='toc-dots'></span><span class='toc-pg'>{pg:02d}</span></div>"
-            for lbl, pg in rows
-        )
+        first_pg = toc_map[rows[0][1]]
+        outline.append((1, group_title, first_pg))
+        rows_html = ""
+        for lbl, key in rows:
+            pg = toc_map[key]
+            outline.append((2, lbl, pg))
+            rows_html += (
+                f"<a class='toc-row' href='#sec-{esc(key)}'>"
+                f"<span class='toc-label'>{esc(lbl)}</span>"
+                f"<span class='toc-dots'></span>"
+                f"<span class='toc-pg'>{pg:02d}</span></a>"
+            )
         toc_html_groups += f"<div class='toc-group'><div class='toc-group-title'>{esc(group_title)}</div>{rows_html}</div>"
 
     toc_body = f"""
-      <p class="eyebrow">Mapa del cuaderno</p>
+      <p class="eyebrow">Mapa interactivo del cuaderno (toca cualquier tema para saltar)</p>
       <h1 class="h1">Índice General</h1>
-      <p class="lead-sm">Todo el sistema organizado para que encuentres cualquier día, tabla o plantilla en segundos.</p>
+      <p class="lead-sm">Encuentra cualquier semana, ejemplo resuelto o plantilla con un solo toque.</p>
       <div class="toc-wrap">{toc_html_groups}</div>
     """
     pages[toc_index] = pages[toc_index].replace("__TOC_PLACEHOLDER__", toc_body)
 
-    return pages, toc_map
+    return pages, toc_map, outline
+
+
+def build_diario_bonus_pages(tokens: dict, content: dict) -> tuple[list[str], list[tuple[int, str, int]]]:
+    """Construye el bono imprimible separado: Cuaderno Diario de 30 Días (32 páginas)."""
+    dim_colors = tokens["colors"]["dimensions"]
+    meta = content["meta"]
+    pages: list[str] = []
+    outline: list[tuple[int, str, int]] = []
+
+    def add_page(running: str, body: str, extra_class: str = "", hide_chrome: bool = False) -> int:
+        pnum = len(pages) + 1
+        pages.append(page_shell(pnum, running, body, extra_class=extra_class, hide_chrome=hide_chrome))
+        return pnum
+
+    # Portada del Bono Imprimible
+    add_page("", f"""
+      <div class="section-cover">
+        <div class="week-badge" style="background:#4A5D4E;">BONO IMPRIMIBLE INCLUIDO · 30 HOJAS</div>
+        <h1 class="week-cover-title">Cuaderno Diario</h1>
+        <h2 class="section-cover-sub">Registro en papel · Día 01 al Día 30</h2>
+        <div class="week-rule" style="background:#4A5D4E;"></div>
+        <p class="section-cover-copy">
+          Este archivo viene separado de tu guía principal para que puedas imprimir solo las hojas que necesites (o usarlo en tableta con lápiz digital) mientras llevas tu avance en la App Interactiva VIDA EN ORDEN.
+        </p>
+        <p class="section-cover-copy">
+          Cada hoja incluye la microacción exacta del día, escala de estado mental, espacio para tu TPU, registro rápido Regla 3-2-1 y cierre breve.
+        </p>
+        <div class="section-cover-quote">"Lo que anotas en 2 minutos te quita horas de ruido mental."</div>
+      </div>
+    """, extra_class="page-week-cover", hide_chrome=True)
+    outline.append((1, "Portada — Cuaderno Diario (30 Días)", 1))
+
+    seen_weeks: set[int] = set()
+    for w in content["weeks"]:
+        wcol = dim_colors[w["accent"]]
+        for d in w["days"]:
+            pnum = add_page(f"Cuaderno Diario · Semana {w['number']}", f"""
+              <div class="diario-head" style="border-left: 4px solid {wcol};">
+                <div class="diario-top-row">
+                  <span class="diario-day-tag" style="background:{wcol};">DÍA {d['day']:02d} / 30</span>
+                  <span class="diario-date">Fecha: _____ / _____ / _______</span>
+                </div>
+                <h2 class="diario-title">{esc(d['title'])}</h2>
+                <p class="diario-quote">"{esc(d['quote'])}"</p>
+              </div>
+
+              <div class="diario-section">
+                <div class="diario-label">1. Estado mental hoy <span class="diario-hint">(encierra cómo llegas)</span></div>
+                <div class="mood-scale">
+                  <span><strong>1</strong> Saturada</span>
+                  <span><strong>2</strong> Inquieta</span>
+                  <span><strong>3</strong> Neutra</span>
+                  <span><strong>4</strong> Enfocada</span>
+                  <span><strong>5</strong> Clara</span>
+                </div>
+              </div>
+
+              <div class="diario-section">
+                <div class="diario-label">2. Intención y TPU del día <span class="diario-hint">(tu prioridad principal hoy)</span></div>
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+              </div>
+
+              <div class="diario-section">
+                <div class="diario-label-row">
+                  <span class="diario-label">3. Microacción del día</span>
+                  <span class="diario-done">☐ Cumplida</span>
+                </div>
+                <div class="diario-micro-reminder">{esc(d['microaction'])}</div>
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+              </div>
+
+              <div class="diario-section">
+                <div class="diario-label">4. Gasto consciente <span class="diario-hint">(N = Necesario · U = Útil · I = Impulso)</span></div>
+                <table class="expense-mini-table">
+                  <thead>
+                    <tr>
+                      <th style="width:52%;">Concepto</th>
+                      <th style="width:24%;">Monto ($ MXN)</th>
+                      <th style="width:24%; text-align:center;">Regla 3-2-1</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td></td><td></td><td class="td-center">N &nbsp;·&nbsp; U &nbsp;·&nbsp; I</td></tr>
+                    <tr><td></td><td></td><td class="td-center">N &nbsp;·&nbsp; U &nbsp;·&nbsp; I</td></tr>
+                    <tr><td></td><td></td><td class="td-center">N &nbsp;·&nbsp; U &nbsp;·&nbsp; I</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="diario-section">
+                <div class="diario-label">5. Cierre breve del día <span class="diario-hint">(¿qué funcionó hoy? ¿qué suelto?)</span></div>
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+                <div class="write-line"></div>
+              </div>
+            """)
+            if w["number"] not in seen_weeks:
+                seen_weeks.add(w["number"])
+                outline.append((1, f"Semana {w['number']} · {w['title']} ({w['daysRange']})", pnum))
+
+    # Contraportada del bono
+    add_page("", f"""
+      <div class="back-cover">
+        {logo_svg(72, "#4A5D4E")}
+        <div class="back-brand">VIDA EN ORDEN</div>
+        <div class="back-sub">Bono Imprimible · Cuaderno Diario 30 Días</div>
+        <div class="back-slogan">{esc(meta['subtitle'])}</div>
+        <div class="back-meta">
+          <span>{esc(meta['edition'])}</span>
+          <span>·</span>
+          <span>{esc(meta['instagram'])}</span>
+          <span>·</span>
+          <span>{esc(meta['linktree'])}</span>
+        </div>
+      </div>
+    """, extra_class="page-cover", hide_chrome=True)
+
+    return pages, outline
 
 
 def build_html_document(tokens: dict, pages: list[str], print_mode: bool = False) -> str:
@@ -2202,6 +2531,86 @@ def build_html_document(tokens: dict, pages: list[str], print_mode: bool = False
   .back-sub {{ font-size: 13px; color: {c['textSecondary']}; margin-top: 6px; }}
   .back-slogan {{ font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 18px; color: {c['accent']}; margin: 18px 0 36px; }}
   .back-meta {{ display: inline-flex; gap: 10px; padding: 10px 20px; border-radius: 999px; background: {bg_tinted}; font-size: 11.5px; color: {c['textSecondary']}; font-weight: 600; }}
+
+  /* Fase 0 — Blindaje Anti-IA: diagramas, ejemplos resueltos, Plan B y TOC clicable */
+  .mb-xs {{ margin-bottom: 10px; }}
+  a.toc-row {{ text-decoration: none; color: inherit; }}
+  .transparency-box {{
+    background: {bg_tinted};
+    border: 1px solid {c['border']};
+    border-left: 4px solid {c['primary']};
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: {c['textSecondary']};
+  }}
+  .transparency-box strong {{ color: {c['textPrimary']}; }}
+  .diagram-box {{
+    background: {bg_card};
+    border: 1px solid {c['border']};
+    border-radius: 12px;
+    padding: 10px 12px;
+  }}
+  .day-card-full {{
+    padding: 20px 22px;
+  }}
+  .day-card-full .day-idea {{ font-size: 13px; line-height: 1.58; margin-bottom: 12px; }}
+  .day-card-full .day-box {{ padding: 12px 14px; margin-bottom: 12px; }}
+  .day-card-full .day-box p {{ font-size: 12.6px; line-height: 1.52; }}
+  .day-example-box {{
+    background: #F2F6F2;
+    border: 1px solid #D4DFD5;
+    border-left: 4px solid #4A5D4E;
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+  }}
+  .day-planb-box {{
+    background: #FBF4EF;
+    border: 1px solid #EBD7CA;
+    border-left: 4px solid #C67D5B;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }}
+  .day-sub-label {{
+    font-size: 9.8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }}
+  .day-example-box p, .day-planb-box p {{
+    font-size: 12px;
+    line-height: 1.5;
+    color: {c['textPrimary']};
+  }}
+  .eval-split {{
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+    align-items: center;
+  }}
+  .pentagon-wrap {{
+    background: {bg_card};
+    border: 1px solid {c['border']};
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+  }}
+  .pentagon-legend {{
+    font-size: 10px;
+    color: {c['textSecondary']};
+    margin-top: 2px;
+  }}
+  .solved-table td {{
+    font-size: 11.4px;
+    padding: 6px 8px;
+  }}
+  .triple-mantra {{
+    display: block;
+    text-align: center;
+  }}
 </style>
 </head>
 <body>
@@ -2211,24 +2620,32 @@ def build_html_document(tokens: dict, pages: list[str], print_mode: bool = False
 """
 
 
-def scrub_metadata(pdf_path: Path, meta: dict) -> None:
-    """Limpia por completo metadatos del navegador y asigna metadatos institucionales anónimos."""
+def scrub_metadata(pdf_path: Path, meta: dict, outline: list[tuple[int, str, int]] | None = None) -> None:
+    """Limpia por completo metadatos del navegador, escribe marcadores (outline) y asigna metadatos institucionales anónimos."""
     tmp_path = pdf_path.with_suffix(".tmp.pdf")
     doc = pymupdf.open(pdf_path)
     doc.set_metadata({
         "title": meta["title"],
         "author": meta["author"],
         "subject": f"{meta['methodFull']} — {meta['subtitle']}",
-        "keywords": f"VIDA EN ORDEN, Método VIDA, Sistema de 30 Días, {meta['instagram']}",
+        "keywords": f"VIDA EN ORDEN, Método VIDA, App 30 Días, Cuaderno de Trabajo, {meta['instagram']}",
         "creator": meta["author"],
         "producer": meta["author"],
     })
+    if outline:
+        doc.set_toc([[lvl, title, page] for lvl, title, page in outline])
     doc.save(tmp_path, garbage=4, deflate=True)
     doc.close()
     tmp_path.replace(pdf_path)
 
 
-def render_pdf(html_str: str, out_path: Path, meta: dict, expected_pages: int) -> None:
+def render_pdf(
+    html_str: str,
+    out_path: Path,
+    meta: dict,
+    expected_pages: int,
+    outline: list[tuple[int, str, int]] | None = None,
+) -> None:
     chrome_path = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     launch_kwargs = {"headless": True}
     if chrome_path:
@@ -2248,16 +2665,18 @@ def render_pdf(html_str: str, out_path: Path, meta: dict, expected_pages: int) -
         )
         browser.close()
 
-    scrub_metadata(out_path, meta)
+    scrub_metadata(out_path, meta, outline=outline)
 
     doc = pymupdf.open(out_path)
     actual = len(doc)
     md = doc.metadata
+    toc_len = len(doc.get_toc())
+    annots = sum(len(list(pg.links())) for pg in doc)
     doc.close()
     if actual != expected_pages:
         raise RuntimeError(f"{out_path.name}: se esperaban {expected_pages} páginas, pero se generaron {actual} (posible desborde CSS).")
     size_kb = out_path.stat().st_size / 1024
-    print(f"✓ {out_path.relative_to(REPO_ROOT)} — {actual} págs · {size_kb:.0f} KB · Author={md.get('author')!r}")
+    print(f"✓ {out_path.relative_to(REPO_ROOT)} — {actual} págs · {size_kb:.0f} KB · bookmarks={toc_len} · links={annots} · Author={md.get('author')!r}")
 
 
 def main() -> None:
@@ -2265,20 +2684,43 @@ def main() -> None:
     content = json.loads(CONTENT_PATH.read_text(encoding="utf-8"))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    pages, toc_map = build_pages(tokens, content)
+    pages, toc_map, outline = build_pages(tokens, content)
     expected = len(pages)
-    print(f"Generando sistema completo ({expected} páginas verificadas)...")
+    print(f"Generando Cuaderno Principal ({expected} páginas densas verificadas)...")
     print("Mapa de índice:", json.dumps(toc_map, ensure_ascii=False))
 
-    # 1. Edición Digital Editorial
+    # 1. Edición Digital Editorial (con índice clicable y marcadores)
     html_digital = build_html_document(tokens, pages, print_mode=False)
-    render_pdf(html_digital, OUT_DIR / "VIDA-EN-ORDEN-Sistema-30-Dias-Digital.pdf", content["meta"], expected)
+    render_pdf(
+        html_digital,
+        OUT_DIR / "VIDA-EN-ORDEN-Sistema-30-Dias-Digital.pdf",
+        content["meta"],
+        expected,
+        outline=outline,
+    )
 
     # 2. Edición Imprimible (ahorro de tinta)
     html_print = build_html_document(tokens, pages, print_mode=True)
-    render_pdf(html_print, OUT_DIR / "VIDA-EN-ORDEN-Sistema-30-Dias-Impresion.pdf", content["meta"], expected)
+    render_pdf(
+        html_print,
+        OUT_DIR / "VIDA-EN-ORDEN-Sistema-30-Dias-Impresion.pdf",
+        content["meta"],
+        expected,
+        outline=outline,
+    )
 
-    print("\nListo: ambas ediciones generadas sin metadatos personales y con 100% de coherencia.")
+    # 3. Bono Imprimible Aparte: Cuaderno Diario (30 hojas diarias)
+    diario_pages, diario_outline = build_diario_bonus_pages(tokens, content)
+    html_diario = build_html_document(tokens, diario_pages, print_mode=True)
+    render_pdf(
+        html_diario,
+        OUT_DIR / "VIDA-EN-ORDEN-Cuaderno-Diario-Imprimible-30-Dias.pdf",
+        content["meta"],
+        len(diario_pages),
+        outline=diario_outline,
+    )
+
+    print("\nListo: guía principal (Digital + Impresión) y bono imprimible de 30 hojas generados sin metadatos personales.")
 
 
 if __name__ == "__main__":

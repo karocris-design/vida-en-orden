@@ -17,7 +17,7 @@
       priorityWhy: 'Cuando la mente está saturada, todo se siente el doble de pesado: te cuesta concentrarte, duermes peor y cualquier imprevisto te drena.',
       microAction: 'Toma una hoja o nota del teléfono y escribe durante 3 minutos todo lo que tienes dando vueltas en la cabeza, sin ordenarlo ni filtrarlo. Luego subraya solo 2 cosas que sí importan hoy.',
       microActionWhy: 'Al pasar tus pendientes al papel, tu cerebro deja de repetirlos en círculo para “no olvidarlos” y baja la tensión casi de inmediato.',
-      quote: '“Lo que escribo dejo de cargarlo.”',
+      quote: '“Lo que anoto dejo de cargarlo.”',
       bandCopy: {
         low: 'Tu mente trae mucho ruido y pendientes acumulados; vaciarla en papel te dará alivio rápido.',
         mid: 'Alternas ratos de claridad con momentos de saturación o distracciones con el celular.',
@@ -34,11 +34,11 @@
       toolName: 'Tu Día Base',
       strengthCopy: 'Tienes una buena noción de tus prioridades y logras darle forma a tu día sin vivir apagando incendios a cada hora.',
       strengthTip: 'Usa este buen sentido de orden para reservar un pequeño bloque fijo a tu área prioritaria cada semana.',
-      priorityCopy: 'Sientes que el día se te escapa entre urgencias, prisas o improvisación. No necesitas una agenda rígida ni perfecta; necesitas un esqueleto simple que te sostenga.',
+      priorityCopy: 'Sientes que el día se te escapa entre urgencias, prisas o improvisación. Con un esqueleto diario de solo 3 momentos fijos recuperas el control sin horarios rígidos.',
       priorityWhy: 'Sin 2 o 3 prioridades claras al arrancar, terminas muy ocupado al final del día pero con la sensación frustrante de no haber avanzado en lo importante.',
       microAction: 'Define hoy solo 3 momentos ancla para mañana: qué haces los primeros 10 minutos al despertar, cuál será tu prioridad número 1 y a qué hora cierras tus pendientes.',
       microActionWhy: 'Tener 3 puntos fijos en el día elimina la sensación de caos y te devuelve el control sin sentirte encerrado en un horario estricto.',
-      quote: '“Un día ordenado no es perfecto. Es un día donde tú llevas el volante.”',
+      quote: '“Un día con 3 puntos fijos te devuelve el volante.”',
       bandCopy: {
         low: 'El día te está llevando con prisas e improvisación; necesitas 2 o 3 prioridades simples.',
         mid: 'Algunos días fluyen bien, pero en otros pierdes el ritmo entre urgencias.',
@@ -55,11 +55,11 @@
       toolName: 'Descanso real de 10 minutos',
       strengthCopy: 'Cuidas tu descanso y sabes reconocer cuándo parar. Esa energía estable es el combustible que te permite rendir sin agotarte.',
       strengthTip: 'Protege tus horas de sueño y pausas sin pantalla: son la base que sostiene todo lo demás en tu semana.',
-      priorityCopy: 'Tu cansancio no siempre viene de hacer demasiado, sino de no darte pausas verdaderas, dormir poco o descansar pegado a las pantallas.',
+      priorityCopy: 'Tu cansancio se acumula por dormir poco, correr entre pendientes y tratar de descansar mirando pantallas que siguen acelerando tu cabeza.',
       priorityWhy: 'Cuando la pila está baja, incluso las tareas fáciles se sienten cuesta arriba y cuesta el triple sostener cualquier buen hábito.',
       microAction: 'Regálate hoy 10 minutos de descanso verdadero: sin celular, sin televisión y sin hacer dos cosas a la vez. Respira profundo, camina despacio o quédate en silencio.',
       microActionWhy: 'Diez minutos reales sin estímulos ni pantallas le permiten a tu sistema nervioso bajar revoluciones y recuperar claridad.',
-      quote: '“Descansar no es dejar de trabajar; es recuperar claridad.”',
+      quote: '“Diez minutos sin pantallas recargan más que una hora frente al celular.”',
       bandCopy: {
         low: 'Tu batería está baja y tu cuerpo pide pausas reales sin pantallas ni apuros.',
         mid: 'Tu energía alcanza para sacar el día, pero sueles terminar cansado y sin reserva.',
@@ -80,7 +80,7 @@
       priorityWhy: 'No saber exactamente en qué se va el dinero genera preocupación constante en el fondo de la mente, aunque no lo notes todo el día.',
       microAction: 'Anota hoy 1 solo gasto del día (grande o pequeño) y clasifícalo con una palabra: Necesario, Útil o Impulso. Sin culpa, solo para observar con claridad.',
       microActionWhy: 'Empezar con un solo gasto rompe el miedo a mirar tus números y activa decisiones mucho más conscientes desde el primer día.',
-      quote: '“El dinero no se arregla pensando, se arregla registrando.”',
+      quote: '“Mirar tus gastos en pesos quita la niebla desde el primer día.”',
       bandCopy: {
         low: 'Hay incertidumbre o tensión con tus gastos; empezar a anotarlos de forma simple te dará mucha paz.',
         mid: 'Tienes una idea general de tus gastos, pero aún hay fugas pequeñas o compras por impulso.',
@@ -101,7 +101,7 @@
       priorityWhy: 'Sin una versión mínima para los días difíciles, cada tropiezo se vuelve un reinicio desde cero y te hace dudar de tu propia palabra.',
       microAction: 'Elige tu Triple Ancla para mañana: 1 acción pequeñísima para tu mente, 1 para tu día y 1 para tu orden/dinero. Que las tres juntas tomen menos de 10 minutos.',
       microActionWhy: 'Cumplir acciones tan pequeñas que casi no puedes fallar reconstruye tu confianza y crea impulso real día tras día.',
-      quote: '“Lo pequeño, sostenido, sostiene todo.”',
+      quote: '“Tres pasos cortos sostienen un mes entero.”',
       bandCopy: {
         low: 'Te cuesta sostener rutinas; necesitas bajar el tamaño de tus metas a versiones mínimas de 5 minutos.',
         mid: 'Sostienes algunos hábitos buenos, pero en días pesados se te rompen con facilidad.',
@@ -779,7 +779,7 @@
 
   function updateMicroActionLabel() {
     els.microactionDoneLabel.textContent = state.microActionDone
-      ? '¡Hecho! Hoy ya avanzaste 1% hacia tu orden'
+      ? '✓ ¡Listo! Primer paso cumplido hoy'
       : 'Marcar este tip como hecho hoy';
   }
 

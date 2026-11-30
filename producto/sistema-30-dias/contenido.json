@@ -1,109 +1,150 @@
 {
   "meta": {
-    "title": "VIDA EN ORDEN — Sistema de 30 Días",
+    "title": "VIDA EN ORDEN — App Interactiva de 30 Días + Cuaderno de Trabajo",
     "subtitle": "Menos ruido. Más vida.",
     "methodFull": "Método V.I.D.A. (Vida, Intención, Dirección, Acción)",
-    "tagline": "Organiza tu vida, calma tu mente y estabiliza tu dinero con sistemas simples.",
+    "tagline": "Cuaderno de trabajo e imprimible incluido con tu App Interactiva de 30 Días: 10 minutos diarios para bajar el ruido mental, ordenar tu semana y controlar tus gastos en pesos.",
     "author": "VIDA EN ORDEN",
     "edition": "Edición 2026",
     "instagram": "@vida.orden",
     "linktree": "linktr.ee/VidaOrden",
+    "supportEmail": "contacto.vidaenorden@gmail.com",
+    "transparencyNote": "VIDA EN ORDEN es un proyecto editorial independiente pensado para adultos ocupados en México y Latinoamérica. Diseñamos herramientas cortas de 10 minutos, probadas con adultos reales antes de publicarlas. Este material es práctico y cotidiano; no sustituye terapia psicológica ni asesoría financiera profesional.",
     "expenseRule": {
-      "name": "Regla 3–2–1",
+      "name": "Regla 3-2-1",
       "categories": [
-        { "code": "3", "short": "N", "label": "Necesario", "desc": "Sostiene tu vida básica, salud, hogar o compromisos fijos." },
-        { "code": "2", "short": "U", "label": "Útil", "desc": "No es indispensable, pero aporta valor real o te ahorra desgaste." },
-        { "code": "1", "short": "I", "label": "Impulso", "desc": "Antojo, compra rápida o gasto emocional no planeado." }
+        {
+          "code": "3",
+          "short": "N",
+          "label": "Necesario",
+          "desc": "Sostiene tu vida básica: renta, despensa, salud, escuela, transporte fijo o servicios."
+        },
+        {
+          "code": "2",
+          "short": "U",
+          "label": "Útil",
+          "desc": "Aporta valor real, te ahorra desgaste o mejora tu trabajo y descanso, aunque podrías ajustarlo."
+        },
+        {
+          "code": "1",
+          "short": "I",
+          "label": "Impulso",
+          "desc": "Antojo de paso, envío pedido por cansancio o compra rápida que no tenías planeada."
+        }
       ]
     }
   },
   "manifesto": {
     "eyebrow": "Punto de partida",
-    "title": "Este no es un manual para convertirte en alguien más.",
-    "lead": "Es un punto de regreso.",
+    "title": "Hecho para los jueves pesados, cuando la cabeza ya no da más",
+    "lead": "Si abriste este sistema probablemente no te faltan ganas: te sobran pestañas abiertas en la cabeza.",
     "paragraphs": [
-      "Aquí recuperas el mando que dejaste caer entre el ruido, las prisas y la vida sin pausa.",
-      "Este espacio es tuyo: para ordenar, para aclarar, para levantarte con la frente en alto y caminar con intención.",
-      "No vienes a impresionar a nadie; vienes a retomar tu rumbo."
+      "Llegas al jueves cansado, sientes que trabajaste todo el día sin avanzar en lo importante, y cuando abres la app del banco no sabes en qué se fueron $800 pesos de la quincena.",
+      "Este cuaderno acompaña a tu App Interactiva de 30 Días y está diseñado para esas semanas normales y apretadas, con trabajo, familia, tráfico y pendientes, donde nadie tiene dos horas libres a las 5 de la mañana.",
+      "La regla aquí es directa: si un hábito pide más de 10 minutos o depende de amanecer motivado, se rompe al tercer día. Aquí trabajas con pasos cortos que caben en tu vida real."
     ],
-    "closing": "Aquí empieza tu vida en orden."
+    "closing": "Empiezas donde estás hoy, con el tiempo y la energía que sí tienes."
+  },
+  "originStory": {
+    "eyebrow": "Por qué existe este sistema",
+    "title": "Qué probamos antes (y qué descartamos porque falla en la vida real)",
+    "lead": "Antes de armar VIDA EN ORDEN probamos las fórmulas clásicas de organización en semanas reales de oficina, casa y quincenas apretadas. Varias sonaban muy bien en teoría, pero se rompían antes del primer viernes.",
+    "discarded": [
+      {
+        "title": "Agendas con 15 bloques por hora",
+        "body": "Basta que se retrase una junta, se enferme un hijo o haya tráfico pesado para que todo el horario se desmorone y termines el día con culpa."
+      },
+      {
+        "title": "Presupuestos de 20 categorías en Excel",
+        "body": "Al quinto día nadie quiere abrir la computadora a las 10 de la noche para clasificar un estacionamiento de $35 pesos. Si registrar cuesta trabajo, se abandona."
+      },
+      {
+        "title": "Rutinas de 90 minutos al despertar",
+        "body": "Quien sale temprano al trabajo o prepara desayunos escolares necesita una rutina de 5 a 10 minutos que sobreviva a una mala noche de sueño."
+      }
+    ],
+    "kept": [
+      "Una App interactiva en el celular (sin cuentas ni suscripciones) para usar en 10 minutos desde el sofá o el transporte.",
+      "Este cuaderno de apoyo con ejemplos reales en pesos, diagramas claros y un Plan B de 2 minutos para los días en que llegas fundido.",
+      "Un bono aparte con las 30 hojas del Cuaderno Diario listo para imprimir solo si disfrutas escribir a mano."
+    ]
   },
   "intro": {
-    "eyebrow": "Calma… dame 10 minutos",
-    "title": "Bienvenido al Método V.I.D.A.",
-    "lead": "Este no es un programa complicado ni una lista infinita de tareas. Es una guía clara para recuperar estabilidad en tu mente, en tu día y en tu dinero, usando pasos que cualquier persona puede sostener.",
+    "eyebrow": "Cómo sacarle jugo en 10 minutos",
+    "title": "Tu App Interactiva + este Cuaderno de Trabajo",
+    "lead": "Este PDF funciona en pareja con tu App de 30 Días. La app lleva tu progreso, temporizadores y gastos diarios en el celular; este cuaderno te da los ejemplos resueltos, la lectura con calma y las hojas para imprimir.",
     "blocks": [
       {
-        "title": "Qué es este sistema",
-        "body": "Un método práctico para bajar el ruido mental, ordenar tu día y construir un control financiero simple. Está diseñado para personas que se sienten saturadas, dispersas o cansadas del caos. Aquí no perseguimos «productividad extrema»; buscamos estabilidad real."
+        "title": "Qué resuelve este sistema",
+        "body": "Te da una ruta paso a paso de 4 semanas para vaciar pendientes de la cabeza, armar un día realista con una sola prioridad fuerte y ver con claridad en qué se te va la quincena usando solo tres etiquetas."
       },
       {
-        "title": "Qué puedes esperar",
-        "body": "Claridad, simplicidad y hábitos que sí se pueden mantener. Nada de cambios drásticos ni exigencias irreales. Cada herramienta aquí tiene un propósito: ayudarte a vivir ligero, con paz y dirección."
+        "title": "Qué puedes esperar en 30 días",
+        "body": "Pasos concretos que puedes cumplir incluso cuando el trabajo o la casa aprietan. Cada ejercicio dura entre 3 y 10 minutos y trae un Plan B más corto para los días de cansancio extremo."
       },
       {
-        "title": "Cómo usarlo (solo 10 minutos al día)",
-        "body": "Cada día tendrás una microacción concreta enfocada en una de las bases del método, más un registro breve de gasto consciente. Lee, aplica y registra. Diez minutos son suficientes si eres constante. No corras ni te exijas de más: lo importante es avanzar."
+        "title": "Cómo usarlo cada día (App + Cuaderno)",
+        "body": "Abre tu día en la app (o léelo aquí), haz la microacción de 3 a 10 minutos y registra al menos un gasto del día. Si un día fallas, al siguiente retomas sin empezar de cero ni sentir culpa."
       },
       {
-        "title": "Cómo se ve el «éxito» después de 30 días",
+        "title": "Señales reales de avance al terminar el mes",
         "bullets": [
-          "Tu mente está más clara y menos saturada.",
-          "Tu día tiene estructura, no improvisación eterna.",
-          "Tu dinero empieza a ordenarse sin estrés ni complicaciones.",
-          "Sientes más calma, más dirección y menos ruido."
+          "Tienes tus pendientes fuera de la cabeza en una lista corta y manejable.",
+          "Cuentas con un Día Base que te sostiene cuando se desacomoda la semana.",
+          "Sabes exactamente cuáles son tus fugas semanales en pesos y ya cerraste al menos una.",
+          "Conservas tres microhábitos cortos (tu Triple Ancla) que haces casi en automático."
         ]
       }
     ],
-    "closing": "Este es tu punto de reinicio. Menos ruido. Más vida."
+    "closing": "Menos teoría suelta. Más herramientas que sí caben en tu semana."
   },
   "vidaPillars": [
     {
       "letter": "V",
       "name": "VIDA",
       "accent": "mente",
-      "tagline": "Lo que eres. Lo que sientes. Lo que necesitas de verdad.",
-      "body": "Aquí se aclara tu mente, se baja el ruido y se reconoce tu realidad actual sin filtros ni culpa. Es el punto de partida para que tus decisiones tengan sentido.",
+      "tagline": "Ver cómo llegas hoy, sin filtros ni culpa.",
+      "body": "Primero bajas el ruido mental y miras tu semana tal como está: qué te cansa, qué pendientes traes cargando y dónde se te escapa la energía.",
       "questions": [
-        "¿Cómo estoy realmente hoy?",
-        "¿Qué me está drenando energía?",
-        "¿Qué sí quiero conservar en mi vida?"
+        "¿Qué tres cosas me traen más tenso esta semana?",
+        "¿Qué me está quitando energía sin darme nada a cambio?",
+        "¿Qué parte de mi semana ya funciona bien y quiero cuidar?"
       ]
     },
     {
       "letter": "I",
       "name": "INTENCIÓN",
       "accent": "energia",
-      "tagline": "Lo que deseas con propósito, no con impulso.",
-      "body": "Aquí defines metas simples, humanas y alcanzables. No se trata de hacer más cosas, sino de proteger lo que de verdad importa.",
+      "tagline": "Elegir pocos frentes que sí importan.",
+      "body": "Defines metas aterrizadas para estas cuatro semanas y proteges tu descanso antes de exigirte resultados más grandes.",
       "questions": [
-        "¿Qué quiero construir estas 4 semanas?",
-        "¿Qué microhábitos sí puedo sostener?",
-        "¿Qué sería una victoria realista para mí?"
+        "¿Qué dos cosas quiero ver resueltas dentro de 30 días?",
+        "¿Qué hábito corto puedo sostener incluso en días pesados?",
+        "¿Qué sería un buen avance realista para mí este mes?"
       ]
     },
     {
       "letter": "D",
       "name": "DIRECCIÓN",
       "accent": "tiempo",
-      "tagline": "Tu plan. Tu estructura. Tu orden.",
-      "body": "Esto evita que el caos te coma. Aquí pones límites, acomodas prioridades —incluida tu TPU diaria— y diseñas rutas cortas para avanzar sin saturarte.",
+      "tagline": "Un esqueleto diario y reglas simples de dinero.",
+      "body": "Pones límites claros, eliges tu Tarea Prioritaria Única (TPU) cada mañana y ordenas tus gastos con la Regla 3-2-1 para llegar con aire a la siguiente quincena.",
       "questions": [
-        "¿Cómo luce mi semana base?",
-        "¿Qué tareas son esenciales y cuáles sobran?",
-        "¿Cómo administro mi dinero sin drama?"
+        "¿Cómo se ve mi Día Base cuando hay poco tiempo?",
+        "¿Cuál es la única tarea que hoy sí mueve la aguja?",
+        "¿Cuánto gasto a la semana en impulsos sin darme cuenta?"
       ]
     },
     {
       "letter": "A",
       "name": "ACCIÓN",
       "accent": "habitos",
-      "tagline": "Lo pequeño que se hace diario y que cambia todo.",
-      "body": "Sin acción, no hay transformación. Aquí viven tus microacciones de 10 minutos, tus rituales simples y tu sistema de continuidad para no perder el rumbo.",
+      "tagline": "Pasos de 5 a 10 minutos que se repiten.",
+      "body": "Aquí vive la práctica diaria: microacciones concretas, tu Triple Ancla y el hábito de volver rápido cuando un día se sale de control.",
       "questions": [
-        "¿Qué haré hoy que me acerque 1% a mi meta?",
-        "¿Qué gasto consciente voy a practicar?",
-        "¿Qué orden mínimo puedo mantener incluso en días pesados?"
+        "¿Cuál es mi paso concreto de hoy en menos de 10 minutos?",
+        "¿Qué gasto voy a anotar hoy antes de acostarme?",
+        "Si hoy llego cansado, ¿cuál es mi versión mínima de 2 minutos?"
       ]
     }
   ],
@@ -111,45 +152,45 @@
     {
       "id": "mente",
       "name": "Mente",
-      "question": "¿Cómo está tu mente hoy?",
+      "question": "¿Qué tan saturada está tu cabeza hoy?",
       "scale": ["1 · Saturada", "2 · Inquieta", "3 · Neutra", "4 · Enfocada", "5 · Clara"]
     },
     {
       "id": "tiempo",
       "name": "Tiempo",
-      "question": "¿Qué tan ordenados están tus días?",
+      "question": "¿Qué tanto orden tienen tus días entre semana?",
       "scale": ["1 · En caos", "2 · Desordenado", "3 · Estable a ratos", "4 · Casi estructurado", "5 · Claro y estable"]
     },
     {
       "id": "energia",
       "name": "Energía",
-      "question": "¿Cómo está tu nivel de energía y descanso?",
+      "question": "¿Cómo está tu descanso y tu pila física?",
       "scale": ["1 · Muy baja", "2 · Baja", "3 · Normal", "4 · Buena", "5 · Alta y estable"]
     },
     {
       "id": "dinero",
       "name": "Dinero",
-      "question": "¿Cómo te sientes respecto al manejo de tu dinero?",
+      "question": "¿Qué tan claro tienes en qué se va tu quincena?",
       "scale": ["1 · Perdido / tenso", "2 · Inquieto", "3 · Más o menos", "4 · Estable", "5 · Claro y tranquilo"]
     },
     {
       "id": "habitos",
       "name": "Hábitos",
-      "question": "¿Qué tan constantes son tus hábitos esenciales hoy?",
-      "scale": ["1 · Ninguno constante", "2 · 1 hábito irregular", "3 · 1–2 hábitos", "4 · 3–4 hábitos", "5 · Muy consistente"]
+      "question": "¿Qué tan constantes son tus rutinas básicas hoy?",
+      "scale": ["1 · Ninguno constante", "2 · 1 hábito irregular", "3 · 1-2 hábitos", "4 · 3-4 hábitos", "5 · Muy consistente"]
     }
   ],
   "tenRules": [
-    "Lo simple es lo que sostiene.",
-    "Una microacción hecha vale más que un día perfecto imaginado.",
-    "El desorden baja cuando sube la claridad.",
-    "La disciplina nace en pasos pequeños, no en impulsos grandes.",
-    "Si se repite, funciona. Si funciona, cambia.",
-    "El Día Base siempre te rescata.",
-    "El dinero necesita dirección, no castigo.",
-    "El cuerpo habla primero; la mente reacciona después.",
-    "La revisión semanal es no negociable.",
-    "Lo que no quiero cargar, lo suelto."
+    "Si un hábito pide más de 10 minutos, recórtalo antes de abandonarlo.",
+    "Una microacción hecha hoy vale más que un plan gigante guardado para el lunes.",
+    "Sacar pendientes de la cabeza al papel baja la tensión en minutos.",
+    "La constancia crece con pasos chicos repetidos, nunca con maratones de fin de semana.",
+    "Lo que funciona se repite; lo que te complica la semana se quita.",
+    "Cuando el día se desarma, tu Día Base te rescata en cinco minutos.",
+    "El dinero se ordena mirando tus números reales sin regañarte.",
+    "Cuando el cuerpo llega fundido, primero descansa 10 minutos y luego decide.",
+    "Diez minutos de revisión el domingo te ahorran cinco días de improvisar.",
+    "Lo que ya decidiste soltar deja de ocupar espacio en tu lista."
   ],
   "threeBases": [
     {
@@ -157,108 +198,146 @@
       "accent": "mente",
       "title": "Orden Mental y Energía — Bajar el Ruido",
       "dimensionsLink": "Dimensiones que entrena: Mente + Energía · Semana 1",
-      "statement": "Tu mente solo necesita dos cosas para calmarse: pausa y claridad.",
-      "body": "Aquí no buscamos un «zen perfecto»; buscamos espacio real para pensar sin ahogarte y proteger tu descanso antes de exigirte más.",
+      "statement": "Para pensar claro necesitas dos cosas concretas: vaciar la cabeza y darte pausas reales.",
+      "body": "En la Semana 1 limpias las pestañas abiertas que te roban sueño y energía, pones límites simples en el trabajo y la casa, y proteges diez minutos diarios de descanso sin pantallas.",
       "tools": [
-        "Descargas mentales rápidas de 3 minutos en papel.",
-        "Microtécnicas de respiración y descansos sin pantallas.",
-        "Límites claros y decisiones en pasos pequeños."
+        "Descargas mentales de 3 minutos en la app o en papel.",
+        "Respiración guiada 4-2-6 (60 segundos) y descansos sin celular.",
+        "Límites concretos para dejar de decir sí a todo."
       ],
-      "quote": "Cuando tu cabeza se ordena, tu vida deja de sentirse tan pesada."
+      "quote": "Cuando sacas los pendientes de la cabeza, el día deja de sentirse tan pesado."
     },
     {
       "num": "02",
       "accent": "tiempo",
       "title": "Orden en el Día — Estructura Simple",
       "dimensionsLink": "Dimensiones que entrena: Tiempo + Entorno · Semana 2",
-      "statement": "No necesitas una agenda llena; necesitas un esqueleto diario que te sostenga.",
-      "body": "La productividad realista consiste en pocos pasos claros: una TPU (Tarea Prioritaria Única) al día, rutinas cortas y espacios limpios que reducen fricción.",
+      "statement": "Un esqueleto diario corto te sostiene mucho mejor que una agenda apretada hora por hora.",
+      "body": "En la Semana 2 aprendes a elegir una sola Tarea Prioritaria Única (TPU) al día, armar una rutina de mañana de 10 minutos y despejar los rincones que más ruido visual generan.",
       "tools": [
-        "Tu TPU diaria (la única acción que define tu día).",
-        "Micro-rutina AM de 3 pasos y regla 2×2 de orden físico.",
-        "Cierres diarios y revisión semanal sin complicaciones."
+        "Tu TPU diaria: la única tarea que define si el día valió la pena.",
+        "Micro-rutina de mañana en 3 pasos y regla 2x2 de orden físico.",
+        "Mapa rápido de ingresos y gastos fijos para preparar la Semana 3."
       ],
-      "quote": "Un día ordenado crea semanas estables."
+      "quote": "Un día con una prioridad clara evita llegar a la noche apagando incendios."
     },
     {
       "num": "03",
       "accent": "dinero",
-      "title": "Orden del Dinero — Control Básico",
-      "dimensionsLink": "Dimensiones que entrena: Dinero (y se integra con Hábitos en Semana 4) · Semana 3",
-      "statement": "El dinero no se arregla pensando; se arregla registrando.",
-      "body": "No necesitas ser experto ni llevar hojas de cálculo eternas; solo mirar tus números con honestidad y clasificarlos con la Regla 3–2–1 (Necesario, Útil, Impulso).",
+      "title": "Orden del Dinero — Control Básico en Pesos",
+      "dimensionsLink": "Dimensiones que entrena: Dinero (integrado con Hábitos en Semana 4) · Semana 3",
+      "statement": "La tranquilidad con tu quincena empieza el día que ves tus gastos reales en blanco y negro.",
+      "body": "En la Semana 3 registras tus gastos en 30 segundos desde la app o tu cuaderno usando la Regla 3-2-1 (Necesario, Útil, Impulso), detectas fugas hormiga y armas un mini-colchón semanal.",
       "tools": [
-        "Registro breve de gasto consciente (30 segundos al día).",
-        "Regla 3–2–1: Necesario (3) · Útil (2) · Impulso (1).",
+        "Registro diario de 30 segundos con la Regla 3-2-1.",
+        "Detector de fugas hormiga con suma mensual en pesos.",
         "Mini-colchón semanal, Día Cero sin gastos y pausa de 24 horas."
       ],
-      "quote": "Una vida en orden empieza por un dinero en orden, aunque sea poquito."
+      "quote": "Saber en qué se fue tu dinero te devuelve aire desde la primera semana."
     }
   ],
   "methodSteps": [
     {
       "num": "01",
       "title": "Estado Mental",
-      "desc": "Una pausa de 1 minuto para bajar el ruido, notar cómo llegas (escala 1–5) y entrar en modo presente."
+      "desc": "Una pausa de 1 minuto para notar cómo llegas hoy (del 1 al 5) antes de correr por el día."
     },
     {
       "num": "02",
-      "title": "Intención del Día",
-      "desc": "Una frase simple que define la dirección de hoy. Sin esto, la jornada se dispersa entre urgencias."
+      "title": "Intención y TPU",
+      "desc": "Escribes la única tarea prioritaria del día para no perderte entre urgencias menores."
     },
     {
       "num": "03",
       "title": "Microacción",
-      "desc": "El ejercicio concreto del día (3 a 10 minutos). Pequeño, claro y enfocado en mente, tiempo, energía o dinero."
+      "desc": "Haces el ejercicio concreto del día (3 a 10 minutos), o su Plan B de 2 minutos si hoy estás fundido."
     },
     {
       "num": "04",
       "title": "Gasto Consciente",
-      "desc": "Registrar un solo movimiento económico y clasificarlo (Necesario / Útil / Impulso) te devuelve control real. No es contabilidad; es atención."
+      "desc": "Anotas un movimiento del día y le pones etiqueta (Necesario, Útil o Impulso) en menos de 30 segundos."
     },
     {
       "num": "05",
-      "title": "Reflexión Breve",
-      "desc": "Tres o cuatro líneas para cerrar el día y ver tu avance. Aquí es donde la mente ordena y asienta el cambio."
+      "title": "Cierre Breve",
+      "desc": "Dos o tres líneas al final del día para soltar pendientes y registrar qué sí funcionó."
     }
   ],
   "preparation": {
     "need": [
-      "Este cuaderno impreso o en tu tableta para escribir sin prisas.",
-      "Un espacio pequeño, pero tuyo: una mesa, rincón o silla.",
-      "10 a 15 minutos al día sin interrupciones.",
-      "Un bolígrafo o lápiz que te guste (los detalles importan).",
-      "Actitud humilde: vienes a construir claridad, no a presumir fuerza.",
-      "Compromiso real: el sistema funciona cuando tú lo practicas."
+      "Tu App Interactiva VIDA EN ORDEN guardada en tu celular y este cuaderno a la mano.",
+      "Un rincón tranquilo durante 10 minutos (la mesa del comedor, tu escritorio o incluso el borde de la cama).",
+      "Un lápiz o pluma si prefieres imprimir el Cuaderno Diario y las plantillas.",
+      "Tu app del banco o tickets a la vista para la Semana 3 (sin cuentas complicadas).",
+      "Honestidad contigo: vienes a bajar el estrés real de tu semana, a tu ritmo."
     ],
     "avoid": [
-      "Empezar saturado: respira 1 minuto antes y baja revoluciones.",
-      "Exigirte perfección desde el Día 1.",
-      "Intentar cambiar veinte hábitos a la vez.",
-      "Abandonar el proceso solo porque un día salió caótico.",
-      "Revisar redes sociales antes de escribir tu microacción.",
-      "Leerlo como teoría sin aplicarlo: lo simple solo transforma cuando se hace."
+      "Querer hacer cinco días de golpe el domingo por la noche.",
+      "Exigirte 30 de 30 días impecables: cumplir 20 a 25 días ya cambia tu semana.",
+      "Comprar libretas, cajas o apps nuevas antes de ordenar lo que ya tienes.",
+      "Abandonar el sistema porque un miércoles salió caótico en el trabajo o en casa.",
+      "Abrir redes sociales antes de leer tu microacción de 10 minutos."
     ]
   },
   "orderedDay": [
-    "Te despiertas y defines tu intención y tu prioridad principal del día.",
-    "Haces tu microacción sin negociar ni discutir contigo mismo.",
-    "Tomas decisiones financieras simples: Necesario, Útil o Impulso.",
-    "Mantienes un orden mínimo en tu espacio cercano.",
-    "Dejas espacio para respirar, hacer una pausa silenciosa, orar o simplemente aquietarte.",
-    "Cierras el día con honestidad: ¿avancé 1% hoy? Sí o no."
+    "Arrancas el día con agua, una pausa corta y una sola Tarea Prioritaria Única (TPU) definida.",
+    "Haces tu microacción diaria en el bloque de 10 minutos que ya reservaste.",
+    "Anotas tus gastos del día con la Regla 3-2-1 (Necesario, Útil o Impulso) en 30 segundos.",
+    "Mantienes despejada al menos una superficie clave (escritorio, mesa o buró).",
+    "Tomas una pausa breve sin pantalla a media tarde para respirar, caminar o aquietarte.",
+    "Cierras el día anotando lo pendiente de mañana para dormir sin darle vueltas en la cabeza."
   ],
+  "weeklyChecklists": {
+    "1": [
+      "Hice al menos una descarga mental de 3 minutos para sacar pendientes de la cabeza.",
+      "Elegí solo 5 pendientes reales para esta semana y estacioné el resto sin culpa.",
+      "Dije NO o pospuse al menos un compromiso que me saturaba.",
+      "Silencié 3 notificaciones innecesarias del celular.",
+      "Me regalé 10 minutos de descanso real sin celular ni televisión.",
+      "Definí mi primera mini rutina de 3 pasos (semilla de mi Triple Ancla).",
+      "Anoté al menos 5 gastos de la semana sin regañarme.",
+      "Noté qué momento del día o qué emoción me genera más estrés."
+    ],
+    "2": [
+      "Despejé un espacio pequeño (escritorio, buró o cajón) y lo mantuve usable.",
+      "Apliqué la Regla 2x2 (solté 2 objetos y acomodé 2).",
+      "Elegí mi Tarea Prioritaria Única (TPU) al menos 4 mañanas esta semana.",
+      "Probé mi micro-rutina AM de 3 pasos antes de abrir redes sociales.",
+      "Armé mi mapa rápido de cuánto entra al mes y cuánto sale fijo.",
+      "Cancelé o frené al menos una suscripción o fuga pequeña.",
+      "Simplifiqué una tarea que estaba complicando de más en casa o trabajo.",
+      "Reservé 5 minutos para hacer mi revisión semanal antes de entrar a Semana 3."
+    ],
+    "3": [
+      "Registré mis gastos diarios en la app o en papel durante al menos 5 días.",
+      "Identifiqué 3 fugas hormiga reales en pesos y cerré una de ellas.",
+      "Clasifiqué mis movimientos con la Regla 3-2-1 (Necesario / Útil / Impulso).",
+      "Aparté mi mini-colchón semanal y lo mantuve intocable hasta el domingo.",
+      "Cumplí un Día Cero sin gastos no esenciales.",
+      "Usé la Lista de espera de 24 horas antes de una compra por impulso.",
+      "Llené las Tablas 1 y 2 de finanzas semanales con totales reales.",
+      "Llegué al fin de semana sabiendo exactamente cuánto gasté en impulsos."
+    ],
+    "4": [
+      "Definí mis 3 hábitos cortos de la Triple Ancla (menos de 10 minutos juntos).",
+      "Escribí mi Día Base completo y lo guardé visible para días pesados.",
+      "Hice la Rutina 10/10 (10 min de orden + 10 min de movimiento suave).",
+      "Mantuve despejado un rincón visible de mi casa o espacio de trabajo.",
+      "Fijé mi límite semanal simple de gastos variables.",
+      "Practiqué la respiración 4-2-6 cuando sentí tensión física o prisa.",
+      "Completé mi evaluación comparativa Día 1 vs. Día 30 con honestidad.",
+      "Definí mis 3 metas realistas para los próximos 30 días."
+    ]
+  },
   "weeklyChecklist": [
     "Cumplí mi microacción la mayoría de los días.",
-    "Me mantuve fiel a mi intención diaria.",
-    "Practiqué al menos un momento de calma (respirar, caminar, pausa silenciosa u oración).",
-    "Evité un impulso o distracción que normalmente me descarrila.",
-    "Organicé o despejé un pequeño espacio de mi entorno.",
-    "Tomé al menos una decisión consciente con mi dinero.",
-    "Reduje un hábito o ruido que me drenaba energía.",
-    "Sostuve mis hábitos esenciales (aunque fuera en versión mínima).",
-    "Registré mi día en el cuaderno (estado mental, gasto o reflexión).",
-    "Terminé la semana con más claridad que como la empecé."
+    "Elegí mi prioridad principal (TPU) antes de empezar la jornada.",
+    "Me di al menos una pausa real sin pantallas ni prisas.",
+    "Evité una distracción o compra impulsiva habitual.",
+    "Mantuve despejado un pequeño espacio de mi casa o escritorio.",
+    "Registré mis gastos con la Regla 3-2-1 sin culpa.",
+    "Apliqué mi Plan B en algún día pesado en lugar de abandonar.",
+    "Cerré la semana revisando qué funcionó y qué ajustaré."
   ],
   "weeks": [
     {
@@ -266,71 +345,75 @@
       "title": "Orden Mental y Calma",
       "daysRange": "Días 1 al 7",
       "accent": "mente",
-      "motto": "Comienza por quitar lo que estorba.",
-      "focus": "Mente y Energía · Bajar el ruido antes de ordenar la agenda.",
+      "motto": "Primero quita lo que estorba en la cabeza.",
+      "focus": "Mente y Energía · Vaciar pendientes, poner límites y descansar de verdad antes de ordenar la agenda.",
       "expectedOutcome": [
-        "Menos ruido mental inmediato.",
-        "Mayor estabilidad emocional durante el día.",
-        "Identificación clara de tus principales detonantes de estrés.",
-        "Primera mini rutina diaria instalada (semilla de tu Triple Ancla).",
-        "Primeras señales reales de control interno recuperado."
+        "Menos pendientes dando vueltas en la cabeza al acostarte.",
+        "Un límite concreto puesto en el trabajo o en casa sin culpa.",
+        "Menos interrupciones del celular durante el día.",
+        "Primera mini rutina de 3 pasos en marcha (semilla de tu Triple Ancla).",
+        "Primer mapa real de 7 gastos de tu semana sin juicios."
       ],
       "days": [
         {
           "day": 1,
           "title": "Vaciar la cabeza",
-          "idea": "No puedes ordenar lo que no ves. Mientras tus pendientes sigan girando en tu mente, consumen energía cada hora.",
-          "microaction": "Haz una «descarga mental» de 3 minutos. Escribe en papel todo lo que esté ocupando espacio en tu cabeza, sin ordenar ni filtrar.",
-          "expense": "Registra 1 gasto de hoy en tu cuaderno (concepto y monto), sin juzgarlo.",
-          "quote": "Lo que escribo dejo de cargarlo."
+          "idea": "Tu cabeza sirve muy bien para resolver problemas, pero es pésima para guardar listas sueltas. Mientras traigas 20 pendientes dando vueltas entre el trabajo, la casa y los pagos, vas a llegar agotado a las 4 de la tarde aunque casi no hayas tachado nada.",
+          "microaction": "Abre la pestaña Descarga Mental aquí abajo en tu app (o una hoja si prefieres) y vacía durante 3 minutos todo lo que traes en la cabeza, sin ordenarlo bonito ni filtrarlo.",
+          "example": "Ejemplo real (jueves 8:30 pm): pagar recibo CFE viernes / llevar chamarra tintorería / contestar WhatsApp de la escuela / comprar foco cocina / revisar cobro de $149 en tarjeta / pedir cita dentista / comprar croquetas. Gasto anotado hoy: $28 MXN en agua y café del OXXO (Impulso).",
+          "planB": "¿Hoy llegaste fundido? Hazlo sentado en la cama en 60 segundos anotando solo 5 pendientes urgentes y el gasto más chico que hiciste hoy.",
+          "expense": "Anota el gasto más chico que hiciste hoy aquí en tu app o cuaderno (aunque sean $28 en un agua o café del OXXO), solo para romper el hielo.",
+          "quote": "Lo que anoto dejo de cargarlo."
         },
         {
           "day": 2,
           "title": "Nombrar tus pendientes",
-          "idea": "La ansiedad baja cuando los pendientes tienen nombre y lugar, no necesariamente cuando desaparecen.",
-          "microaction": "De tu descarga mental de ayer, subraya solo 5 pendientes que realmente importan esta semana. Estaciona el resto sin culpa.",
-          "expense": "Registra 1 gasto de hoy y observa si fue planeado o improvisado.",
-          "quote": "No todo es urgente. Solo parece."
+          "idea": "La tensión baja en cuanto tus pendientes tienen nombre y lugar, incluso antes de resolverlos. El problema casi siempre es tratar quince cosas chicas como si todas fueran urgentes para hoy.",
+          "microaction": "De tu descarga mental de ayer, subraya solo 5 pendientes que sí importan esta semana. Deja el resto en una lista aparte llamada 'Después' sin sentir culpa.",
+          "expense": "Anota un gasto de hoy (ej. $115 en comida corrida o $60 de estacionamiento) y marca al lado si fue planeado o improvisado.",
+          "quote": "Si todo parece urgente, nada avanza."
         },
         {
           "day": 3,
           "title": "Poner un límite",
-          "idea": "El cansancio suele venir más de decir «sí» a todo que del trabajo mismo.",
-          "microaction": "Elige una cosa a la que hoy vas a decir NO (o posponer conscientemente). Escríbela y respétala.",
-          "expense": "Registra 1 gasto de hoy y nota si te costó trabajo o te dio paz.",
-          "quote": "Un no a tiempo es un acto de orden."
+          "idea": "Mucho del agotamiento entre semana viene de decir sí en automático a favores, juntas innecesarias o mensajes de trabajo a las 9 de la noche.",
+          "microaction": "Elige hoy una sola cosa a la que vas a decir que no, o que vas a mover con calma para otro día (ej. 'Hoy no alcanzo a revisarlo, mañana a las 10 am te lo paso'). Escríbela y respétala.",
+          "expense": "Anota un gasto que hiciste por prisa o compromiso social en los últimos días y observa si realmente querías hacerlo.",
+          "quote": "Un límite claro a tiempo ahorra días de desgaste."
         },
         {
           "day": 4,
           "title": "Tu primera mini rutina (semilla de la Triple Ancla)",
-          "idea": "No necesitas una rutina larga ni perfecta, solo una versión mínima que puedas cumplir incluso en días pesados.",
-          "microaction": "Define tu primera mini rutina de 3 pasos (que en Semana 4 evolucionará en tu Triple Ancla): 1 acción para tu mente, 1 para tu día y 1 para tu dinero. Ejemplo: respirar 1 min, revisar prioridades 2 min, anotar 1 gasto en 30 seg.",
-          "expense": "Registra 1 gasto de hoy en menos de 30 segundos para entrenar el hábito.",
-          "quote": "Lo pequeño, sostenido, sostiene todo."
+          "idea": "Las rutinas de una hora se ven increíbles en redes, pero se caen en cuanto tienes una mala noche, un niño con gripe o una entrega urgente en la oficina. Lo que sí sobrevive a un mes completo es una versión mínima de menos de 5 minutos que puedas cumplir incluso en días grises.",
+          "microaction": "Define tu primera mini rutina de 3 pasos (en Semana 4 crecerá a tu Triple Ancla): 1 paso para tu mente (1 min), 1 para tu día (2 min) y 1 para tu dinero (30 seg).",
+          "example": "Ejemplo real (papá/mamá con oficina): 1) Tomar un vaso de agua y respirar 1 minuto antes de abrir WhatsApp. 2) Escribir mi tarea #1 en un post-it al prender la computadora. 3) Anotar un gasto del día a las 9 pm antes de dormir (ej. $74 de farmacia - Necesario).",
+          "planB": "¿Día caótico desde las 6 am? Cumple solo 1 de los 3 pasos (aunque sea anotar un gasto de $30 en 15 segundos) para mantener vivo el hábito.",
+          "expense": "Haz la prueba de velocidad: registra un gasto de hoy en menos de 30 segundos (concepto, monto y si fue Necesario, Útil o Impulso).",
+          "quote": "Lo pequeño, repetido, sostiene la semana."
         },
         {
           "day": 5,
           "title": "Limpieza de distractores",
-          "idea": "Tu mente se satura más por interrupciones y notificaciones constantes que por problemas reales.",
-          "microaction": "Elimina o silencia hoy 3 notificaciones del teléfono que no necesitas para vivir ni trabajar.",
-          "expense": "Registra 1 gasto de hoy y revisa si alguna app o anuncio te empujó a gastar.",
-          "quote": "Menos ruido, más fuerza."
+          "idea": "Cada vez que vibra tu teléfono por una oferta, un grupo silenciable o una notificación de redes, tu cabeza tarda varios minutos en volver a concentrarse.",
+          "microaction": "Entra a Configuración de tu celular y apaga hoy 3 notificaciones que no necesitas para vivir ni trabajar (tiendas en línea, noticias, promociones de comida o redes).",
+          "expense": "Revisa tu último gasto de comida a domicilio o tienda en línea: ¿lo buscaste tú o te llegó una notificación con cupón?",
+          "quote": "Menos avisos en la pantalla, más paz en la cabeza."
         },
         {
           "day": 6,
           "title": "Descanso real",
-          "idea": "Descansar no es dejar de ser productivo; es recuperar claridad. Mirar pantallas cansa la mente aunque el cuerpo esté sentado.",
-          "microaction": "Regálate 10 minutos de descanso verdadero: sin celular, sin televisión y sin hacer dos cosas a la vez.",
-          "expense": "Registra 1 gasto de hoy y pregúntate: ¿estaba cansado cuando lo hice?",
-          "quote": "La mente rinde más cuando la cuidas."
+          "idea": "Tirarte en el sillón a ver videos cortos durante 40 minutos descansa tus piernas, pero deja a tu cerebro más acelerado que antes. Descansar de verdad significa darle diez minutos de pausa a los ojos y a la mente.",
+          "microaction": "Regálate hoy 10 minutos sin celular, sin televisión y sin hacer dos tareas a la vez: tómate un café mirando por la ventana, sal a caminar despacio o recuéstate en silencio.",
+          "expense": "Piensa en un gasto reciente de antojo (ej. $95 en postre o envío nocturno) y pregúntate: ¿tenía hambre o solo estaba agotado?",
+          "quote": "Descansar bien es parte del trabajo."
         },
         {
           "day": 7,
-          "title": "Mirada clara",
-          "idea": "Tu primera semana tuvo lógica; ahora tu avance necesita nombre para volverse aprendizaje real.",
-          "microaction": "Escribe 3 cosas que descubriste de ti esta semana sobre tus rutinas, límites, distracciones o energía.",
-          "expense": "Revisa los 7 gastos que anotaste esta semana: no los juzgues, solo míralos juntos.",
-          "quote": "La claridad se construye un día a la vez."
+          "title": "Mirada clara de tu primera semana",
+          "idea": "Terminar tu primera semana sin hacer una pausa de cinco minutos desperdicia lo que ya aprendiste sobre tu ritmo real.",
+          "microaction": "Escribe 3 cosas concretas que descubriste esta semana sobre tu cansancio, tus horarios o tus distractores.",
+          "expense": "Mira juntos los gastos que anotaste del Día 1 al 6. Suma cuánto salió sin regañarte: solo observa el patrón.",
+          "quote": "Ver tu semana con honestidad vale más que adivinar."
         }
       ]
     },
@@ -339,71 +422,75 @@
       "title": "Claridad y Estructura Diaria",
       "daysRange": "Días 8 al 14",
       "accent": "tiempo",
-      "motto": "Cuando ordeno fuera, se acomoda dentro.",
-      "focus": "Tiempo y Entorno · Crear una estructura simple sin rigidez.",
+      "motto": "Ordenar un metro cuadrado aclara la cabeza.",
+      "focus": "Tiempo y Entorno · Definir tu prioridad diaria, despejar ruido físico y preparar tu mapa de dinero.",
       "expectedOutcome": [
-        "Menos saturación visual en tu espacio diario.",
-        "Claridad sobre tus prioridades del mes y tu TPU diaria.",
-        "Micro-rutina AM estable y sencilla.",
-        "Primer mapa básico de tus ingresos y egresos listo para Semana 3.",
-        "Sensación creciente de mando sobre tu día."
+        "Menos saturación visual en tu escritorio, buró o mesa.",
+        "Claridad sobre tus 5 prioridades del mes y tu TPU diaria.",
+        "Micro-rutina de mañana de 10 minutos lista y probada.",
+        "Primer mapa real de ingresos y gastos fijos listo para Semana 3.",
+        "Sensación práctica de mando sobre tu jornada."
       ],
       "days": [
         {
           "day": 8,
           "title": "Tu espacio define tu mente",
-          "idea": "El desorden visual es ruido mental silencioso. Aunque no lo notes, cada cosa fuera de lugar te resta enfoque; despejar un área pequeña crea alivio inmediato.",
-          "microaction": "Elige un espacio pequeño (un cajón, tu buró o tu escritorio) y déjalo solo con lo esencial.",
-          "expense": "Identifica 1 compra impulsiva de los últimos días y reconoce qué emoción la activó.",
-          "quote": "Lo simple me da oxígeno."
+          "idea": "Una mesa llena de tickets, cables y papeles le recuerda a tu cerebro pendientes sin terminar cada vez que la miras.",
+          "microaction": "Elige hoy una sola superficie pequeña (tu escritorio, tu buró o un cajón de la cocina), vacía todo y regresa únicamente lo que sí usas esta semana.",
+          "expense": "Identifica una compra impulsiva de los últimos días y anota qué emoción la disparó (cansancio, aburrimiento, prisa o estrés).",
+          "quote": "Despejar un rincón te devuelve aire al instante."
         },
         {
           "day": 9,
-          "title": "La regla 2×2 del avance real",
-          "idea": "El cambio que dura no nace de maratones de limpieza, sino de pequeñas repeticiones. Dos cosas que sueltas y dos que ordenas reprograman tu mente para actuar sin drama.",
-          "microaction": "Aplica la Regla 2×2 hoy: tira o dona 2 objetos y acomoda 2 objetos. Nada más.",
-          "expense": "No compres nada «para organizar». Primero reduce lo que ya tienes.",
-          "quote": "Pequeño hoy, gigante mañana."
+          "title": "La regla 2x2 del avance real",
+          "idea": "Esperar al sábado libre para ordenar toda la casa casi nunca sucede. Mover cuatro cosas en tres minutos sí cabe entre semana y te quita la parálisis.",
+          "microaction": "Aplica hoy la Regla 2x2: tira o separa para donar 2 objetos que ya no sirven, y guarda en su lugar 2 objetos que llevan días estorbando.",
+          "expense": "Evita comprar cajas o organizadores hoy. Primero saca lo que sobra y usa lo que ya tienes en casa.",
+          "quote": "Cuatro objetos hoy vencen a un maratón que nunca llega."
         },
         {
           "day": 10,
           "title": "Tus 5 prioridades y tu TPU diaria",
-          "idea": "La saturación aparece cuando tratas todo como urgente. Definir 5 prioridades del mes —y elegir cada mañana 1 TPU (Tarea Prioritaria Única)— ordena tu día sin agendas eternas.",
-          "microaction": "Escribe tus 5 prioridades del mes y subraya cuál será tu TPU (la única acción que define tu día) mañana.",
-          "expense": "Define 1 gasto que vas a proteger este mes porque sostiene una de tus 5 prioridades.",
-          "quote": "Cuando sé qué importa, decido mejor."
+          "idea": "La frustración de llegar a las 7 pm sintiendo que hiciste mil cosas sin avanzar pasa cuando empiezas el día contestando correos y mensajes ajenos. Definir 5 prioridades del mes y elegir cada mañana una sola TPU (Tarea Prioritaria Única) cambia tu día entero: si esa tarea queda hecha, ganaste la jornada.",
+          "microaction": "Escribe tus 5 prioridades reales de este mes (trabajo, familia, salud o dinero) y elige hoy cuál será tu TPU mañana antes de las 11 de la mañana.",
+          "example": "Ejemplo real (martes en oficina + familia): Prioridades del mes: 1) Cerrar reporte trimestral, 2) Poner al corriente pagos de servicios, 3) Caminar 3 veces/semana, 4) Ordenar recibos médicos, 5) Bajar pedidos de comida a 1 vez/semana. TPU de mañana: Terminar las 3 diapositivas del reporte antes de abrir el chat del trabajo.",
+          "planB": "¿Te cayeron tres urgencias a primera hora? Recorta tu TPU a un avance de 15 minutos (ej. abrir el archivo y escribir solo el primer bloque) para no irte en ceros.",
+          "expense": "Elige 1 gasto importante del mes que sí vas a proteger porque cuida una de tus 5 prioridades (ej. $450 de consulta o despensa saludable).",
+          "quote": "Una prioridad terminada vale más que diez tareas a medias."
         },
         {
           "day": 11,
           "title": "Tu micro-rutina AM de 3 pasos",
-          "idea": "La estabilidad nace de pequeños rituales que anclan el inicio del día. No necesitas una hora libre; necesitas constancia en los primeros 10 minutos.",
-          "microaction": "Diseña tu micro-rutina AM de 3 pasos antes de abrir redes (ejemplo: vaso de agua → 1 minuto de pausa silenciosa u oración → revisar tu TPU del día).",
-          "expense": "Observa si las mañanas con prisa te están haciendo gastar de más (café rápido, envíos, transporte innecesario).",
-          "quote": "La mañana ordena mi día."
+          "idea": "Si los primeros 15 minutos del día los pasas viendo redes o mensajes de trabajo en la cama, arrancas corriendo y reaccionando a problemas ajenos.",
+          "microaction": "Arma tu micro-rutina AM de 3 pasos (menos de 10 minutos antes de abrir redes): 1) Vaso grande de agua, 2) Un minuto de respiración o pausa silenciosa, 3) Leer tu TPU del día.",
+          "expense": "Observa cuánto te cuestan las mañanas con prisa: ¿café comprado de paso ($58), Uber por salir tarde ($95) o desayuno en la calle ($110)? Anota el monto real.",
+          "quote": "Diez minutos tranquilos al despertar cambian el ritmo del día."
         },
         {
           "day": 12,
           "title": "Tu mapa simple del dinero (puente a Semana 3)",
-          "idea": "Saber cuánto entra y cuánto sale te baja la ansiedad más rápido que cualquier técnica emocional. El caos financiero suele nacer de evitar mirar los números.",
-          "microaction": "Responde en 5 minutos (sin buscar perfección): 1) ¿Cuánto entra al mes? 2) ¿Cuánto sale fijo? 3) ¿Qué fuga pequeña puedes cerrar desde hoy?",
-          "expense": "Cancela o frena 1 gasto hormiga o suscripción en automático que ya no usas.",
-          "quote": "Veo mis números. Tomo el mando."
+          "idea": "La angustia con el dinero crece en la niebla: cuando sientes que cobras, pagas cuentas y el día 12 ya andas apretado sin saber exactamente por qué. Mirar tus tres números grandes en una hoja tarda cinco minutos y te quita mucho más estrés que evitar abrir la app del banco.",
+          "microaction": "Anota en 5 minutos tres cifras aproximadas (sin buscar centavos exactos): 1) Cuánto entra al mes, 2) Cuánto suman tus gastos fijos obligatorios (renta, luz, gas, escuela, transporte, despensa base), 3) Cuánto queda libre para gastos variables.",
+          "example": "Ejemplo real (quincena promedio): Entran $16,000 MXN/mes ($8,000 por quincena). Fijos obligatorios: renta $5,500 + despensa base $3,200 + servicios e internet $1,100 + transporte $1,200 + escuela/salud $1,500 = $12,500. Margen real del mes: $3,500 ($875 por semana). Ver ese $875/semana cambia por completo cómo gastas el viernes.",
+          "planB": "¿No tienes todos los recibos a la mano hoy? Anota solo cuánto te depositaron en la última quincena y tus 4 pagos fijos más grandes. Mañana afinas el resto.",
+          "expense": "Revisa tus cargos domiciliados y cancela o pausa 1 suscripción que casi no usas (ej. plataforma de streaming de $149 o app olvidada de $99).",
+          "quote": "Ver tus números reales te devuelve el volante."
         },
         {
           "day": 13,
-          "title": "La ley del «No complico»",
-          "idea": "Gran parte del estrés viene de volver complejo lo simple: agregar pasos innecesarios, buscar la app perfecta o exigir resultados impecables.",
-          "microaction": "Elige un proceso que hoy estás complicando (trabajo, casa o pendientes) y redúcelo a su versión más simple.",
-          "expense": "Evita compras que prometen «hacerte más productivo». La simpleza ordena más que cualquier objeto nuevo.",
-          "quote": "Lo simple siempre funciona."
+          "title": "La ley de simplificar",
+          "idea": "Muchas veces nos cansamos porque volvemos complicado algo sencillo: abrir cuatro archivos distintos, buscar la app perfecta o esperar a tener dos horas libres para resolver un trámite de diez minutos.",
+          "microaction": "Elige un pendiente que llevas días aplazando (en casa o trabajo) y redúcelo a la versión más sencilla posible para sacarlo hoy.",
+          "expense": "Esta semana evita comprar cualquier cosa que prometa volverte más organizado. Usa lo que ya tienes a la mano.",
+          "quote": "Si es simple, sí se hace."
         },
         {
           "day": 14,
-          "title": "Revisión honesta y limpia",
-          "idea": "La revisión semanal convierte acciones sueltas en progreso real. Sin pausa para observar, repites errores; con claridad, ajustas y avanzas.",
-          "microaction": "Reflexión de 5 minutos: 1) ¿Qué gané esta semana? 2) ¿Qué me drenó? 3) ¿Qué voy a ajustar al entrar a la Semana 3?",
-          "expense": "Anota si hubo compras emocionales esta semana. Sé honesto contigo sin castigarte.",
-          "quote": "Lo que reviso, mejora."
+          "title": "Revisión limpia de mitad de camino",
+          "idea": "Ya llevas dos semanas completas. Cinco minutos de revisión honesta convierten acciones sueltas en aprendizaje útil para la segunda mitad del mes.",
+          "microaction": "Responde en 5 minutos: 1) Qué me dio más alivio esta semana, 2) Qué me quitó energía, 3) Qué ajuste pequeño haré al entrar a Semana 3.",
+          "expense": "Anota cuántas compras emocionales o por cansancio tuviste esta semana. Solo el número y el total aproximado en pesos.",
+          "quote": "Lo que revisas el domingo deja de sorprenderte el lunes."
         }
       ]
     },
@@ -412,71 +499,77 @@
       "title": "Orden del Dinero",
       "daysRange": "Días 15 al 21",
       "accent": "dinero",
-      "motto": "El dinero no se arregla pensando; se arregla registrando.",
-      "focus": "Dinero · Claridad práctica, sin culpa y sin hojas de cálculo eternas.",
+      "motto": "Mirar tus gastos en pesos quita la niebla.",
+      "focus": "Dinero · Regla 3-2-1, detector de fugas hormiga, mini-colchón semanal y Día Cero sin drama.",
       "expectedOutcome": [
-        "Visibilidad real de en qué se va tu dinero cada semana.",
-        "Fugas pequeñas identificadas y al menos una cerrada.",
-        "Dominio práctico de la Regla 3–2–1 (Necesario / Útil / Impulso).",
-        "Primer mini-colchón semanal y experiencia real de un Día Cero.",
-        "Tablas semanales 1 y 2 completadas con claridad en blanco y negro."
+        "Claridad total de en qué se fue tu dinero esta semana.",
+        "Tres fugas pequeñas identificadas en pesos y una cerrada.",
+        "Dominio práctico de la Regla 3-2-1 (Necesario / Útil / Impulso).",
+        "Primer mini-colchón semanal apartado y un Día Cero cumplido.",
+        "Tablas semanales 1 y 2 llenas con números reales."
       ],
       "days": [
         {
           "day": 15,
-          "title": "El control del descontrol",
-          "idea": "Antes de ordenar tu dinero necesitas ver por dónde se está yendo. La mayoría cree que «no gasta tanto», pero vive a ciegas ante los montos pequeños de cada día.",
-          "microaction": "Anota absolutamente todo lo que gastes hoy, sin juicio. No culpas, no corriges, no justificas: solo miras con honestidad.",
-          "expense": "Recuerda: lo que no se registra se escapa… pero tu cuenta sí lo siente.",
-          "quote": "La claridad empieza con un apunte."
+          "title": "Ver el día completo en pesos",
+          "idea": "Casi todos creemos que gastamos menos de lo que realmente sale de la cartera o la tarjeta. Un solo día registrando absolutamente todo abre los ojos más rápido que leer un libro entero de finanzas.",
+          "microaction": "Anota hoy cada peso que salga de tu bolsa o tarjeta (en la pestaña Dinero de tu app o en papel), desde el estacionamiento hasta las tortillas o un chicle, sin juzgarte.",
+          "expense": "Al final del día suma el total de hoy y mira con calma si fue mayor o menor de lo que imaginabas.",
+          "quote": "La tranquilidad financiera empieza con un apunte honesto."
         },
         {
           "day": 16,
           "title": "El goteo del dinero",
-          "idea": "Casi nunca es un solo gasto grande el que desbalancea tu mes: es el goteo diario. Montos que parecen insignificantes hoy, multiplicados por 30 días, te quitan aire.",
-          "microaction": "Identifica 3 fugas cotidianas de dinero (ej. café extra, envíos rápidos, antojos de paso). No hace falta precisión quirúrgica: solo ponerles nombre.",
-          "expense": "Elimina solo 1 de esas fugas esta semana, no las tres. Si intentas cortar todo de golpe, no duras 48 horas.",
-          "quote": "Quita una fuga y ganas aire."
+          "idea": "Un envío de comida de $65 porque llegaste cansado, un café de $58 en la tarde y dos vueltas al OXXO de $45 parecen gastos chiquitos. Juntos son $168 en un solo día; cuatro veces por semana suman $2,688 MXN al mes, casi un tanque de gasolina cada semana o un recibo fuerte de casa.",
+          "microaction": "Abre los últimos 7 días en la app de tu banco y busca 3 gastos menores a $150 MXN que se repitieron al menos dos veces. Multiplica cada uno por 4 para ver cuánto pesan al mes.",
+          "example": "Ejemplo real revisando el banco: 1) Envío + propina Rappi: $85 x 3 veces/sem = $1,020/mes. 2) Café + pan dulce de media tarde: $72 x 4 veces/sem = $1,152/mes. 3) Refresco y botana en OXXO: $55 x 3 veces/sem = $660/mes. Total goteo: $2,832 MXN/mes.",
+          "planB": "¿Te da flojera revisar toda la semana? Busca solo los últimos 3 días de tu tarjeta y encuentra 1 sola fuga repetida.",
+          "expense": "Corta solo 1 de esas tres fugas esta semana (la que menos alegría te da) y deja en paz el gusto que sí disfrutas. Querer cortar todo de golpe falla en 48 horas.",
+          "quote": "Cerrar una sola fuga te devuelve aire cada quincena."
         },
         {
           "day": 17,
-          "title": "Clasificar con la Regla 3–2–1",
-          "idea": "No todos los gastos pesan igual; tu mente necesita categorías claras para dejar de sentir que todo es «urgente» o «merecido».",
-          "microaction": "Clasifica tus gastos de ayer con la Regla 3–2–1: 3 = Necesario · 2 = Útil · 1 = Impulso. No es para juzgarte, es para entender tus patrones.",
-          "expense": "Reduce hoy un gasto «1» (Impulso). El problema no es darte un gusto planeado, sino acumular impulsos en piloto automático.",
-          "quote": "Gastas mejor cuando sabes qué lugar ocupa cada cosa."
+          "title": "Clasificar con la Regla 3-2-1",
+          "idea": "Cuando metes la renta, la gasolina, un café con un amigo y una compra impulsiva en la misma bolsa mental, sientes culpa por todo o te desconectas y gastas sin mirar. La Regla 3-2-1 ordena cualquier gasto en 5 segundos usando solo tres etiquetas: 3 = Necesario (sostiene tu vida), 2 = Útil (aporta valor o ahorra desgaste), 1 = Impulso (antojo o compra en piloto automático).",
+          "microaction": "Toma tus gastos de ayer (o regístralos en la pestaña Dinero de la app) y ponle 3, 2 o 1 a cada uno. Suma cuánto fue en cada categoría.",
+          "example": "Ejemplo real de un miércoles: Despensa en mercado $340 (3 · Necesario), Gasolina $400 (3 · Necesario), Cuaderno y plumas para tarea escolar $85 (2 · Útil), Envío de cena por flojera de cocinar $210 (1 · Impulso), Botana en tiendita $48 (1 · Impulso). Total Impulso del día: $258 MXN.",
+          "planB": "¿Hoy tuviste pocos gastos? Clasifica los últimos 3 cargos que aparezcan en tu app bancaria para entrenar el ojo en 2 minutos.",
+          "expense": "Reduce hoy un gasto etiqueta 1 (Impulso). Darte un gusto planeado está perfecto; el desgaste viene de los impulsos automáticos.",
+          "quote": "Gastas con más calma cuando cada peso tiene su lugar."
         },
         {
           "day": 18,
           "title": "Tu mini-colchón semanal",
-          "idea": "Un sistema simple siempre gana. No necesitas diez sobres ni cuatro apps; solo un pequeño colchón semanal que te dé margen emocional ante imprevistos.",
-          "microaction": "Define tu mini-colchón semanal según tu realidad (ej. $50 a $200 MXN o equivalente). No es ahorro a largo plazo: es tu amortiguador de calma.",
-          "expense": "Aparta ese monto y trátalo como intocable hasta el domingo. Entrena disciplina sin dolor.",
-          "quote": "Un poco guardado cada semana cambia todo."
+          "idea": "Esperar a que te sobre dinero al final de la quincena para ahorrar casi nunca funciona porque siempre aparece un gasto chico que se come el sobrante. Un mini-colchón semanal pequeño, apartado desde que cobras o el lunes, te da respaldo real para imprevistos como una medicina, una ponchadura o un gasto escolar sorpresa.",
+          "microaction": "Define un monto realista que puedas apartar cada semana sin ahogarte (ej. $50, $100 o $200 MXN) y muévelo hoy mismo a un apartado de tu banco o a un sobre en casa.",
+          "example": "Ejemplo real: Apartar $150 MXN cada lunes (equivalente a dejar fuera un pedido a domicilio a la semana) suma $600 al mes y $1,800 en tres meses. Ya cubre una consulta médica o un recibo alto de luz sin tarjetear.",
+          "planB": "¿Esta quincena está súper apretada? Empieza hoy con $20 o $50 pesos simbólicos. Lo importante hoy es abrir el apartado y entrenar el hábito.",
+          "expense": "Trata ese mini-colchón como intocable hasta el domingo. Comprueba qué bien se siente saber que tienes respaldo propio.",
+          "quote": "Un monto chico apartado a tiempo evita deudas grandes."
         },
         {
           "day": 19,
           "title": "Día Cero: reseteo sin gastos",
-          "idea": "Un día sin gastos resetea el piloto automático del consumo y te demuestra que tienes más mando del que crees.",
-          "microaction": "Elige hoy como tu Día Cero: no compres nada que no sea estrictamente urgente o médico. Planea con lo que ya tienes en casa.",
-          "expense": "Anota al cierre del día qué emoción apareció al no gastar (ansiedad, alivio, orgullo). Esa emoción revela mucho.",
-          "quote": "Hoy mando yo, no mis impulsos."
+          "idea": "Pasar un solo día completo sin sacar la cartera ni pedir nada por app apaga el piloto automático del consumo y te recuerda que tienes más mando del que crees.",
+          "microaction": "Declara hoy tu Día Cero: cero compras no urgentes. Usa lo que ya hay en el refri, lleva agua o café de casa y planea tus comidas con lo que ya tienes.",
+          "expense": "Al final del día anota qué sentiste al no gastar (incomodidad, alivio, creatividad u orgullo). Esa pista te dice mucho sobre tus hábitos.",
+          "quote": "Un día sin gastar reinicia el piloto automático."
         },
         {
           "day": 20,
-          "title": "La regla de pausa de 24 horas",
-          "idea": "Entre el deseo de comprar y el momento de pagar existe un espacio breve. Cuando pones una pausa de 24 horas antes de cualquier gasto no necesario, la mayoría de los impulsos se disuelve sola.",
-          "microaction": "Abre una nota llamada «Lista de espera 24 h». Si hoy te dan ganas de comprar algo no planeado, anótalo ahí y espera hasta mañana antes de decidir.",
-          "expense": "Al final del día, suma cuánto dinero conservaste simplemente por pausar antes de pagar.",
-          "quote": "Pausar antes de pagar es recuperar el mando."
+          "title": "La pausa de 24 horas",
+          "idea": "Entre ver una oferta en redes y darle clic a 'Comprar ahora' hay unos segundos de impulso. Poner una pausa de 24 horas enfría la emoción y elimina más de la mitad de las compras de las que luego te arrepientes.",
+          "microaction": "Crea una nota en tu celular llamada 'Espera 24 h'. Si hoy te dan ganas de comprar algo no planeado (ropa, gadget, oferta relámpago), anota el artículo y el precio ahí y espera hasta mañana.",
+          "expense": "Antes de dormir suma cuánto dinero se quedó en tu cuenta hoy solo por esperar 24 horas.",
+          "quote": "Esperar un día cuesta cero y ahorra quincenas."
         },
         {
           "day": 21,
           "title": "El dinero como músculo semanal",
-          "idea": "La estabilidad financiera responde mejor a la constancia breve que a sacrificios extremos de un mes. Es un músculo que se entrena semana a semana.",
-          "microaction": "Llena tus 2 tablas semanales en la Parte IV (Tabla 1: Registro Simple de la Semana, pág. 76 · Tabla 2: Seguimiento de Mini-Metas, pág. 77).",
-          "expense": "Define 1 objetivo financiero pequeño y realista para la Semana 4.",
-          "quote": "El dinero se ordena cuando tú te ordenas."
+          "idea": "La tranquilidad financiera responde mucho mejor a diez minutos cada domingo que a prometer sacrificios imposibles al inicio de año.",
+          "microaction": "Llena tus dos tablas semanales en la Parte III (Tabla 1: Registro Simple de la Semana y Tabla 2: Seguimiento de Mini-Metas) o revisa tus totales en la pestaña Dinero de tu app.",
+          "expense": "Define 1 meta financiera chica y concreta para la Semana 4 (ej. bajar impulsos a menos de $300 MXN esta semana).",
+          "quote": "Diez minutos de revisión semanal valen más que horas de preocupación."
         }
       ]
     },
@@ -485,183 +578,242 @@
       "title": "Integración y Hábitos",
       "daysRange": "Días 22 al 30",
       "accent": "habitos",
-      "motto": "Lo simple me mantiene.",
-      "focus": "Hábitos e Integración (9 días de consolidación) · Unir mente, día y dinero en un sistema tuyo.",
+      "motto": "Lo sencillo es lo que se queda.",
+      "focus": "Hábitos e Integración (9 días de consolidación) · Unir mente, día y dinero en tu propio sistema permanente.",
       "expectedOutcome": [
-        "Un Día Base claro que te da estabilidad incluso en días difíciles.",
-        "Tu Triple Ancla definida (3 microhábitos de menos de 5 minutos).",
-        "Un microorden en casa que reduce ruido mental al instante.",
-        "Un sistema financiero mínimo que evita estrés y compras por impulso.",
-        "Hábitos sostenibles y un plan concreto para tus próximos 30 días."
+        "Tu Triple Ancla definida (3 microhábitos de menos de 10 minutos juntos).",
+        "Tu Día Base armado para rescatarte en semanas pesadas.",
+        "Un rincón clave de tu casa o trabajo despejado y fácil de mantener.",
+        "Un límite semanal claro de gastos variables sin culpa.",
+        "Comparativa Día 1 vs. Día 30 hecha y plan realista para el siguiente mes."
       ],
       "days": [
         {
           "day": 22,
           "title": "Tu Triple Ancla: el esqueleto del sistema",
-          "idea": "Un sistema sencillo funciona como un esqueleto interno: no siempre se ve, pero sostiene todo. Cuando tu día se apoya en 3 hábitos pequeños bien elegidos, el caos pierde fuerza.",
-          "microaction": "Elige tus 3 hábitos esenciales —tu Triple Ancla— (puedes apoyarte en la guía de las págs. 82–83). Ejemplo: 1 minuto de pausa silenciosa u oración, vaso grande de agua y revisar tu TPU en 30 seg.",
-          "expense": "Haz o planea un gasto consciente que proteja tu salud o bienestar básico.",
-          "quote": "Lo esencial primero."
+          "idea": "Un sistema que dura meses se apoya en tres hábitos tan cortos y claros que los puedes hacer incluso cuando dormiste mal o tienes un día lleno de trabajo y casa. Si las tres anclas juntas tardan menos de 10 minutos, el cansancio deja de ganarte.",
+          "microaction": "Define tus 3 anclas fijas en la pestaña Base de tu app (o en la plantilla de la Parte III): 1 para tu mente, 1 para tu día y 1 para tu dinero u orden físico.",
+          "example": "Ejemplo real (adulto con jornada completa): Ancla 1 (Mente): 1 minuto de respiración lenta al sentarme a trabajar. Ancla 2 (Día): Escribir mi TPU antes de abrir correos o WhatsApp. Ancla 3 (Dinero/Orden): Anotar mis gastos del día en la app a las 9 pm (30 seg) y recoger 5 cosas de la mesa.",
+          "planB": "¿Te cuesta elegir tres? Quédate solo con las 2 que ya te funcionaron mejor en las últimas tres semanas y agrega la tercera el domingo.",
+          "expense": "Planea un gasto consciente y útil que cuide tu salud o descanso esta semana (ej. buena despensa o chequeo pendiente).",
+          "quote": "Tres pasos cortos sostienen un mes entero."
         },
         {
           "day": 23,
-          "title": "Tu Día Base: el mapa de estabilidad",
-          "idea": "Un Día Base es tu estructura mínima cuando todo se sale de control. Te salva porque no tienes que improvisar ni gastar fuerza de voluntad: simplemente vuelves a tu base.",
-          "microaction": "Diseña tu Día Base en la plantilla de la pág. 85 con sus 5 piezas: 3 tareas indispensables (incluida tu TPU), 1 cuidado personal, 1 pausa de centro (silencio, lectura u oración opcional), 1 límite de gastos y 1 microacción V.I.D.A.",
-          "expense": "Cero compras improvisadas hoy. Tú decides, no el antojo.",
-          "quote": "Cuando todo falle, regreso a mi base."
+          "title": "Tu Día Base: el salvavidas para semanas difíciles",
+          "idea": "Todos los planes fallan cuando llega una semana pesada: entregas dobles en el trabajo, gripa en casa, tráfico o cansancio acumulado. Tu Día Base es el modo mínimo que activas en esos días para no tirarlo todo por la borda y no tener que decidir con fuerza de voluntad cuando ya estás agotado.",
+          "microaction": "Llena tu Día Base en la pestaña Base de tu app (y en la plantilla de la Parte III) con sus 5 piezas: 3 tareas indispensables (la #1 es tu TPU), 1 cuidado físico mínimo, 1 pausa de centro, 1 límite diario de gasto variable y 1 microacción V.I.D.A.",
+          "example": "Ejemplo real (jueves con junta larga + tarea escolar): 1) Tareas: entregar cotización (TPU), revisar mochila de los niños, pagar recibo de agua. 2) Cuidado: 2 vasos grandes de agua + acostarme 11 pm. 3) Pausa: 3 min en silencio en el coche antes de entrar a casa. 4) Límite variable: máximo $120 MXN (cero envíos). 5) Microacción: anotar 1 gasto antes de dormir.",
+          "planB": "¿Hoy estás en pleno caos? Activa solo la mitad de tu Día Base: cumple tu TPU #1, toma agua y no compres por impulso.",
+          "expense": "Hoy respeta al 100% tu límite diario de gasto variable. Comprueba la calma de decidir antes de sacar la cartera.",
+          "quote": "Cuando la semana se complica, regreso a mi base."
         },
         {
           "day": 24,
           "title": "Rutina 10/10",
-          "idea": "La energía rara vez vuelve con grandes reformas; regresa con micro-rescates. La Rutina 10/10 limpia tu entorno y despierta tu cuerpo cuando el día se vuelve pesado.",
-          "microaction": "Haz hoy la Rutina 10/10: 10 minutos para ordenar un espacio + 10 minutos de movimiento suave (caminar, estirar, soltar tensión).",
-          "expense": "Compra hoy solo lo que ya estaba programado. La disciplina también es descanso.",
-          "quote": "El orden mínimo sostiene la mente."
+          "idea": "Cuando traes la cabeza nublada a media tarde, forzar otra hora frente a la pantalla rinde muy poco. Veinte minutos repartidos entre mover el cuerpo y despejar tu entorno te reinician la pila.",
+          "microaction": "Haz hoy la Rutina 10/10: 10 minutos para recoger un espacio visible + 10 minutos de movimiento suave (caminar a la esquina, estirar espalda y cuello, soltar hombros).",
+          "expense": "Compra hoy únicamente lo que ya estaba planeado. Cuidar tu quincena también baja el estrés físico.",
+          "quote": "Mover el cuerpo y despejar la mesa aclaran la tarde."
         },
         {
           "day": 25,
           "title": "Tu casa, tu calma",
-          "idea": "Tu espacio cercano refleja tu ritmo interno. Cuando dejas impecable aunque sea un pequeño rincón, le envías a tu cerebro una señal inmediata de calma y control.",
-          "microaction": "Haz un microorden consciente: elige un rincón visible (mesa, entrada o escritorio) y déjalo despejado y agradable a la vista.",
-          "expense": "Solo si realmente hace falta, invierte con límite claro en un detalle práctico que mejore ese espacio; si no, celebra ordenar sin gastar.",
-          "quote": "Lo pequeño cambia todo."
+          "idea": "Llegar cansado y ver la entrada o la mesa del comedor llena de cosas acumuladas te recuerda tareas pendientes antes de saludar a tu familia.",
+          "microaction": "Elige un rincón que ves todos los días (la mesa del comedor, la entrada o tu escritorio) y déjalo limpio y despejado en menos de 10 minutos.",
+          "expense": "Celebra mejorar tu espacio hoy gastando $0 pesos.",
+          "quote": "Un rincón despejado te recibe con calma."
         },
         {
           "day": 26,
-          "title": "Saber cuánto antes de gastar",
-          "idea": "El dinero deja de sentirse como tormenta cuando le pones reglas simples. La diferencia entre estrés y calma es saber cuánto vas a gastar antes de sacar la cartera.",
-          "microaction": "Ajusta tu piloto simple financiero: revisa tus 3 categorías (Necesario / Útil / Impulso) y fija tu límite semanal claro en la plantilla de la pág. 80.",
-          "expense": "Practica hoy un segundo Día Cero (sin gastos no esenciales).",
-          "quote": "El dinero fluye mejor cuando tú mandas."
+          "title": "Saber tu límite antes de gastar",
+          "idea": "La diferencia entre llegar tranquilo a la quincena o andar contando monedas el día 13 es fijar tu tope semanal de gastos variables antes de que empiece el viernes.",
+          "microaction": "Revisa tus 3 categorías (Necesario, Útil, Impulso) y escribe tu límite semanal real de gastos variables en la plantilla Mi Dinero en Orden.",
+          "expense": "Haz hoy tu segundo Día Cero del mes (cero compras no esenciales).",
+          "quote": "Un límite claro te deja disfrutar sin culpa."
         },
         {
           "day": 27,
-          "title": "De la práctica a la realidad",
-          "idea": "Integrar significa pasar de «hacer un ejercicio» a vivir con menos fricción. No se trata de exigirte más, sino de afinar lo que ya comprobaste que sí te sirve.",
-          "microaction": "Revisa tus 3 bases (Mente/Energía, Tiempo/Día y Dinero) y haz 1 ajuste pequeño en cada una para que se adapten mejor a tu semana real.",
-          "expense": "Cambia un gasto emocional por una pausa sana gratuita: caminar, leer, respirar profundo o un momento de silencio.",
-          "quote": "Sigo afinando."
+          "title": "Ajustar el sistema a tu semana real",
+          "idea": "Un método bueno se adapta a tu vida, y nunca al revés. Si algo te estorbó estas tres semanas, hoy es el día de simplificarlo o cambiarlo de horario.",
+          "microaction": "Revisa tus 3 bases (Mente/Energía, Tiempo/Día y Dinero) y haz 1 ajuste concreto en cada una para que encaje mejor con tus horarios reales de trabajo y familia.",
+          "expense": "Cambia hoy un gasto emocional habitual por una pausa gratuita que sí te relaje (caminar, estirar, escuchar música o tomar té en casa).",
+          "quote": "El mejor sistema es el que sí usas un martes cualquiera."
         },
         {
           "day": 28,
           "title": "Tu cuerpo también ordena",
-          "idea": "Tu cuerpo es tu primer sistema de organización. Cuando está tenso y agotado, todo se complica; cuando sueltas tensión y respiras lento, la lucidez regresa.",
-          "microaction": "Regálate hoy 5 ciclos de respiración lenta (inhala 4, retén 2, exhala 6) + 5 minutos de estiramientos suaves.",
-          "expense": "Solo si hace falta, destina un monto pequeño y planeado a algo que cuide tu bienestar físico.",
-          "quote": "Mi cuerpo es un mensaje a mi futuro."
+          "idea": "Cuando llevas los hombros tensos, duermes mal y respiras corto, cualquier problema chico se siente enorme. Bajar la tensión física devuelve claridad mental en pocos minutos.",
+          "microaction": "Abre el temporizador de la Hoja SOS en tu app y haz 5 ciclos de respiración 4-2-6 (inhala 4, retén 2, exhala 6) seguidos de 5 minutos de estiramientos suaves.",
+          "expense": "Si hace falta, aparta un monto planeado para algo que cuide tu salud física (agua, fruta, descanso o consulta pendiente).",
+          "quote": "Cuidar tu cuerpo cuida tus decisiones."
         },
         {
           "day": 29,
           "title": "Revisión final y cierre limpio",
-          "idea": "No puedes entrar a una etapa nueva cargando lo que ya no sirve. Cerrar un ciclo con honestidad te muestra qué se volvió hábito, qué se atoró y qué decides soltar.",
-          "microaction": "Haz tu Revisión Final en 5 minutos: 1) ¿Qué se volvió hábito natural? 2) ¿Qué se atoró? 3) ¿Qué ya no voy a seguir cargando?",
-          "expense": "Ordena tus gastos de esta última semana y mira tu avance desde el Día 1.",
-          "quote": "Cierro limpio."
+          "idea": "Antes de pasar al siguiente mes conviene mirar atrás cinco minutos: qué se volvió natural sin esfuerzo, qué se atoró y qué decides soltar definitivamente.",
+          "microaction": "Responde en 5 minutos: 1) Qué hábito ya hago casi en automático, 2) Dónde me atoré más este mes, 3) Qué carga o pendiente inútil voy a soltar hoy.",
+          "expense": "Revisa tus gastos de esta última semana y compáralos contra tu Semana 1 o tu Día 15.",
+          "quote": "Cerrar limpio abre espacio para el mes que sigue."
         },
         {
           "day": 30,
-          "title": "Proyectar tus próximos 30 días",
-          "idea": "Integración real significa proyectar con calma. Ya tienes claridad mental, estructura base y control financiero simple; ahora toca usarlos como plataforma.",
-          "microaction": "Diseña tu plan para los próximos 30 días: 3 metas realistas, tu Triple Ancla (3 hábitos) y 3 acciones clave por semana.",
-          "expense": "Define un límite mensual simple que puedas sostener con tranquilidad y sin culpa.",
-          "quote": "Construyo lo que viene."
+          "title": "Tu plan para los próximos 30 días",
+          "idea": "Llegar al Día 30 cumpliendo 18, 22 o 27 días ya es un logro enorme: la vida real trae gripes, juntas imprevistas, tareas escolares y semanas pesadas. Lo más valioso que te llevas hoy es saber que cuando se te desacomoda la semana ya tienes herramientas concretas para volver a tu eje en 10 minutos sin esperar al lunes.",
+          "microaction": "Completa tu Evaluación Comparativa Día 1 vs. Día 30 (en la pestaña Avance de tu app y en este cuaderno) y define tus 3 metas realistas para el próximo mes, conservando tu Triple Ancla y tu Día Base.",
+          "example": "Ejemplo real para el Mes 2: Meta 1 (Mente): mantener mi descarga mental cada domingo 5 min. Meta 2 (Dinero): subir mi mini-colchón de $100 a $150 MXN/semana. Meta 3 (Tiempo): proteger mi TPU antes de las 11 am al menos 4 días por semana.",
+          "planB": "¿Hoy tienes poco tiempo? Llena solo la tabla comparativa Día 1 vs. Día 30 en 3 minutos y elige 1 sola meta principal para el mes que entra.",
+          "expense": "Define tu límite mensual simple de gastos variables para el próximo mes y anótalo en tu Hoja de Mantenimiento Mensual.",
+          "quote": "Cuando sabes volver rápido, el orden se queda contigo."
         }
       ]
     }
   ],
+  "solvedExamples": {
+    "diario": {
+      "dayLabel": "DÍA 12 / 30 — EJEMPLO REAL RESUELTO",
+      "date": "Jueves 14 / 05 / 2026",
+      "persona": "Adulto con oficina + casa (semana pesada antes de quincena)",
+      "title": "Tu mapa simple del dinero",
+      "mood": 2,
+      "moodLabel": "2 · Inquieta (salí tarde del trabajo y hay pago de luz mañana)",
+      "intention": "TPU de hoy: Cerrar la cotización del cliente antes de las 12 pm y sacar mis 3 números grandes de la quincena.",
+      "microactionDone": true,
+      "microactionNote": "Entran $16,000/mes · Fijos $12,500 · Margen real $875/semana. Cancelé plataforma de streaming de $149 que llevaba 3 meses sin abrir.",
+      "expenses": [
+        { "concept": "Comida corrida + agua (oficina)", "amount": "$115 MXN", "cat": "N" },
+        { "concept": "Farmacia (jarabe tos niño)", "amount": "$168 MXN", "cat": "N" },
+        { "concept": "Café + galletas OXXO (cansancio 5 pm)", "amount": "$64 MXN", "cat": "I" }
+      ],
+      "reflection": "Llegué cansado y casi pido cena por app ($220), pero al ver mi margen de $875/semana mejor cenamos quesadillas con lo que había en casa. Dormí más tranquilo sabiendo exactamente cuánto me queda para el fin de semana."
+    },
+    "finanzas": {
+      "weekLabel": "SEMANA 3 — EJEMPLO REAL RESUELTO (EN PESOS MXN)",
+      "persona": "Registro semanal completo con Regla 3-2-1 y fuga detectada",
+      "rows": [
+        { "day": "Lunes", "concept": "Despensa semanal (mercado + súper)", "amount": 780, "cat": "N" },
+        { "day": "Martes", "concept": "Gasolina medio tanque", "amount": 450, "cat": "N" },
+        { "day": "Martes", "concept": "Envío + comida rápida por salir tarde", "amount": 195, "cat": "I" },
+        { "day": "Miércoles", "concept": "Papelería / tarea escolar", "amount": 92, "cat": "N" },
+        { "day": "Miércoles", "concept": "Café de paso + pan", "amount": 72, "cat": "I" },
+        { "day": "Jueves", "concept": "Corte de cabello", "amount": 160, "cat": "U" },
+        { "day": "Viernes", "concept": "Día Cero (comida de casa, $0 variables)", "amount": 0, "cat": "N" },
+        { "day": "Sábado", "concept": "Tacos en familia (planeado)", "amount": 280, "cat": "U" },
+        { "day": "Domingo", "concept": "Antojos y refrescos OXXO", "amount": 88, "cat": "I" }
+      ],
+      "totals": {
+        "N": "$1,322 MXN (62%)",
+        "U": "$440 MXN (21%)",
+        "I": "$355 MXN (17%)",
+        "total": "$2,117 MXN"
+      },
+      "insight": "Fuga principal detectada: pedir comida o comprar en el OXXO los días de cansancio ($355 esta semana = ~$1,420/mes). Acción para la siguiente semana: dejar cenado fácil en casa los martes y apartar $150 MXN el lunes para el mini-colchón."
+    },
+    "diaBase": {
+      "persona": "Adulto ocupado (oficina 9-6 + hijos/casa + poco tiempo)",
+      "tasks": [
+        "1. TPU: Terminar el pendiente laboral #1 antes de las 11:30 am (sin abrir WhatsApp antes).",
+        "2. Responsabilidad mínima: Revisar mochilas/pendientes de casa a las 8:00 pm.",
+        "3. Sostener el rumbo: Dejar lista la ropa y la comida de mañana en 10 minutos."
+      ],
+      "care": "Tomar un vaso grande de agua al despertar + acostarme a más tardar a las 11:00 pm.",
+      "center": "3 minutos de respiración 4-2-6 o silencio en el coche antes de entrar a casa.",
+      "budget": "Tope de $120 MXN al día en gastos variables (cero envíos de comida entre semana).",
+      "vida": "Anotar al menos 1 gasto en la app a las 9:00 pm (30 segundos) y despejar la mesa del comedor."
+    }
+  },
   "finalAchievements": [
-    "Mi mente está más clara y con menos ruido.",
-    "Tengo un Día Base y una Triple Ancla definidos.",
-    "Mis gastos son mucho más conscientes y menos impulsivos.",
-    "Siento mayor control interno ante los imprevistos.",
-    "Ordené microespacios reales en mi entorno.",
-    "Tengo hábitos pequeños que sí puedo sostener.",
-    "Reconozco mejor qué emociones activan mi estrés o mis gastos.",
-    "Reduje distracciones y saturación digital.",
-    "Recuperé tiempo y enfoque para lo que sí importa.",
-    "Siento más dirección y calma hacia los próximos 30 días."
+    "Tengo mis pendientes fuera de la cabeza en una lista corta y manejable.",
+    "Cuento con un Día Base y una Triple Ancla probados en semanas reales.",
+    "Identifico mis fugas de dinero en pesos y compro menos por impulso.",
+    "Sé usar la Hoja SOS cuando un día se desacomoda por cansancio o imprevistos.",
+    "Mantengo despejado al menos un espacio clave de mi casa o trabajo.",
+    "Sostengo microhábitos de menos de 10 minutos sin depender de motivación.",
+    "Detecto cuándo el cansancio me empuja a gastar o a distraerme con el celular.",
+    "Silencié notificaciones y bajé el ruido digital diario.",
+    "Protejo mi Tarea Prioritaria Única (TPU) antes de apagar incendios ajenos.",
+    "Tengo un plan concreto y realista para mis próximos 30 días."
   ],
   "closingLetter": {
     "eyebrow": "Cierre del ciclo",
-    "title": "Reinvención en 30 días",
+    "title": "Lo que te llevas después de 30 días",
     "paragraphs": [
-      "Llegaste al Día 30, y lo que terminó no fue el proceso… sino la versión de ti que vivía saturada y sin aire. Este mes no buscó cambiar tu vida entera de golpe, sino devolverte tu claridad, tu energía honesta y tu capacidad de elegir lo que te construye.",
-      "Cada microacción dijo: «mi vida importa, mi paz importa, mi futuro importa». No solo ordenaste tu agenda: ordenaste tu interior. Le pusiste límites al caos y comprobaste que tienes fuerza, disciplina y confianza.",
-      "Hoy tienes claridad donde había ruido, ritmo donde había prisa y dirección donde había preocupación. Y, sobre todo, recuperaste tu palabra contigo mismo —y ahí empiezan los verdaderos cambios.",
-      "No busques perfección en los próximos 30 días; busca volver a tu base cada vez que tropieces. Ya sabes ordenarte, calmarte y avanzar con solidez."
+      "Si llegaste hasta aquí cumpliendo 18, 22 o 27 de los 30 días, ya ganaste. Casi nadie hace 30 de 30 a la primera porque la vida real atraviesa gripes, entregas de trabajo, gastos imprevistos y semanas pesadas.",
+      "Lo más valioso de este mes fue comprobar que cuando se te desacomoda la semana ya sabes volver en 10 minutos usando tu Día Base, tu Hoja SOS y tu Regla 3-2-1, sin esperar al próximo lunes ni empezar desde cero.",
+      "Guarda tu App Interactiva en la pantalla de inicio de tu celular y usa la Hoja de Mantenimiento Mensual el último domingo de cada mes para ajustar tus tres anclas y tu límite semanal."
     ],
     "closingLines": [
-      "Sigue firme, simple y profundo.",
-      "Gracias por darte estos 30 días. Gracias por volver a ti.",
-      "VIDA EN ORDEN no termina aquí: empieza cada mañana que eliges vivir despierto."
+      "Vuelve a lo simple cada vez que el día se complique.",
+      "Gracias por darte diez minutos diarios durante este mes.",
+      "VIDA EN ORDEN — Menos ruido. Más vida."
     ]
   },
   "kitIntro": {
-    "eyebrow": "Parte IV · Anexos y Plantillas",
-    "title": "Kit de Herramientas y Plantillas",
-    "lead": "Estas hojas no están hechas para «llenarse por obligación», sino para sostener tu vida sin ruido ni complicaciones. Úsalas en tu tableta digital o imprímelas y pégalas donde puedas verlas.",
+    "eyebrow": "Parte III · Herramientas y Plantillas",
+    "title": "Kit de Herramientas y Plantillas Prácticas",
+    "lead": "Todas estas herramientas viven en tu App Interactiva de 30 Días y aquí las tienes listas para consultar o imprimir y pegar donde las veas.",
     "tpuBox": {
       "title": "¿Qué es la TPU (Tarea Prioritaria Única)?",
-      "body": "La TPU es la única acción que define tu día. No es la más larga ni la más pesada: es la que tiene mayor impacto real. Cumplir tu TPU diaria evita que vivas apagando incendios y te da sensación inmediata de avance. Si logras tu TPU, ya ganaste el día."
+      "body": "Es la única tarea que define tu día. Cuando cumples tu TPU antes de distraerte con urgencias pequeñas, terminas la jornada con avance real aunque queden cosas pendientes."
     },
     "items": [
-      { "label": "Tablas 1 y 2 · Finanzas Semanales", "desc": "Registro simple de gastos, fugas, Regla 3–2–1 y mini-metas (págs. 76–77)." },
-      { "label": "Plantilla 1 · Mi Rutina Base", "desc": "Tu guía diaria de 1 hoja para días normales con TPU (pág. 78)." },
-      { "label": "Plantilla 2 · Mi Semana Estable", "desc": "Agenda semanal sin saturación para no reinventar cada lunes (pág. 79)." },
-      { "label": "Plantilla 3 · Mi Dinero en Orden", "desc": "Control semanal en 2 minutos con Necesario / Útil / Impulso (pág. 80)." },
-      { "label": "Herramienta 4 · Hoja SOS", "desc": "Protocolo de 6 pasos para días difíciles o saturación aguda (pág. 81)." },
-      { "label": "Herramienta 5 · Mi Triple Ancla", "desc": "Guía, ejemplos y plantilla para tus 3 hábitos no negociables (págs. 82–83)." },
-      { "label": "Herramienta 6 · Mi Día Base", "desc": "Modo estabilidad: qué incluye y tu hoja rellenable lista para usar (págs. 84–85)." }
+      { "label": "Tablas 1 y 2 · Finanzas Semanales", "desc": "Registro simple de gastos en pesos, fugas, Regla 3-2-1 y mini-metas." },
+      { "label": "Plantilla 1 · Mi Rutina Base", "desc": "Tu guía diaria de una hoja para días normales con TPU." },
+      { "label": "Plantilla 2 · Mi Semana Estable", "desc": "Mapa semanal sin saturación para organizar prioridades cada domingo." },
+      { "label": "Plantilla 3 · Mi Dinero en Orden", "desc": "Control semanal en 2 minutos con Necesario / Útil / Impulso." },
+      { "label": "Herramienta 4 · Hoja SOS", "desc": "Protocolo de 6 pasos + diagrama de respiración 4-2-6 para días pesados." },
+      { "label": "Herramienta 5 · Mi Triple Ancla", "desc": "Guía, ejemplos reales y plantilla para tus 3 hábitos cortos." },
+      { "label": "Herramienta 6 · Mi Día Base", "desc": "Modo estabilidad para días difíciles, con hoja rellenable." },
+      { "label": "Bono Imprimible Aparte · Cuaderno Diario (30 hojas)", "desc": "Archivo PDF separado con las 30 hojas diarias listas para imprimir si prefieres escribir a mano." }
     ]
   },
   "tripleAnclaExamples": [
     {
-      "title": "1 minuto de silencio, respiración profunda o práctica espiritual opcional",
-      "desc": "Regulación instantánea para bajar revoluciones y conectar tu mente con algo más sereno que las urgencias."
+      "title": "1 minuto de respiración 4-2-6 o silencio antes de abrir WhatsApp",
+      "desc": "Bajas revoluciones al arrancar el día antes de leer mensajes o urgencias."
     },
     {
       "title": "Un vaso grande de agua al despertar",
-      "desc": "Enciendes el cuerpo antes que el ruido y las pantallas."
+      "desc": "Activas el cuerpo en 20 segundos antes de prender pantallas."
     },
     {
-      "title": "Revisar tu TPU del día (30 segundos)",
-      "desc": "Pones dirección consciente antes de que el día te imponga la suya."
+      "title": "Escribir tu TPU del día en un post-it o en tu app (30 segundos)",
+      "desc": "Defines tu prioridad principal antes de que el trabajo o la casa decidan por ti."
     },
     {
-      "title": "Microorden rápido (5 a 10 objetos a su lugar)",
-      "desc": "Tu entorno deja de competir visualmente contra tu calma mental."
+      "title": "Microorden rápido (recoger 5 cosas de la mesa o escritorio)",
+      "desc": "Quitas ruido visual en 2 minutos para llegar o trabajar más tranquilo."
     },
     {
-      "title": "Anotar 1 gasto del día antes de dormir",
-      "desc": "Mantienes claridad financiera con menos de 30 segundos de esfuerzo."
+      "title": "Anotar 1 gasto del día a las 9 pm con la Regla 3-2-1",
+      "desc": "Mantienes claridad con tu quincena dedicando menos de 30 segundos."
     }
   ],
   "diaBaseElements": [
     {
       "icon": "check",
-      "title": "3 tareas indispensables (incluida tu TPU)",
-      "desc": "No más. Las tres cosas que, si las haces, tu día no se cae: tu prioridad principal, una responsabilidad mínima y algo que sostiene tu rumbo."
+      "title": "3 tareas indispensables (la #1 es tu TPU)",
+      "desc": "Solo tres: tu prioridad principal, una responsabilidad fija de casa o trabajo, y algo que sostiene tu semana."
     },
     {
       "icon": "heart",
-      "title": "1 cuidado personal",
-      "desc": "Una sola acción que te recuerde que tu cuerpo es parte del sistema: agua suficiente, estiramientos, caminar 5 minutos o dormir a tiempo."
+      "title": "1 cuidado físico mínimo",
+      "desc": "Agua suficiente, caminar 10 minutos, estirar la espalda o acostarte a una hora decente."
     },
     {
       "icon": "compass",
       "title": "1 pausa de centro (práctica personal opcional)",
-      "desc": "Breve, clara y profunda: un minuto de silencio, gratitud, lectura breve o práctica espiritual/oración si forma parte de tu vida."
+      "desc": "Un minuto de silencio, respiración lenta, lectura breve o práctica personal si forma parte de tu vida."
     },
     {
       "icon": "wallet",
-      "title": "1 límite de gastos",
-      "desc": "Un número simple que te mantenga sereno: sin improvisaciones ni impulsos, incluso cuando estás cansado."
+      "title": "1 límite de gastos variables",
+      "desc": "Un tope simple en pesos para no gastar por cansancio cuando el día se pone pesado."
     },
     {
       "icon": "play",
       "title": "1 microacción del Método V.I.D.A.",
-      "desc": "Vida, Intención, Dirección o Acción. Solo una: lo micro que sostiene lo macro."
+      "desc": "Un solo paso de 3 a 10 minutos (o tu Plan B de 2 minutos) para mantener el ritmo."
     }
   ]
 }

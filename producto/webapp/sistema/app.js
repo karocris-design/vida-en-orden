@@ -485,6 +485,20 @@
     }
 
     const ds = getDayState(dayObj.day);
+    const exampleBlock = dayObj.example ? `
+      <details style="margin: 12px 0; padding: 10px 12px; background: #F2F6F2; border: 1px solid #D4DFD5; border-left: 4px solid #4A5D4E; border-radius: 10px;">
+        <summary style="cursor: pointer; font-weight: 700; font-size: 0.88rem; color: #3B4B3E;">
+          Ver ejemplo real llenado (en pesos MXN) ▾
+        </summary>
+        <p style="margin: 8px 0 0; font-size: 0.9rem; line-height: 1.5; color: #232320;">${esc(dayObj.example)}</p>
+      </details>
+    ` : '';
+    const planBBlock = dayObj.planB ? `
+      <div style="margin: 10px 0 12px; padding: 10px 12px; background: #FBF4EF; border: 1px solid #EBD7CA; border-left: 4px solid #C67D5B; border-radius: 10px;">
+        <strong style="display:block; font-size: 0.8rem; letter-spacing: 0.04em; color: #B06A49; margin-bottom: 4px;">PLAN B (SI HOY LLEGASTE FUNDIDO O SIN TIEMPO)</strong>
+        <span style="font-size: 0.9rem; line-height: 1.48; color: #232320;">${esc(dayObj.planB)}</span>
+      </div>
+    ` : '';
     area.innerHTML = `
       <article class="card card-primary">
         <p class="eyebrow">Semana ${weekObj.number} · Día ${dayObj.day} de 30</p>
@@ -499,6 +513,8 @@
             <span>${esc(dayObj.microaction)}</span>
           </div>
         </label>
+        ${exampleBlock}
+        ${planBBlock}
 
         <div class="field" style="margin-top: 14px;">
           <label for="day-tpu-input">Tu TPU (Tarea Prioritaria Única) de hoy</label>

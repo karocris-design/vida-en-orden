@@ -1,5 +1,5 @@
 {
-  "ctaUrlLabel": "Link en la bio · Test V.I.D.A. gratis",
+  "ctaUrlLabel": "Link en la bio · Test V.I.D.A. + Día 1 gratis",
   "carruseles": [
     {
       "id": "01-dia-base",
@@ -8,16 +8,16 @@
       "accentDim": "tiempo",
       "coverImage": "assets/01-dia-base.jpg",
       "conceptImage": "assets/bg-pausa-warm.jpg",
-      "titulo": "No necesitas productividad extrema, necesitas un Día Base",
-      "captionIG": "No estás atrasado ni te falta fuerza de voluntad.\n\nEl problema de casi todas las rutinas es que están diseñadas solo para los días perfectos. Al primer imprevisto, todo se cae.\n\nUn Día Base es lo contrario: tu estructura mínima (de menos de 15 minutos) para sostener tu claridad incluso en días pesados.\n\nGuarda este carrusel para armar el tuyo esta noche.\n\n👉 ¿Quieres saber qué área te está generando más ruido hoy (Mente, Tiempo, Energía, Dinero o Hábitos)?\nHaz gratis el Test V.I.D.A. en 3 minutos (sin crear cuenta) en el enlace de la bio.",
+      "titulo": "Por qué tus rutinas fallan el miércoles (y cómo armar un Día Base)",
+      "captionIG": "Casi todas las rutinas están pensadas para semanas tranquilas de vacaciones. En cuanto se atraviesa tráfico pesado, una junta extra o un pendiente familiar, todo se cae.\n\nUn Día Base funciona al revés: es tu estructura mínima de menos de 15 minutos para sostener tu semana incluso cuando llegas cansado.\n\nGuarda este carrusel para armar el tuyo esta noche.\n\n👉 Comenta TEST o entra al enlace de la bio para hacer gratis el Test V.I.D.A. (3 min, sin crear cuenta) y probar el Día 1 de nuestra App interactiva.",
       "hashtags": "#vidaenorden #ordenmental #productividadsimple #habitosdiarios #claridadmental #rutinadiaria #menosruidomasvida",
       "slides": [
         {
           "type": "cover",
           "eyebrow": "Tiempo · Estructura simple",
-          "headline": "No estás atrasado.",
-          "highlight": "Solo estás intentando vivir sin un Día Base.",
-          "subtitle": "Por qué los horarios perfectos fallan y cómo sostener tu día con solo 3 piezas."
+          "headline": "¿Por qué tu rutina",
+          "highlight": "se cae antes del miércoles?",
+          "subtitle": "Cómo armar un Día Base de 3 piezas que sí aguanta el trabajo, la casa y el cansancio."
         },
         {
           "type": "contrast",
@@ -39,10 +39,10 @@
         {
           "type": "concept",
           "eyebrow": "Qué es exactamente",
-          "headline": "Tu piso firme para los días reales",
-          "body": "El Día Base no es una agenda llena de colores. Es el esqueleto mínimo que protege tu calma cuando el trabajo, la casa o el cansancio aprietan.",
+          "headline": "Tu piso firme para semanas reales",
+          "body": "El Día Base es el esqueleto mínimo que activas cuando el trabajo, la familia o el cansancio aprietan y ya tienes poca pila para improvisar.",
           "calloutLabel": "Regla práctica",
-          "calloutText": "Si tu rutina solo funciona cuando tienes tiempo libre y energía al 100%, no es una rutina: es una ilusión."
+          "calloutText": "Si tu rutina solo sobrevive cuando tienes dos horas libres y energía al 100%, se va a romper la primera semana pesada."
         },
         {
           "type": "steps",
@@ -52,12 +52,12 @@
             {
               "num": "01",
               "title": "10 minutos de arranque limpio",
-              "desc": "Antes de abrir redes o noticias: respira, toma agua y define tu día."
+              "desc": "Antes de abrir redes o WhatsApp: toma agua, respira 1 min y lee tu prioridad."
             },
             {
               "num": "02",
-              "title": "1 prioridad real (no una lista infinita)",
-              "desc": "Elige la única cosa que, si hoy queda hecha, hará que el día valga la pena."
+              "title": "1 Tarea Prioritaria Única (TPU)",
+              "desc": "Elige la única tarea que, si queda lista antes del mediodía, hace que el día valga la pena."
             },
             {
               "num": "03",
@@ -70,14 +70,14 @@
           "type": "quote",
           "theme": "sage",
           "eyebrow": "Principio V.I.D.A.",
-          "quote": "“Un día ordenado no es perfecto. Es un día donde tú llevas el volante.”",
+          "quote": "“Un día con 3 puntos fijos te devuelve el volante incluso cuando todo se complica.”",
           "subnote": "Empieza mañana definiendo solo tus 3 momentos ancla."
         },
         {
           "type": "cta",
-          "eyebrow": "Tu siguiente paso · 3 minutos",
+          "eyebrow": "Test + Día 1 gratis · 3 minutos",
           "headline": "¿Qué área te está robando más calma hoy?",
-          "body": "Evalúa gratis tus 5 dimensiones (Mente, Tiempo, Energía, Dinero y Hábitos) y llévate tu diagnóstico + 1 tip práctico para hoy.",
+          "body": "Haz gratis el Test V.I.D.A. (Mente, Tiempo, Energía, Dinero y Hábitos) y prueba el Día 1 de nuestra App interactiva en tu celular.",
           "badge": "Gratis · Sin crear cuenta · Enlace en la bio"
         }
       ]
@@ -89,24 +89,24 @@
       "accentDim": "habitos",
       "coverImage": "assets/02-triple-ancla.jpg",
       "conceptImage": "assets/bg-calma-sage.jpg",
-      "titulo": "La Triple Ancla para días caóticos",
-      "captionIG": "Cuando tienes un día malo, intentar sostener 10 hábitos a la vez solo termina en frustración.\n\nPor eso existe la Triple Ancla: 3 micro-acciones tan pequeñas (menos de 10 minutos en total) que puedes cumplir incluso cuando estás cansado o sin tiempo.\n\n1 para tu mente.\n1 para tu día.\n1 para tu orden y dinero.\n\nLo pequeño, sostenido, sostiene todo.\n\n👉 Descubre cuál de tus 5 dimensiones necesita orden primero con el Test V.I.D.A. gratuito (3 minutos, enlace en la bio).",
+      "titulo": "La Triple Ancla para días pesados",
+      "captionIG": "Cuando tienes un jueves pesado entre oficina, pendientes y tráfico, intentar sostener diez hábitos a la vez termina en frustración.\n\nPor eso existe la Triple Ancla: 3 micro-acciones tan cortas (menos de 10 minutos en total) que puedes cumplir incluso cuando llegas agotado.\n\n1 para tu mente.\n1 para tu día.\n1 para tu orden y dinero.\n\n👉 Comenta TEST o entra al enlace de la bio para hacer gratis el Test V.I.D.A. y probar el Día 1 de la App interactiva.",
       "hashtags": "#vidaenorden #habitospequenos #constancia #rutinasaludable #ordenpersonal #crecimientopersonal #menosruidomasvida",
       "slides": [
         {
           "type": "cover",
           "eyebrow": "Hábitos · Constancia real",
-          "headline": "Cuando el día se descontrola, no necesitas 20 hábitos.",
-          "highlight": "Necesitas solo 3.",
-          "subtitle": "Conoce la Triple Ancla: el método de 10 minutos para no abandonar tus rutinas."
+          "headline": "Tres pasos de 10 minutos",
+          "highlight": "que sí caben en un día pesado.",
+          "subtitle": "Conoce la Triple Ancla: la forma práctica de sostener tus rutinas sin abandonarlas."
         },
         {
           "type": "concept",
           "eyebrow": "Por qué abandonamos",
-          "headline": "El ciclo de “todo o nada”",
-          "body": "Un lunes empiezas con diez propósitos gigantes. El miércoles llega un día pesado, fallas en uno y sientes que ya echaste todo a perder.",
+          "headline": "La trampa de “todo o nada”",
+          "body": "Un lunes empiezas con diez propósitos gigantes. El miércoles llega una entrega urgente o una mala noche, fallas en uno y sientes que ya echaste todo a perder.",
           "calloutLabel": "La salida simple",
-          "calloutText": "No necesitas más motivación. Necesitas una versión mínima de tus hábitos diseñada para tus días difíciles."
+          "calloutText": "Arma una versión mínima de tus hábitos que puedas cumplir en menos de 10 minutos incluso cuando llegues fundido."
         },
         {
           "type": "steps",
@@ -116,34 +116,34 @@
             {
               "num": "01",
               "title": "1 ancla para tu Mente",
-              "desc": "Bajar ruido antes de que se acumule (ej. 2 minutos de descarga en papel)."
+              "desc": "Bajar ruido antes de que se acumule (ej. 1 minuto de respiración 4-2-6 o descarga en papel)."
             },
             {
               "num": "02",
               "title": "1 ancla para tu Día",
-              "desc": "Mantener dirección simple (ej. subrayar solo tus 2 prioridades de hoy)."
+              "desc": "Mantener dirección simple (ej. escribir tu TPU antes de abrir correos o WhatsApp)."
             },
             {
               "num": "03",
               "title": "1 ancla para tu Dinero / Orden",
-              "desc": "Mantener claridad (ej. anotar 1 gasto del día o despejar tu mesa en 3 min)."
+              "desc": "Mantener claridad (ej. anotar 1 gasto del día en 30 seg o recoger 5 cosas de la mesa)."
             }
           ]
         },
         {
           "type": "contrast",
           "eyebrow": "Ejemplo real en 10 minutos",
-          "headline": "Así se ve un día pesado bien sostenido",
+          "headline": "Así se sostiene un jueves pesado",
           "badTitle": "Sin anclas",
           "badItems": [
             "Despertar viendo el celular 30 min",
             "Saltar de urgencia en urgencia",
-            "Gastar por prisa y acostarse agotado"
+            "Pedir cena por cansancio y acostarse tarde"
           ],
           "goodTitle": "Con Triple Ancla",
           "goodItems": [
             "1 min de pausa silenciosa al despertar",
-            "Elegir tus 2 pendientes esenciales",
+            "Elegir tu prioridad #1 del día",
             "Anotar 1 gasto del día antes de dormir"
           ]
         },
@@ -151,14 +151,14 @@
           "type": "quote",
           "theme": "warm",
           "eyebrow": "Principio V.I.D.A.",
-          "quote": "“Lo pequeño, sostenido, sostiene todo.”",
-          "subnote": "Volver rápido al día siguiente importa mucho más que no fallar nunca."
+          "quote": "“Tres pasos cortos repetidos sostienen un mes entero.”",
+          "subnote": "Volver rápido al día siguiente importa mucho más que intentar 30 de 30 perfectos."
         },
         {
           "type": "cta",
           "eyebrow": "Diagnóstico gratuito · 3 minutos",
           "headline": "Descubre dónde enfocar tu primera ancla hoy",
-          "body": "Haz el Test V.I.D.A. y recibe tu mapa de 5 dimensiones (lo mejor, lo más bajo y tu tip práctico del día).",
+          "body": "Haz gratis el Test V.I.D.A. y prueba el Día 1 completo de la App interactiva sin crear cuenta.",
           "badge": "Gratis · Sin registro · Enlace en la bio"
         }
       ]
@@ -170,8 +170,8 @@
       "accentDim": "mente",
       "coverImage": "assets/03-ruido-mental.jpg",
       "conceptImage": "assets/bg-pausa-warm.jpg",
-      "titulo": "Por qué terminas agotado si sientes que no avanzaste",
-      "captionIG": "A veces el cansancio al final del día no viene de haber hecho demasiado… sino de haber cargado 30 pendientes abiertos en la cabeza al mismo tiempo.\n\nTu mente está hecha para pensar y decidir, no para funcionar como bodega de recordatorios.\n\nPrueba hoy la descarga mental de 3 minutos (slide 4) y siente cómo baja el ruido al instante.\n\n👉 ¿Quieres ver cómo está tu nivel real de ruido mental, tiempo, energía, dinero y hábitos?\nHaz gratis el Test V.I.D.A. en el enlace de la bio.",
+      "titulo": "Por qué terminas agotado si sientes que casi no avanzaste",
+      "captionIG": "Muchas veces llegas fundido a las 4 de la tarde porque traes 25 pendientes dando vueltas en la cabeza al mismo tiempo: el recibo de luz, el WhatsApp de la escuela, un cobro raro en la tarjeta y tres correos pendientes.\n\nPrueba hoy la descarga mental de 3 minutos (slide 4) y siente cómo baja la tensión al instante.\n\n👉 Comenta TEST o entra al enlace de la bio para hacer gratis el Test V.I.D.A. y usar la Descarga Mental en nuestra App.",
       "hashtags": "#vidaenorden #ruidomental #ansiedadcotidiana #claridadmental #bienestarpractico #ordenmental #menosruidomasvida",
       "slides": [
         {
@@ -185,9 +185,9 @@
           "type": "concept",
           "eyebrow": "Lo que ocurre en tu cabeza",
           "headline": "Cargas decenas de pestañas abiertas",
-          "body": "El mensaje sin contestar, el pago pendiente, la llamada de mañana, lo que olvidaste comprar… Cada pendiente sin anotar le exige energía a tu cerebro cada hora.",
+          "body": "El pago de luz del viernes, el mensaje sin contestar, la llamada de mañana, lo que falta comprar en el súper. Cada pendiente sin anotar le cobra energía a tu cerebro cada hora.",
           "calloutLabel": "Dato clave",
-          "calloutText": "Tu cabeza sirve para tener ideas y tomar decisiones, no para guardar listas sueltas todo el día."
+          "calloutText": "Tu cabeza funciona muy bien para resolver problemas, pero es pésima para guardar listas sueltas todo el día."
         },
         {
           "type": "contrast",
@@ -214,7 +214,7 @@
             {
               "num": "01",
               "title": "Escribe sin filtro (3 minutos)",
-              "desc": "Saca en papel o notas todo lo que te ronda la cabeza, sin ordenarlo bonito."
+              "desc": "Saca en papel o en tu celular todo lo que te ronda la cabeza, sin ordenarlo bonito."
             },
             {
               "num": "02",
@@ -232,14 +232,14 @@
           "type": "quote",
           "theme": "sage",
           "eyebrow": "Principio V.I.D.A.",
-          "quote": "“Lo que escribo dejo de cargarlo.”",
-          "subnote": "Bajar el ruido mental siempre es el primer paso del orden."
+          "quote": "“Lo que anoto dejo de cargarlo.”",
+          "subnote": "Vaciar la cabeza siempre es el primer paso para ordenar tu semana."
         },
         {
           "type": "cta",
-          "eyebrow": "Test gratuito · 3 minutos",
+          "eyebrow": "Test + Día 1 gratis · 3 minutos",
           "headline": "¿Dónde está el ruido en tu día hoy?",
-          "body": "Responde 20 preguntas breves, mira tu gráfica de 5 dimensiones y llévate tu primer tip práctico personalizado.",
+          "body": "Responde 20 preguntas breves, mira tu gráfica de 5 dimensiones y prueba el Día 1 completo en nuestra App.",
           "badge": "Gratis · Sin crear cuenta · Enlace en la bio"
         }
       ]
@@ -251,24 +251,24 @@
       "accentDim": "dinero",
       "coverImage": "assets/04-dinero-simple.jpg",
       "conceptImage": "assets/bg-calma-sage.jpg",
-      "titulo": "El dinero no se arregla pensando, se arregla registrando",
-      "captionIG": "Mucho estrés silencioso no viene de cuánto ganas, sino de no saber con claridad en qué se está yendo tu dinero cada semana.\n\nNo necesitas un Excel complicado de 40 columnas para empezar a sentir paz financiera.\n\nSolo necesitas la regla de las 3 etiquetas (slide 4): Necesario, Útil o Impulso. Sin culpa, solo claridad.\n\nGuarda este post y pruébalo hoy con un solo gasto.\n\n👉 ¿El dinero es tu prioridad hoy o hay otra área pidiendo orden primero?\nDescúbrelo gratis en 3 minutos con el Test V.I.D.A. (enlace en la bio).",
+      "titulo": "Cómo detectar $2,000+ al mes en fugas pequeñas con 3 etiquetas",
+      "captionIG": "Un envío de comida de $65 porque llegaste cansado, un café de $58 y dos vueltas al OXXO de $45 parecen gastos chiquitos. Repetidos cuatro veces por semana superan los $2,600 MXN al mes.\n\nPara ver tus fugas en blanco y negro basta la Regla 3-2-1 (slide 4): Necesario, Útil o Impulso. Tarda 30 segundos al día y te quita la niebla de cada quincena.\n\nGuarda este post y pruébalo hoy con un solo gasto.\n\n👉 Comenta TEST o entra al enlace de la bio para hacer gratis el Test V.I.D.A. y conocer nuestra App interactiva.",
       "hashtags": "#vidaenorden #finanzaspersonales #ordendeldinero #gastosconscientes #pazfinanciera #ahorrosimple #menosruidomasvida",
       "slides": [
         {
           "type": "cover",
-          "eyebrow": "Dinero · Control sin drama",
-          "headline": "El dinero no se arregla pensando.",
-          "highlight": "Se arregla registrando.",
-          "subtitle": "Un método de 30 segundos al día para recuperar calma sin Excels complicados."
+          "eyebrow": "Dinero · Control en pesos",
+          "headline": "¿A dónde se fueron",
+          "highlight": "$800 pesos esta semana?",
+          "subtitle": "El método de 30 segundos al día (con 3 etiquetas) para recuperar aire en cada quincena."
         },
         {
           "type": "concept",
           "eyebrow": "La raíz de la tensión",
           "headline": "Lo que más estresa es la niebla",
-          "body": "Cuando evitas mirar tus gastos por miedo o flojera, cada compra pequeña deja una incomodidad silenciosa. Mirar tus números con calma quita el drama.",
+          "body": "Cuando evitas abrir la app del banco por miedo o flojera, cada compra chica deja una incomodidad silenciosa. Mirar tus números en pesos quita el drama desde el primer día.",
           "calloutLabel": "Sin regaños",
-          "calloutText": "Registrar no es para castigarte por lo que gastaste: es para volver a decidir con conciencia."
+          "calloutText": "Anotar tus gastos te devuelve claridad para decidir qué compras te dan alegría y cuáles solo se van por cansancio."
         },
         {
           "type": "steps",
@@ -277,50 +277,50 @@
           "items": [
             {
               "num": "01",
-              "title": "Necesario",
-              "desc": "Lo esencial que sostiene tu casa, salud, transporte o compromisos básicos."
+              "title": "Necesario (3)",
+              "desc": "Lo esencial que sostiene tu casa, despensa, salud, escuela o transporte fijo."
             },
             {
               "num": "02",
-              "title": "Útil",
-              "desc": "Lo que mejora tu día, tu trabajo o te ahorra tiempo y problemas reales."
+              "title": "Útil (2)",
+              "desc": "Lo que mejora tu trabajo, tu descanso o te ahorra problemas reales."
             },
             {
               "num": "03",
-              "title": "Impulso",
-              "desc": "Antojos, prisas o compras automáticas que se van sin darte cuenta."
+              "title": "Impulso (1)",
+              "desc": "Antojos de paso, envíos por cansancio o compras rápidas que se van sin notar."
             }
           ]
         },
         {
           "type": "contrast",
           "eyebrow": "Cómo empezar hoy",
-          "headline": "No cambies todo el mes, cambia 1 gasto hoy",
+          "headline": "Empieza anotando 1 solo gasto hoy",
           "badTitle": "Lo que casi nunca dura",
           "badItems": [
             "Prometer no volver a gastar en nada",
-            "Armar una hoja gigante que abandonas",
+            "Armar un Excel gigante de 20 columnas",
             "Sentir culpa cada fin de quincena"
           ],
           "goodTitle": "El hábito que sí funciona",
           "goodItems": [
             "Anotar 1 gasto diario en 30 segundos",
-            "Ponerle su etiqueta sin juzgarte",
-            "Ver tus fugas con claridad en 7 días"
+            "Ponerle etiqueta 3, 2 o 1 sin juzgarte",
+            "Cerrar 1 sola fuga repetida esta semana"
           ]
         },
         {
           "type": "quote",
           "theme": "warm",
           "eyebrow": "Principio V.I.D.A.",
-          "quote": "“La claridad financiera empieza el día que dejas de adivinar en qué se va tu dinero.”",
-          "subnote": "Empieza hoy anotando solo un gasto."
+          "quote": "“La calma con tu quincena empieza el día que dejas de adivinar en qué se va tu dinero.”",
+          "subnote": "Empieza hoy anotando el gasto más chico que hiciste."
         },
         {
           "type": "cta",
-          "eyebrow": "Test V.I.D.A. · 3 minutos",
+          "eyebrow": "Test + Día 1 gratis · 3 minutos",
           "headline": "¿Cómo está hoy tu equilibrio en 5 áreas?",
-          "body": "Evalúa gratis tu Mente, Tiempo, Energía, Dinero y Hábitos y recibe tu diagnóstico claro al instante.",
+          "body": "Evalúa gratis tu Mente, Tiempo, Energía, Dinero y Hábitos y prueba el Día 1 de la App interactiva.",
           "badge": "Gratis · Sin crear cuenta · Enlace en la bio"
         }
       ]
