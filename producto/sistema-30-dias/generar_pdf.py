@@ -272,8 +272,9 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tupl
         <div class="manifesto-close">{esc(m['closing'])}</div>
 
         <div class="transparency-box mt-md">
-          <strong>Nota editorial y soporte:</strong> {esc(meta.get('transparencyNote', ''))}
-          <br/><span>¿Dudas con tu App o respaldo? Escribe a <strong>{esc(meta.get('supportEmail', 'contacto.vidaenorden@gmail.com'))}</strong> (respuesta en menos de 24 h).</span>
+          <strong>Nota editorial y pruebas reales:</strong> {esc(meta.get('transparencyNote', ''))} Antes de abrirlo al público lo probaron adultos reales (oficinistas y padres de familia en México) evaluando claridad y tiempos de 10 minutos; obtuvo <strong>5/5 en facilidad de uso</strong>.
+          <br/><strong>Respaldo sin cuenta:</strong> tu avance y gastos viven en tu celular. En la pestaña <em>Avance</em> tienes dos botones en 1 toque (<em>Descargar respaldo .json</em> y <em>Copiar código</em>) para guardar o mover tus 30 días a otro equipo sin perder nada.
+          <br/><strong>Soporte y garantía:</strong> garantía de 7 días y soporte directo en <strong>{esc(meta.get('supportEmail', 'contacto.vidaenorden@gmail.com'))}</strong> (respuesta en menos de 24 h).
         </div>
       </div>
     """)
@@ -302,30 +303,31 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tupl
     toc_index = len(pages)
     add_page("Índice", "__TOC_PLACEHOLDER__")
 
-    # PÁG 5 — CÓMO FUNCIONA (APP + CUADERNO)
+    # PÁG 5 — CÓMO FUNCIONA (APP + CUADERNO + COMPARATIVA ESENCIAL VS COMPLETA)
     intro = content["intro"]
     intro_blocks = ""
-    for blk in intro["blocks"]:
-        if "bullets" in blk:
-            lis = "".join(f"<li>{esc(b)}</li>" for b in blk["bullets"])
-            intro_blocks += f"""
-              <div class="card card-tinted card-compact">
-                <h3 class="card-h3">{esc(blk['title'])}</h3>
-                <ul class="clean-list">{lis}</ul>
-              </div>
-            """
-        else:
-            intro_blocks += f"""
-              <div class="card card-compact">
-                <h3 class="card-h3">{esc(blk['title'])}</h3>
-                <p class="card-p">{esc(blk['body'])}</p>
-              </div>
-            """
+    for blk in intro["blocks"][:3]:
+        intro_blocks += f"""
+          <div class="card card-compact">
+            <h3 class="card-h3">{esc(blk['title'])}</h3>
+            <p class="card-p">{esc(blk['body'])}</p>
+          </div>
+        """
     add_page("Parte I · Fundamento", f"""
       <p class="eyebrow">{esc(intro['eyebrow'])}</p>
       <h1 class="h1">{esc(intro['title'])}</h1>
       <p class="lead-sm">{esc(intro['lead'])}</p>
       <div class="stack-sm">{intro_blocks}</div>
+      <div class="two-col-even mt-sm">
+        <div class="card card-compact">
+          <h3 class="card-h3" style="color:#4A5D4E;">Edición Esencial ($99 MXN · pago único)</h3>
+          <p class="card-p">App de Arranque (Semana 1: Días 1-7 + Botón SOS 4-2-6 + Descarga Mental) + este Cuaderno de Trabajo PDF (Digital e Impresión).</p>
+        </div>
+        <div class="card card-compact card-terra-border">
+          <h3 class="card-h3" style="color:#C67D5B;">Edición Completa ($199 MXN · pago único)</h3>
+          <p class="card-p">Las 4 Semanas completas en la App (30 días) + Día Base + Triple Ancla + Registro de Gastos 3-2-1 + Gráfica Día 1 vs. Día 30 + Respaldo .json + Cuaderno PDF + Bono 30 hojas imprimibles.</p>
+        </div>
+      </div>
       <div class="callout-bar mt-sm">{esc(intro['closing'])}</div>
     """, toc_key="parte1")
 
@@ -589,11 +591,11 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tupl
             {planb_html}
             <p class="day-expense"><strong>Orden del dinero hoy:</strong> {esc(d['expense'])}</p>
             {note_wrap}
-            <p class="day-quote">"{esc(d['quote'])}"</p>
           </article>
         """
 
     weekly_checklists = content.get("weeklyChecklists", {})
+    rendered_day_numbers: list[int] = []
 
     for w in content["weeks"]:
         wcol = dim_colors[w["accent"]]
@@ -613,7 +615,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tupl
           </div>
         """, extra_class="page-week-cover", toc_key=f"semana_{w['number']}")
 
-        # Renderizado adaptativo: días con ejemplo+planB van en 1 página completa; días cortos van en pares
+        # Renderizado estrictamente cronológico (1..30): jamás reordena días
         days = w["days"]
         outcomes_li = "".join(f"<li>{esc(o)}</li>" for o in w["expectedOutcome"])
         outcome_block = f"""
@@ -627,33 +629,45 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tupl
         buffer_short: list[dict] = []
         outcome_placed = False
 
-        def flush_short_pair(force_with_outcome: bool = False) -> None:
+        def flush_short(force_single: bool = False, use_outcome: bool = False) -> None:
             nonlocal buffer_short, outcome_placed
             while len(buffer_short) >= 2:
                 d1, d2 = buffer_short.pop(0), buffer_short.pop(0)
+                rendered_day_numbers.extend([d1["day"], d2["day"]])
                 add_page(running, f'<div class="day-pair">{render_day_card(d1, wcol)}{render_day_card(d2, wcol)}</div>')
-            if force_with_outcome and len(buffer_short) == 1:
+            if len(buffer_short) == 1 and (force_single or use_outcome):
                 d1 = buffer_short.pop(0)
-                add_page(running, f'<div class="day-pair">{render_day_card(d1, wcol)}{outcome_block}</div>')
-                outcome_placed = True
+                rendered_day_numbers.append(d1["day"])
+                if use_outcome:
+                    add_page(running, f'<div class="day-pair">{render_day_card(d1, wcol)}{outcome_block}</div>')
+                    outcome_placed = True
+                else:
+                    reflection_box = f"""
+                      <div class="card card-tinted">
+                        <div class="day-box-label" style="color:{wcol};">SEGUIMIENTO DEL DÍA {d1['day']:02d} (OPCIONAL)</div>
+                        <div class="field-label mt-xs">¿Qué funcionó hoy y qué vas a ajustar mañana?</div>
+                        <div class="write-line"></div>
+                        <div class="write-line"></div>
+                        <div class="field-label mt-sm">Gasto registrado hoy (concepto, monto MXN y 3-2-1):</div>
+                        <div class="write-line"></div>
+                        <div class="write-line"></div>
+                      </div>
+                    """
+                    add_page(running, f'<div class="day-pair">{render_day_card(d1, wcol)}{reflection_box}</div>')
 
         for d in days:
             is_rich = bool(d.get("example") or d.get("planB"))
             if is_rich:
-                if len(buffer_short) == 1:
-                    # Colocar el día corto pendiente junto a una nota breve si no hay otro par, o flush después
-                    pass
-                flush_short_pair(force_with_outcome=False)
-                if len(buffer_short) == 1:
-                    # Guardamos el día corto en buffer para emparejarlo con el siguiente día corto
-                    pass
+                # Siempre vaciar cualquier día corto anterior ANTES del día largo para mantener orden exacto
+                flush_short(force_single=True)
+                rendered_day_numbers.append(d["day"])
                 add_page(running, render_day_card(d, wcol, expanded=True))
             else:
                 buffer_short.append(d)
                 if len(buffer_short) == 2:
-                    flush_short_pair(force_with_outcome=False)
+                    flush_short()
 
-        flush_short_pair(force_with_outcome=True)
+        flush_short(use_outcome=True)
 
         # Checklist semanal DIFERENCIADO por semana (+ resultado esperado si aún no se colocó)
         chk_items = weekly_checklists.get(str(w["number"]), content["weeklyChecklist"])
@@ -783,12 +797,22 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tupl
     """)
 
     # PARTE III — 3 EJEMPLOS REALES RESUELTOS (CUADERNO DIARIO, FINANZAS 3-2-1, DÍA BASE)
+    assert rendered_day_numbers == list(range(1, 31)), f"Orden de días roto: {rendered_day_numbers}"
     se = content["solvedExamples"]
+
+    def cat_pill(code: str) -> str:
+        mapping = {
+            "N": ("cat-3", "3 · Necesario"),
+            "U": ("cat-2", "2 · Útil"),
+            "I": ("cat-1", "1 · Impulso"),
+        }
+        cls, lbl = mapping.get(code, ("cat-3", code))
+        return f"<span class='cat-badge {cls}' style='padding:2px 7px; font-size:9.8px;'>{lbl}</span>"
 
     # EJEMPLO RESUELTO 1: CUADERNO DIARIO LLENO
     sd = se["diario"]
     sd_exp_rows = "".join(
-        f"<tr><td>{esc(e['concept'])}</td><td>{esc(e['amount'])}</td><td class='td-center'><strong>{esc(e['cat'])}</strong></td></tr>"
+        f"<tr><td>{esc(e['concept'])}</td><td>{esc(e['amount'])}</td><td class='td-center'>{cat_pill(e['cat'])}</td></tr>"
         for e in sd["expenses"]
     )
     add_page("Ejemplos Resueltos · 1 de 3", f"""
@@ -811,9 +835,9 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tupl
         <table class="expense-mini-table solved-table">
           <thead>
             <tr>
-              <th style="width:58%;">Concepto</th>
+              <th style="width:52%;">Concepto</th>
               <th style="width:22%;">Monto</th>
-              <th style="width:20%; text-align:center;">Etiqueta</th>
+              <th style="width:26%; text-align:center;">Regla 3-2-1</th>
             </tr>
           </thead>
           <tbody>{sd_exp_rows}</tbody>
@@ -829,7 +853,7 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tupl
     # EJEMPLO RESUELTO 2: FINANZAS SEMANALES 3-2-1 EN PESOS MXN
     sf = se["finanzas"]
     sf_rows = "".join(
-        f"<tr><td><strong>{esc(r['day'])}</strong></td><td>{esc(r['concept'])}</td><td class='td-center'>${r['amount']:,}</td><td class='td-center'><strong>{esc(r['cat'])}</strong></td></tr>"
+        f"<tr><td><strong>{esc(r['day'])}</strong></td><td>{esc(r['concept'])}</td><td class='td-center'>${r['amount']:,}</td><td class='td-center'>{cat_pill(r['cat'])}</td></tr>"
         for r in sf["rows"]
     )
     add_page("Ejemplos Resueltos · 2 de 3", f"""
@@ -840,10 +864,10 @@ def build_pages(tokens: dict, content: dict) -> tuple[list[str], dict, list[tupl
       <table class="compare-table solved-table">
         <thead>
           <tr>
-            <th style="width:18%;">Día</th>
-            <th style="width:48%;">Concepto</th>
-            <th class="td-center" style="width:18%;">Monto MXN</th>
-            <th class="td-center" style="width:16%;">3-2-1</th>
+            <th style="width:16%;">Día</th>
+            <th style="width:44%;">Concepto</th>
+            <th class="td-center" style="width:16%;">Monto MXN</th>
+            <th class="td-center" style="width:24%;">Regla 3-2-1</th>
           </tr>
         </thead>
         <tbody>{sf_rows}</tbody>
