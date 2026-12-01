@@ -427,9 +427,9 @@
       badge.textContent = 'Muestra · Clave';
       banner.hidden = welcomeVisible;
       bTitle.textContent = 'Modo muestra gratis (Día 1)';
-      bBody.textContent = 'Prueba el Día 1 completo sin costo. Si ya adquiriste tu edición Esencial ($99) o Completa ($199), toca el botón para activar tu clave.';
+      bBody.textContent = 'Prueba gratis el Día 1 completo, la Descarga Mental de 3 min y 1 registro en Dinero 3–2–1. Si ya adquiriste tu edición, activa tu clave.';
       planH.textContent = 'Modo Muestra (Día 1 gratis)';
-      planD.textContent = 'Estás explorando el Día 1 de muestra. Activa tu clave de Edición Esencial ($99) o Edición Completa ($199) para abrir tu sistema.';
+      planD.textContent = 'Estás explorando el Día 1, Descarga Mental y 1 gasto de ejemplo en Dinero 3–2–1. Activa tu clave Esencial ($99) o Completa ($199) cuando gustes.';
     }
 
     const copyAccessBtn = document.getElementById('btn-copy-access-link');
@@ -570,6 +570,12 @@
         <span style="font-size: 0.9rem; line-height: 1.48; color: #232320;">${esc(dayObj.planB)}</span>
       </div>
     ` : '';
+    const day1Shortcuts = dayObj.day === 1 ? `
+      <div class="day-shortcuts">
+        <button type="button" id="btn-jump-dump" class="btn btn-secondary btn-sm">Abrir Descarga Mental (3 min) →</button>
+        <button type="button" id="btn-jump-dinero" class="btn btn-secondary btn-sm">Registrar 1 gasto en Dinero →</button>
+      </div>
+    ` : '';
     area.innerHTML = `
       <article class="card card-primary">
         <p class="eyebrow">Semana ${weekObj.number} · Día ${dayObj.day} de 30</p>
@@ -584,6 +590,7 @@
             <span>${esc(dayObj.microaction)}</span>
           </div>
         </label>
+        ${day1Shortcuts}
         ${exampleBlock}
         ${planBBlock}
 
@@ -624,6 +631,11 @@
         </div>
       </article>
     `;
+
+    const jumpDumpBtn = document.getElementById('btn-jump-dump');
+    if (jumpDumpBtn) jumpDumpBtn.addEventListener('click', () => switchTab('sos'));
+    const jumpDineroBtn = document.getElementById('btn-jump-dinero');
+    if (jumpDineroBtn) jumpDineroBtn.addEventListener('click', () => switchTab('dinero'));
 
     // Bind events del día
     const microCb = document.getElementById('day-micro-check');
@@ -718,31 +730,38 @@
   }
 
   function renderSosTab() {
+    const sosStack = document.getElementById('sos-stack');
     const lockWrap = document.getElementById('sos-lock-wrap');
-    const contentWrap = document.getElementById('sos-content-wrap');
+    const rescueCard = document.getElementById('sos-rescue-card');
+    const dumpDemoPill = document.getElementById('dump-demo-pill');
+
+    // Descarga Mental de 3 minutos SIEMPRE disponible (también en muestra gratis Día 1)
+    document.getElementById('dump-text').value = state.dump.text || '';
+    document.getElementById('dump-top1').value = state.dump.top1 || '';
+    document.getElementById('dump-top2').value = state.dump.top2 || '';
 
     if (!canAccessSos()) {
+      if (sosStack) sosStack.classList.add('demo-dump-first');
+      if (dumpDemoPill) dumpDemoPill.hidden = false;
+      if (rescueCard) rescueCard.hidden = true;
       lockWrap.hidden = false;
-      contentWrap.hidden = true;
       lockWrap.innerHTML = buildLockHtml(
-        'Hoja SOS y Descarga Mental de 3 minutos',
-        'Tu botón de rescate con temporizador guiado de respiración 4–2–6, protocolo de 6 pasos y descarga mental está incluido desde la Edición Esencial ($99 MXN).',
+        'Hoja SOS — Botón de Rescate (4–2–6)',
+        'Ya puedes usar arriba tu Descarga Mental de 3 min gratis. Desbloquea el Botón SOS con temporizador de respiración 4–2–6 y protocolo de 6 pasos desde la Edición Esencial ($99 MXN).',
         'esencial'
       );
       return;
     }
 
+    if (sosStack) sosStack.classList.remove('demo-dump-first');
+    if (dumpDemoPill) dumpDemoPill.hidden = true;
     lockWrap.hidden = true;
-    contentWrap.hidden = false;
+    if (rescueCard) rescueCard.hidden = false;
     syncSosTpu();
     document.getElementById('sos-good-thing').value = state.sos.goodThing || '';
     document.getElementById('sos-count-note').textContent = state.sos.rescues > 0
       ? `Días rescatados con Hoja SOS: ${state.sos.rescues}`
       : 'Usa este protocolo cada vez que el día se sienta cuesta arriba.';
-
-    document.getElementById('dump-text').value = state.dump.text || '';
-    document.getElementById('dump-top1').value = state.dump.top1 || '';
-    document.getElementById('dump-top2').value = state.dump.top2 || '';
   }
 
   document.getElementById('btn-breath-start').addEventListener('click', () => {
@@ -943,6 +962,15 @@
   });
 
   function addExpenseFromForm() {
+    if (!canAccessFullTools() && state.expenses.length >= 1) {
+      showToast('En modo prueba puedes registrar 1 gasto de ejemplo. Activa Edición Completa ($199) para registros ilimitados.');
+      const lockWrap = document.getElementById('dinero-lock-wrap');
+      if (lockWrap) {
+        lockWrap.hidden = false;
+        lockWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
     const descEl = document.getElementById('exp-desc');
     const amtEl = document.getElementById('exp-amount');
     const desc = descEl.value.trim();
@@ -962,7 +990,7 @@
     descEl.value = '';
     amtEl.value = '';
     renderDineroTab();
-    showToast('Gasto registrado');
+    showToast(!canAccessFullTools() ? '✓ ¡Listo! Así se ve tu gasto con la Regla 3–2–1' : 'Gasto registrado');
   }
 
   document.getElementById('expense-form').addEventListener('submit', e => {
@@ -982,20 +1010,39 @@
   function renderDineroTab() {
     const lockWrap = document.getElementById('dinero-lock-wrap');
     const contentWrap = document.getElementById('dinero-content-wrap');
+    const demoPill = document.getElementById('dinero-demo-pill');
+    const addBtn = document.getElementById('btn-add-expense');
+    const isFull = canAccessFullTools();
 
-    if (!canAccessFullTools()) {
-      lockWrap.hidden = false;
-      contentWrap.hidden = true;
-      lockWrap.innerHTML = buildLockHtml(
-        'Mi Dinero en Orden (Regla 3–2–1)',
-        'Registra tus gastos en 10 segundos como Necesario, Útil o Impulso y detecta fugas al instante en la Edición Completa ($199 MXN).',
-        'completa'
-      );
-      return;
-    }
-
-    lockWrap.hidden = true;
     contentWrap.hidden = false;
+
+    if (!isFull) {
+      if (demoPill) {
+        demoPill.hidden = false;
+        demoPill.textContent = state.expenses.length >= 1
+          ? '✓ Ya probaste tu gasto de ejemplo (bórralo con × para probar otro)'
+          : '✓ Modo prueba: registra 1 gasto de ejemplo hoy';
+      }
+      if (addBtn) {
+        addBtn.textContent = state.expenses.length >= 1
+          ? 'Desbloquear registros ilimitados ($199)'
+          : 'Agregar mi gasto de prueba';
+      }
+      if (state.expenses.length >= 1) {
+        lockWrap.hidden = false;
+        lockWrap.innerHTML = buildLockHtml(
+          '¡Así de rápido funciona Mi Dinero en Orden!',
+          'Ya probaste la Regla 3–2–1 con un gasto real. Desbloquea registros ilimitados durante los 30 días y detecta tus fugas hormiga al instante en la Edición Completa ($199 MXN).',
+          'completa'
+        );
+      } else {
+        lockWrap.hidden = true;
+      }
+    } else {
+      if (demoPill) demoPill.hidden = true;
+      if (addBtn) addBtn.textContent = 'Agregar gasto';
+      lockWrap.hidden = true;
+    }
 
     const sums = { N: 0, U: 0, I: 0 };
     state.expenses.forEach(item => {
@@ -1009,7 +1056,9 @@
     const impPct = total > 0 ? Math.round((sums.I / total) * 100) : 0;
     document.getElementById('exp-total-line').textContent = total > 0
       ? `Total registrado (${state.expenses.length}): ${fmtMoney(total)} MXN · Impulso representa ${impPct}%`
-      : 'Aún no registras gastos. Empieza anotando 1 gasto hoy.';
+      : (!isFull
+          ? 'Anota 1 gasto real de hoy (ej. $28 en café o agua) y mira cómo se clasifica al instante.'
+          : 'Aún no registras gastos. Empieza anotando 1 gasto hoy.');
 
     const listEl = document.getElementById('expense-list');
     listEl.innerHTML = '';
@@ -1250,6 +1299,46 @@
   const safariBanner = document.getElementById('inapp-safari-banner');
   if (safariBanner && isInAppBrowser()) {
     safariBanner.hidden = false;
+  }
+
+  // Si el usuario en modo prueba toca el botón cuando ya usó su 1 gasto, llévalo directo al desbloqueo sin pedirle llenar campos
+  const btnAddExpense = document.getElementById('btn-add-expense');
+  if (btnAddExpense) {
+    btnAddExpense.addEventListener('click', e => {
+      if (!canAccessFullTools() && state.expenses.length >= 1) {
+        e.preventDefault();
+        const lockWrap = document.getElementById('dinero-lock-wrap');
+        if (lockWrap) {
+          lockWrap.hidden = false;
+          lockWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        showToast('En modo prueba puedes probar 1 gasto (bórralo con × para probar otro) o desbloquear registros ilimitados.');
+      }
+    });
+  }
+
+  // Mini vista previa PDF con zoom al tocar
+  const previewLightbox = document.getElementById('pdf-preview-lightbox');
+  const previewLightboxImg = document.getElementById('pdf-lightbox-img');
+  const previewLightboxCap = document.getElementById('pdf-lightbox-caption');
+  const previewLightboxClose = document.getElementById('pdf-lightbox-close');
+  if (previewLightbox && previewLightboxImg) {
+    document.querySelectorAll('.pdf-thumb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        previewLightboxImg.src = btn.dataset.src || '';
+        previewLightboxImg.alt = btn.dataset.caption || 'Vista previa del Cuaderno PDF';
+        if (previewLightboxCap) previewLightboxCap.textContent = btn.dataset.caption || '';
+        previewLightbox.hidden = false;
+      });
+    });
+    const closePreview = () => { previewLightbox.hidden = true; };
+    if (previewLightboxClose) previewLightboxClose.addEventListener('click', closePreview);
+    previewLightbox.addEventListener('click', e => {
+      if (e.target === previewLightbox) closePreview();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !previewLightbox.hidden) closePreview();
+    });
   }
 
   // Inicialización

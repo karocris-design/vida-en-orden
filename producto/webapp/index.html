@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <div id="inapp-safari-banner" hidden style="background:#FFF4E5; color:#663C00; border-bottom:1px solid #F0D5A8; padding:10px 14px; font-size:0.84rem; text-align:center; line-height:1.4;">
@@ -173,7 +173,7 @@
       <section id="view-results" class="view view-results" hidden>
         <div class="results-guide-banner" role="note">
           <strong>✓ ¡Tu diagnóstico está listo!</strong>
-          <span>Desliza hacia abajo para leer los 4 bloques de tu resultado:</span>
+          <span>Desliza hacia abajo para ver tu resultado completo:</span>
           <nav class="guide-pills" aria-label="Secciones de tu resultado">
             <a href="#sec-mapa" class="guide-pill">1. Tu mapa</a>
             <a href="#sec-diagnostico" class="guide-pill">2. Lo mejor y lo más bajo</a>
@@ -195,7 +195,7 @@
 
         <!-- PASO 1: RESUMEN VISUAL: RADAR + BARRAS + EXPLICACIÓN GENERAL -->
         <section id="sec-mapa" class="paper-card chart-section" aria-label="Mapa de tus 5 dimensiones">
-          <p class="step-kicker">Bloque 1 de 3 · Tu mapa general (toma captura o guarda abajo)</p>
+          <p class="step-kicker">Tu mapa de resultados · 5 dimensiones (toma captura o guarda abajo)</p>
           <div class="chart-grid">
             <div class="radar-wrap">
               <svg id="radar-svg" viewBox="-40 0 440 360" role="img" aria-label="Gráfica de las 5 dimensiones de VIDA EN ORDEN"></svg>
@@ -217,7 +217,7 @@
 
         <!-- PASO 2: LO MEJOR Y LO QUE MÁS PESA -->
         <section id="sec-diagnostico" class="diagnosis-block" aria-label="Lo mejor y lo que más pide atención">
-          <p class="step-kicker">Bloque 2 de 4 · Lo mejor y lo más bajo de tu diagnóstico</p>
+          <p class="step-kicker">Tu diagnóstico · Lo mejor y lo que más pesa hoy</p>
           <div class="insights-grid">
             <article class="paper-card insight-card strength-card">
               <p class="insight-kicker" style="color: var(--primary);">✨ Lo mejor de ti hoy (tu punto más fuerte)</p>
@@ -238,7 +238,7 @@
 
         <!-- PASO 3: TIP PRÁCTICO PARA HOY (MICRO-ACCIÓN) -->
         <section id="sec-tip" class="paper-card microaction-card" aria-labelledby="microaction-heading">
-          <p class="step-kicker">Bloque 3 de 4 · Tu tip práctico para empezar hoy</p>
+          <p class="step-kicker">Tu primer paso · Tip práctico para empezar hoy</p>
           <div class="microaction-top">
             <div>
               <p class="eyebrow">Paso inmediato · 5 minutos</p>
@@ -345,6 +345,28 @@
           <p class="bridge-text">
             Una <strong>App interactiva de 10 minutos al día</strong> directo en tu celular (sin crear cuenta) + Cuaderno imprimible de apoyo para bajar el ruido mental, armar tu <em>Día Base</em> y ordenar tu quincena sin drama.
           </p>
+
+          <div class="pdf-preview-box" aria-label="Vista previa real de los cuadernos PDF incluidos">
+            <div class="pdf-preview-head">
+              <strong>Así se ven por dentro tus Cuadernos PDF</strong>
+              <span>Toca cualquier hoja para acercar · Digital + Impresión</span>
+            </div>
+            <div class="pdf-preview-grid">
+              <button type="button" class="pdf-thumb" data-src="./assets/pdf-preview/preview-01-portada.jpg" data-caption="Cuaderno de Trabajo Principal (65 págs. · Digital e Impresión)">
+                <img src="./assets/pdf-preview/preview-01-portada.jpg" alt="Portada del Cuaderno de Trabajo VIDA EN ORDEN" loading="lazy" />
+                <span>Cuaderno Principal</span>
+              </button>
+              <button type="button" class="pdf-thumb" data-src="./assets/pdf-preview/preview-02-dia1-planb.jpg" data-caption="Ejemplo real en pesos MXN + Plan B de 60 segundos">
+                <img src="./assets/pdf-preview/preview-02-dia1-planb.jpg" alt="Página de Día 1 con ejemplo real en pesos y Plan B" loading="lazy" />
+                <span>Ejemplos + Plan B</span>
+              </button>
+              <button type="button" class="pdf-thumb" data-src="./assets/pdf-preview/preview-03-diario-bono.jpg" data-caption="Bono Cuaderno Diario Imprimible (30 hojas con Regla 3-2-1)">
+                <img src="./assets/pdf-preview/preview-03-diario-bono.jpg" alt="Hoja del Bono Cuaderno Diario Imprimible de 30 Días" loading="lazy" />
+                <span>Bono Diario (30 hojas)</span>
+              </button>
+            </div>
+          </div>
+
           <div class="bridge-formats">
             <div class="format-box">
               <strong>Edición Esencial (App de Arranque + Cuaderno PDF)</strong>
@@ -408,8 +430,16 @@
     </footer>
   </div>
 
+  <div id="pdf-preview-lightbox" class="preview-lightbox" hidden role="dialog" aria-modal="true" aria-label="Vista previa ampliada del Cuaderno PDF">
+    <img id="pdf-lightbox-img" src="" alt="Vista previa del Cuaderno PDF" />
+    <div class="preview-lightbox-bar">
+      <span id="pdf-lightbox-caption"></span>
+      <button type="button" id="pdf-lightbox-close" class="preview-lightbox-close">Cerrar ✕</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=7"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <div id="inapp-safari-banner" hidden style="background:#FFF4E5; color:#663C00; border-bottom:1px solid #F0D5A8; padding:10px 14px; font-size:0.84rem; text-align:center; line-height:1.4;">
@@ -81,6 +81,28 @@
       <article id="welcome-invest-card" class="card card-warm">
         <p class="eyebrow" style="color: var(--accent);">App Interactiva + Cuaderno Imprimible · Pago único · Garantía 7 días</p>
         <h2 class="section-title">Pruébala gratis hoy y paga una sola vez solo si te sirve</h2>
+
+        <div class="pdf-preview-box" aria-label="Vista previa real de los cuadernos PDF incluidos">
+          <div class="pdf-preview-head">
+            <strong>Así se ven por dentro tus Cuadernos PDF</strong>
+            <span>Toca para acercar · Digital + Impresión</span>
+          </div>
+          <div class="pdf-preview-grid">
+            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-01-portada.jpg" data-caption="Cuaderno de Trabajo Principal (65 págs. · Digital e Impresión)">
+              <img src="../assets/pdf-preview/preview-01-portada.jpg" alt="Portada del Cuaderno de Trabajo VIDA EN ORDEN" loading="lazy" />
+              <span>Cuaderno Principal</span>
+            </button>
+            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-02-dia1-planb.jpg" data-caption="Ejemplo real en pesos MXN + Plan B de 60 segundos">
+              <img src="../assets/pdf-preview/preview-02-dia1-planb.jpg" alt="Página de Día 1 con ejemplo real en pesos y Plan B" loading="lazy" />
+              <span>Ejemplos + Plan B</span>
+            </button>
+            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-03-diario-bono.jpg" data-caption="Bono Cuaderno Diario Imprimible (30 hojas con Regla 3-2-1)">
+              <img src="../assets/pdf-preview/preview-03-diario-bono.jpg" alt="Hoja del Bono Cuaderno Diario Imprimible de 30 Días" loading="lazy" />
+              <span>Bono Diario (30 hojas)</span>
+            </button>
+          </div>
+        </div>
+
         <div class="invest-strip">
           <div class="invest-box">
             <strong>Edición Esencial · $99 MXN</strong>
@@ -135,11 +157,11 @@
         <div id="day-content-area"></div>
       </section>
 
-      <!-- TAB 2: HOJA SOS + DESCARGA MENTAL (Incluido en Esencial $99 y Completa $199) -->
+      <!-- TAB 2: HOJA SOS + DESCARGA MENTAL (Descarga Mental abierta en muestra Día 1; Hoja SOS desde Esencial $99) -->
       <section id="tab-sos" class="tab-panel" hidden>
-        <div id="sos-lock-wrap" hidden></div>
-        <div id="sos-content-wrap">
-          <article class="card card-accent">
+        <div id="sos-stack" class="sos-stack">
+          <div id="sos-lock-wrap" hidden></div>
+          <article id="sos-rescue-card" class="card card-accent">
             <p class="eyebrow" style="color: var(--accent);">Herramienta de rescate · Días difíciles</p>
             <h1 class="serif-title">Hoja SOS — Botón de Rescate</h1>
             <p class="copy"><strong>Cuando el día se caiga, no te caigas tú.</strong> Sigue estos 6 pasos en orden exacto:</p>
@@ -198,7 +220,8 @@
             <p id="sos-count-note" class="copy-sm" style="margin-top: 8px; text-align: center;"></p>
           </article>
 
-          <article class="card card-primary">
+          <article id="dump-card" class="card card-primary">
+            <span id="dump-demo-pill" class="demo-try-pill" hidden>✓ Abierta en tu prueba gratis del Día 1</span>
             <p class="eyebrow">Semana 1 · Orden mental</p>
             <h2 class="section-title">Descarga mental de 3 minutos</h2>
             <p class="copy">Escribe todo lo que te da vueltas sin ordenarlo. Al terminar, anota abajo las <strong>2 únicas cosas</strong> que sí importan hoy.</p>
@@ -288,11 +311,11 @@
         </div>
       </section>
 
-      <!-- TAB 4: DINERO REGLA 3-2-1 (Completa $199) -->
+      <!-- TAB 4: DINERO REGLA 3-2-1 (1 gasto de prueba gratis; ilimitado en Completa $199) -->
       <section id="tab-dinero" class="tab-panel" hidden>
-        <div id="dinero-lock-wrap" hidden></div>
         <div id="dinero-content-wrap">
           <article class="card">
+            <span id="dinero-demo-pill" class="demo-try-pill" hidden>✓ Modo prueba: registra 1 gasto de ejemplo hoy</span>
             <p class="eyebrow" style="color: var(--dim-dinero);">Semana 3 · Regla 3–2–1</p>
             <h1 class="serif-title">Mi Dinero en Orden</h1>
             <p class="copy">Registra cada gasto en 10 segundos y clasifícalo sin culpa: <strong>Necesario (3)</strong>, <strong>Útil (2)</strong> o <strong>Impulso (1)</strong>.</p>
@@ -300,11 +323,11 @@
             <form id="expense-form">
               <div class="field">
                 <label for="exp-desc">¿En qué gastaste?</label>
-                <input id="exp-desc" type="text" class="input" required placeholder="Ej. Café, despensa, transporte, antojo..." />
+                <input id="exp-desc" type="text" class="input" required placeholder="Ej. Café del OXXO, despensa, transporte, antojo..." />
               </div>
               <div class="field">
                 <label for="exp-amount">Monto ($ MXN)</label>
-                <input id="exp-amount" type="number" step="0.01" min="0.01" inputmode="decimal" class="input" required placeholder="Ej. 49.90" />
+                <input id="exp-amount" type="number" step="0.01" min="0.01" inputmode="decimal" class="input" required placeholder="Ej. 28 o 49.90" />
               </div>
               <div class="cat-row" id="exp-cat-row" role="radiogroup" aria-label="Categoría Regla 3-2-1">
                 <button type="button" class="cat-btn active" data-cat="N">3 · Necesario</button>
@@ -333,6 +356,7 @@
             <div id="expense-list" class="exp-list"></div>
           </article>
         </div>
+        <div id="dinero-lock-wrap" hidden></div>
       </section>
 
       <!-- TAB 5: AVANCE (DÍA 1 VS 30 + RESPALDO + ACCESO) -->
@@ -444,7 +468,15 @@
     </div>
   </div>
 
+  <div id="pdf-preview-lightbox" class="preview-lightbox" hidden role="dialog" aria-modal="true" aria-label="Vista previa ampliada del Cuaderno PDF">
+    <img id="pdf-lightbox-img" src="" alt="Vista previa del Cuaderno PDF" />
+    <div class="preview-lightbox-bar">
+      <span id="pdf-lightbox-caption"></span>
+      <button type="button" id="pdf-lightbox-close" class="preview-lightbox-close">Cerrar ✕</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

@@ -1090,6 +1090,30 @@
     safariBanner.hidden = false;
   }
 
+  // Mini vista previa PDF con zoom al tocar
+  const previewLightbox = document.getElementById('pdf-preview-lightbox');
+  const previewLightboxImg = document.getElementById('pdf-lightbox-img');
+  const previewLightboxCap = document.getElementById('pdf-lightbox-caption');
+  const previewLightboxClose = document.getElementById('pdf-lightbox-close');
+  if (previewLightbox && previewLightboxImg) {
+    document.querySelectorAll('.pdf-thumb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        previewLightboxImg.src = btn.dataset.src || '';
+        previewLightboxImg.alt = btn.dataset.caption || 'Vista previa del Cuaderno PDF';
+        if (previewLightboxCap) previewLightboxCap.textContent = btn.dataset.caption || '';
+        previewLightbox.hidden = false;
+      });
+    });
+    const closePreview = () => { previewLightbox.hidden = true; };
+    if (previewLightboxClose) previewLightboxClose.addEventListener('click', closePreview);
+    previewLightbox.addEventListener('click', e => {
+      if (e.target === previewLightbox) closePreview();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !previewLightbox.hidden) closePreview();
+    });
+  }
+
   // Inicialización
   refreshIntroButtons();
   showView('intro');
