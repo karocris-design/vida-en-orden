@@ -1041,8 +1041,8 @@
 
   // Enlaces de cobro reales (pega aquí tus links de Hotmart o Mercado Pago en cuanto los tengas)
   const CHECKOUT_LINKS = {
-    esencial: '',
-    completa: ''
+    esencial: 'https://pay.hotmart.com/G108768742V',
+    completa: 'https://pay.hotmart.com/G108796310U'
   };
 
   function isInAppBrowser() {

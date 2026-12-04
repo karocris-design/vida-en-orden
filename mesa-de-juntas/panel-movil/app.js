@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'vida_en_orden_junta_v4';
+  const STORAGE_KEY = 'vida_en_orden_junta_v5';
   const REVENUE_GOAL = 10000;
 
   const ROADMAP_STAGES = [
@@ -42,7 +42,7 @@
     {
       stage: 'Etapa 5 · Lanzamiento y Meta ($10,000 MXN/mes)',
       tasks: [
-        { id: 'e5_store', label: 'Configurar página de venta y entrega automática ($99 / $199)', defaultDone: false },
+        { id: 'e5_store', label: 'Configurar página de venta y entrega automática en Hotmart ($99 / $199)', defaultDone: true },
         { id: 'e5_organic', label: 'Publicación constante en Instagram, TikTok y Pinterest', defaultDone: false }
       ]
     }

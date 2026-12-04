@@ -26,7 +26,7 @@
 - [ ] Replicar Máquina de Marketing localmente en Mac (`./scripts/setup-mac.sh`)
 - [ ] Validar interés y primeras pre-ventas/ventas con adultos del público objetivo
 
-## Etapa 5 — Lanzamiento y Optimización (Meta: 51+ ventas/mes)
-- [ ] Configurar página de venta y entrega automática (ej. Gumroad / Hotmart / Stripe Payment Link)
+## Etapa 5 — Lanzamiento y Optimización (Meta: 51+ ventas/mes) *(EN VIVO ✓)*
+- [x] Configurar página de venta y entrega automática en Hotmart (\$99 Esencial / \$199 Completa) y conectar botones en Test V.I.D.A. y App 30 Días
 - [ ] Publicación constante en Instagram, TikTok y Pinterest dirigida al Test V.I.D.A.
 - [ ] Medir conversión y optimizar embudo
