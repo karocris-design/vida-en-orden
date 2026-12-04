@@ -811,13 +811,13 @@
     }
     if (els.btnWaitlistSubmit && state.interest) {
       els.btnWaitlistSubmit.textContent = state.interest.submitted
-        ? '✓ ¡Anotado! Actualizar mi aviso'
-        : 'Quiero que me avisen cuando salga';
+        ? '✓ ¡Listo! Actualizar mi contacto'
+        : 'Enviarme el enlace para pagar después';
     }
     if (els.waitlistStatus && state.interest) {
       els.waitlistStatus.hidden = !state.interest.submitted;
       if (state.interest.submitted) {
-        els.waitlistStatus.textContent = `✓ Registramos tu interés (${state.interest.tier}). ¡Te avisaremos en cuanto salga!`;
+        els.waitlistStatus.textContent = `✓ Guardado (${state.interest.tier}). Te enviaremos tu enlace directo — o puedes entrar a pagar arriba ahorita.`;
       }
     }
   }
@@ -1035,7 +1035,7 @@
       await syncToSheets(evt);
       els.btnWaitlistSubmit.disabled = false;
       syncFeedbackInputs();
-      showToast('¡Listo! Te avisaremos en cuanto salga');
+      showToast('✓ ¡Listo! Te enviaremos tu enlace directo de acceso');
     });
   }
 

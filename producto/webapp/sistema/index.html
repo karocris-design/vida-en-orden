@@ -37,14 +37,62 @@
       </div>
     </header>
 
-    <!-- PANTALLA INICIAL: RECORDATORIO DE LAS 4 FASES Y POR QUÉ VALE TU TIEMPO Y DINERO -->
+    <!-- PANTALLA INICIAL: DOLOR + BOTONES DE COMPRA ARRIBA, CONTENIDO Y 4 FASES ABAJO -->
     <section id="view-welcome" hidden aria-label="Antes de empezar: tus 4 fases">
-      <article class="card card-sage">
-        <p class="eyebrow">Antes de empezar · Mapa del Sistema</p>
-        <h1 class="serif-title">¿Para qué invertir 10 minutos al día (y tu dinero) en estos 30 días?</h1>
+      <article id="welcome-invest-card" class="card card-warm">
+        <p class="eyebrow" style="color: var(--accent);">VIDA EN ORDEN · App de 30 Días + Cuaderno PDF</p>
+        <h1 class="serif-title">¿Terminas el día agotado sintiendo que casi no avanzaste —y sin saber en qué se fue tu quincena?</h1>
         <p class="copy">
-          Un <strong>recorrido interactivo de 4 semanas directo en tu celular</strong> (10 minutos al día, sin crear cuenta) para vaciar el ruido de tu cabeza, ordenar tu semana y controlar tus gastos en pesos con ejemplos reales.
+          No te falta fuerza de voluntad: te falta una <strong>App simple de 10 minutos al día</strong> en tu celular (sin crear cuenta) + Cuaderno imprimible para bajar el ruido mental, ordenar tu semana y controlar tus gastos en pesos.
         </p>
+
+        <div class="invest-strip">
+          <div class="invest-box invest-featured">
+            <strong>Edición Completa · $199 MXN (Más elegida · &lt;$7/día)</strong>
+            <p>App completa de 30 días (retos con ejemplos en pesos y Plan B, Hoja SOS, Día Base, Triple Ancla, Dinero 3-2-1 y Gráfica Día 1 vs. 30) + Cuaderno PDF + Bono Diario 30 hojas.</p>
+            <button type="button" class="btn btn-accent btn-sm btn-full js-buy-completa" style="margin-top:8px;">Obtener Completa ($199 MXN) →</button>
+          </div>
+          <div class="invest-box">
+            <strong>Edición Esencial · $99 MXN</strong>
+            <p>App de Arranque: Fase 1 (Días 1–7) + Botón SOS 4-2-6 + Descarga Mental + Cuaderno PDF incluido (Digital e Impresión).</p>
+            <button type="button" class="btn btn-secondary btn-sm btn-full js-buy-esencial" style="margin-top:8px;">Obtener Esencial ($99 MXN)</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btn-welcome-start" class="btn btn-primary btn-full">Probar el Día 1 gratis ahora →</button>
+          <button type="button" id="btn-welcome-key" class="btn btn-secondary btn-full">Ya tengo mi clave de acceso</button>
+        </div>
+
+        <p class="copy-sm" style="margin-top:10px; opacity:0.9; text-align:center;">
+          ✓ Pruebas Día 1, Descarga Mental y Dinero 3-2-1 gratis · ✓ Pago único seguro en Hotmart · ✓ Garantía 7 días · ✓ Sin suscripciones
+        </p>
+      </article>
+
+      <article class="card card-sage">
+        <p class="eyebrow">Qué incluye por dentro · Sin relleno</p>
+        <h2 class="section-title">Mira el sistema real antes de decidir</h2>
+
+        <div class="pdf-preview-box" aria-label="Vista previa real de los cuadernos PDF incluidos">
+          <div class="pdf-preview-head">
+            <strong>Así se ven tus Cuadernos PDF</strong>
+            <span>Toca para acercar · Digital + Impresión</span>
+          </div>
+          <div class="pdf-preview-grid">
+            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-01-portada.jpg" data-caption="Cuaderno de Trabajo Principal (65 págs. · Digital e Impresión)">
+              <img src="../assets/pdf-preview/preview-01-portada.jpg" alt="Portada del Cuaderno de Trabajo VIDA EN ORDEN" loading="lazy" />
+              <span>Cuaderno Principal</span>
+            </button>
+            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-02-dia1-planb.jpg" data-caption="Ejemplo real en pesos MXN + Plan B de 60 segundos">
+              <img src="../assets/pdf-preview/preview-02-dia1-planb.jpg" alt="Página de Día 1 con ejemplo real en pesos y Plan B" loading="lazy" />
+              <span>Ejemplos + Plan B</span>
+            </button>
+            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-03-diario-bono.jpg" data-caption="Bono Cuaderno Diario Imprimible (30 hojas con Regla 3-2-1)">
+              <img src="../assets/pdf-preview/preview-03-diario-bono.jpg" alt="Hoja del Bono Cuaderno Diario Imprimible de 30 Días" loading="lazy" />
+              <span>Bono Diario (30 hojas)</span>
+            </button>
+          </div>
+        </div>
 
         <div class="value-grid">
           <div class="value-item">
@@ -76,50 +124,7 @@
         <h2 class="section-title">Tu camino paso a paso (Semana por semana)</h2>
         <p class="copy-sm">Cada fase prepara la siguiente para que avances a tu ritmo sin saturarte:</p>
         <div id="welcome-phases-list" class="phases-stack"></div>
-      </article>
-
-      <article id="welcome-invest-card" class="card card-warm">
-        <p class="eyebrow" style="color: var(--accent);">App Interactiva + Cuaderno Imprimible · Pago único · Garantía 7 días</p>
-        <h2 class="section-title">Pruébala gratis hoy y paga una sola vez solo si te sirve</h2>
-
-        <div class="pdf-preview-box" aria-label="Vista previa real de los cuadernos PDF incluidos">
-          <div class="pdf-preview-head">
-            <strong>Así se ven por dentro tus Cuadernos PDF</strong>
-            <span>Toca para acercar · Digital + Impresión</span>
-          </div>
-          <div class="pdf-preview-grid">
-            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-01-portada.jpg" data-caption="Cuaderno de Trabajo Principal (65 págs. · Digital e Impresión)">
-              <img src="../assets/pdf-preview/preview-01-portada.jpg" alt="Portada del Cuaderno de Trabajo VIDA EN ORDEN" loading="lazy" />
-              <span>Cuaderno Principal</span>
-            </button>
-            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-02-dia1-planb.jpg" data-caption="Ejemplo real en pesos MXN + Plan B de 60 segundos">
-              <img src="../assets/pdf-preview/preview-02-dia1-planb.jpg" alt="Página de Día 1 con ejemplo real en pesos y Plan B" loading="lazy" />
-              <span>Ejemplos + Plan B</span>
-            </button>
-            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-03-diario-bono.jpg" data-caption="Bono Cuaderno Diario Imprimible (30 hojas con Regla 3-2-1)">
-              <img src="../assets/pdf-preview/preview-03-diario-bono.jpg" alt="Hoja del Bono Cuaderno Diario Imprimible de 30 Días" loading="lazy" />
-              <span>Bono Diario (30 hojas)</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="invest-strip">
-          <div class="invest-box">
-            <strong>Edición Esencial · $99 MXN</strong>
-            <p><strong>App de Arranque en tu celular:</strong> Fase 1 interactiva (Días 1–7) + Botón SOS con temporizador 4-2-6 + Descarga Mental + <strong>Cuaderno de Trabajo PDF incluido</strong> (Digital e Impresión).</p>
-            <button type="button" class="btn btn-secondary btn-sm btn-full js-buy-esencial" style="margin-top:8px;">Obtener Esencial ($99 MXN)</button>
-          </div>
-          <div class="invest-box invest-featured">
-            <strong>Edición Completa · $199 MXN (menos de $7 pesos por día)</strong>
-            <p><strong>App Completa de 30 Días en tu celular:</strong> las 4 Fases (30 retos con ejemplos en pesos y Plan B), Hoja SOS, Día Base, Triple Ancla, Registro de Gastos 3-2-1 y Gráfica Día 1 vs. Día 30 + <strong>Cuaderno PDF + Bono Cuaderno Diario imprimible (30 hojas)</strong>.</p>
-            <button type="button" class="btn btn-accent btn-sm btn-full js-buy-completa" style="margin-top:8px;">Obtener Completa ($199 MXN) →</button>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button type="button" id="btn-welcome-start" class="btn btn-primary btn-full">Probar el Día 1 gratis ahora →</button>
-          <button type="button" id="btn-welcome-key" class="btn btn-secondary btn-full">Ya tengo mi clave de acceso</button>
-        </div>
-        <p class="copy-sm" style="margin-top:10px; opacity:0.85;">
+        <p class="copy-sm" style="margin-top:14px; opacity:0.85;">
           Proyecto editorial independiente (5/5 en claridad en pruebas iniciales con adultos; no sustituye terapia ni asesoría financiera). Soporte: <strong>contacto.vidaenorden@gmail.com</strong>.
         </p>
       </article>
