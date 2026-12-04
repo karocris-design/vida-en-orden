@@ -186,6 +186,7 @@
         if (tier) {
           state.tier = tier;
           state.lastKey = clean;
+          state.seenWelcome = true;
           saveState();
           // En navegador interno (Instagram/TikTok) NO borramos ?clave= para que "Abrir en Safari" conserve el acceso
           if (!isInAppBrowser()) {
