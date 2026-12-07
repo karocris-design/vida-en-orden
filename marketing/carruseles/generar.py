@@ -764,6 +764,9 @@ def main():
                 "pilar": carousel["pilar"],
                 "titulo": carousel["titulo"],
                 "captionIG": carousel["captionIG"],
+                "primerComentarioIG": carousel.get("primerComentarioIG", ""),
+                "pinterestTitle": carousel.get("pinterestTitle", carousel["titulo"]),
+                "pinterestDesc": carousel.get("pinterestDesc", ""),
                 "hashtags": carousel["hashtags"],
                 "slides": slide_paths
             })

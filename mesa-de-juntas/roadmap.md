@@ -22,7 +22,7 @@
 
 ## Etapa 4 — Validación Comercial con Adultos + Máquina de Marketing *(EN CURSO)*
 - [x] Activar generador automático de Carruseles (`HTML → PNG 1080×1350`) + Lote 1 de 4 carruseles (24 slides) y galería móvil
-- [ ] Activar pipeline de Reels *faceless* con demos de la webapp (`FFmpeg`)
+- [x] Activar motor local de Reels *faceless* con Remotion 4 + demos reales de la webapp (`marketing/reels/`, Lote 1 de 4 Reels a costo \$0)
 - [ ] Replicar Máquina de Marketing localmente en Mac (`./scripts/setup-mac.sh`)
 - [ ] Validar interés y primeras pre-ventas/ventas con adultos del público objetivo
 

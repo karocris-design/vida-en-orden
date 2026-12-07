@@ -10,3 +10,8 @@ dist/
 .env
 __pycache__/
 *.pyc
+
+# Videos renderizados localmente con Remotion (nunca subir MP4 pesados al repo)
+marketing/reels/out/
+marketing/reels/node_modules/
+

@@ -252,7 +252,7 @@
       <h1>Tus 4 primeros carruseles (24 slides PNG)</h1>
       <p>Desliza cada carrusel para revisarlo, guarda las imágenes directo en tu iPhone y copia el texto + hashtags con un toque.</p>
       <div class="tip-box">
-        <strong>Tip en iPhone:</strong> Toca <em>“Abrir PNG”</em> en cada slide y mantén presionada la imagen → <strong>Guardar en Fotos</strong> (o toca <em>Descargar</em>). Todas salen en calidad exacta <strong>1080×1350</strong>.
+        <strong>Regla de métricas al publicar en IG:</strong> súbelo <strong>SIEMPRE con música suave en tendencia</strong>, compártelo en <strong>Historias ese mismo día</strong> con sticker de enlace al Test y fija el <strong>1er comentario</strong>. En <strong>Pinterest</strong> pega el enlace directo al Test.
       </div>
     </section>
 
@@ -288,7 +288,7 @@
       }
     }
 
-    fetch('./output/manifest.json?v=2')
+    fetch('./output/manifest.json?v=3')
       .then(r => r.json())
       .then(data => {
         root.innerHTML = '';
@@ -298,17 +298,18 @@
 
           const slidesHtml = c.slides.map((src, idx) => `
             <div class="slide-item">
-              <a href="${src}?v=2" target="_blank" rel="noopener">
-                <img src="${src}?v=2" alt="Carrusel ${c.numero} Slide ${idx + 1}" loading="lazy" />
+              <a href="${src}?v=3" target="_blank" rel="noopener">
+                <img src="${src}?v=3" alt="Carrusel ${c.numero} Slide ${idx + 1}" loading="lazy" />
               </a>
               <div class="slide-actions">
                 <span>Slide ${idx + 1} / ${c.slides.length}</span>
-                <a class="slide-dl" href="${src}?v=2" download="${c.id}-slide-0${idx + 1}.png">Guardar PNG</a>
+                <a class="slide-dl" href="${src}?v=3" download="${c.id}-slide-0${idx + 1}.png">Guardar PNG</a>
               </div>
             </div>
           `).join('');
 
           const fullCopy = `${c.captionIG}\n\n${c.hashtags}`;
+          const pinCopy = `${c.pinterestTitle || c.titulo}\n\n${c.pinterestDesc || ''}\n\n${c.hashtags}`;
           card.innerHTML = `
             <div class="c-head">
               <div>
@@ -322,6 +323,8 @@
               <p class="caption-text">${c.captionIG}\n\n${c.hashtags}</p>
               <div class="btn-row">
                 <button type="button" class="btn btn-primary btn-copy-full">Copiar texto + hashtags</button>
+                ${c.primerComentarioIG ? '<button type="button" class="btn btn-secondary btn-copy-comment">Copiar 1er comentario fijado</button>' : ''}
+                <button type="button" class="btn btn-secondary btn-copy-pin">Copiar texto Pinterest</button>
                 <button type="button" class="btn btn-secondary btn-copy-link">Copiar link Test V.I.D.A.</button>
               </div>
             </div>
@@ -329,6 +332,15 @@
 
           card.querySelector('.btn-copy-full').addEventListener('click', () => {
             copyText(fullCopy, `Texto del Carrusel #${c.numero} copiado`);
+          });
+          const commentBtn = card.querySelector('.btn-copy-comment');
+          if (commentBtn) {
+            commentBtn.addEventListener('click', () => {
+              copyText(c.primerComentarioIG, `1er comentario del Carrusel #${c.numero} copiado`);
+            });
+          }
+          card.querySelector('.btn-copy-pin').addEventListener('click', () => {
+            copyText(pinCopy, `Texto Pinterest del Carrusel #${c.numero} copiado`);
           });
           card.querySelector('.btn-copy-link').addEventListener('click', () => {
             copyText('https://karocris-design.github.io/vida-en-orden/', 'Enlace del Test V.I.D.A. copiado');

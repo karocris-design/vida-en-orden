@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'vida_en_orden_junta_v5';
+  const STORAGE_KEY = 'vida_en_orden_junta_v6';
   const REVENUE_GOAL = 10000;
 
   const ROADMAP_STAGES = [
@@ -33,8 +33,8 @@
     {
       stage: 'Etapa 4 · Máquina de Marketing y Validación Comercial',
       tasks: [
-        { id: 'e4_carousels', label: 'Generador automático de Carruseles (1080×1350) + 4 carruseles listos', defaultDone: true },
-        { id: 'e4_reels', label: 'Activar pipeline de Reels faceless (demos webapp + FFmpeg)', defaultDone: false },
+        { id: 'e4_carousels', label: 'Generador local de Carruseles (1080×1350) + 4 carruseles listos (CTA optimizado)', defaultDone: true },
+        { id: 'e4_reels', label: 'Motor local de Reels faceless en Remotion 4 + Lote 1 de 4 Reels ($0)', defaultDone: true },
         { id: 'e4_mac', label: 'Replicar Máquina de Marketing en tu Mac (setup-mac.sh)', defaultDone: false },
         { id: 'e4_adults', label: 'Validar interés y oferta con adultos del público objetivo', defaultDone: false }
       ]
@@ -95,12 +95,13 @@
     },
     {
       id: 'reel_01',
-      format: 'Reel Faceless · 9:16 · 22 seg (Próximo)',
-      title: '¿Por qué terminas cansado si sientes que no avanzaste?',
+      format: 'Lote 1 · 4 Reels Remotion 9:16 · 22 seg (LISTO ✓)',
+      title: 'No te falta disciplina. Traes 25 pendientes abiertos (+ 3 Reels más)',
       slides: [
-        '0–3s: Grabación móvil abriendo el Test V.I.D.A. con titular editorial.',
-        '3–16s: Demostración rápida marcando las 5 dimensiones → aparece el radar.',
-        '16–22s: Micro-acción del día + CTA al Test gratis sin crear cuenta.'
+        '0.0–2.5s: Título gigante centrado + corte de contraste (“No es X, es Y”).',
+        '2.5–17s: Demo real de la App en marco de celular + 3 pasos rápidos.',
+        '17–22s: Frase ancla + guardar + enlace en bio (sin “comenta palabra”).',
+        'Render local $0 en Mac: cd marketing/reels && npm run render:all'
       ]
     }
   ];

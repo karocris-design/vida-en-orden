@@ -1,0 +1,94 @@
+{
+  "brand": {
+    "name": "VIDA EN ORDEN",
+    "slogan": "Menos ruido. Más vida.",
+    "handle": "@vida.orden",
+    "linkLabel": "Enlace en el perfil · linktr.ee/VidaOrden"
+  },
+  "reels": [
+    {
+      "id": "Reel01-Pendientes",
+      "outputFile": "01-pendientes-test.mp4",
+      "pilar": "Mente · Diagnóstico real",
+      "accent": "#4A5D4E",
+      "hookTop": "NO TE FALTA DISCIPLINA.",
+      "hookTurn": "TRAES 25 PENDIENTES ABIERTOS.",
+      "hookSub": "Por eso llegas agotado a las 4 de la tarde.",
+      "demoImage": "demos/demo-test-radar.png",
+      "demoLabel": "Test V.I.D.A. gratis · 3 minutos",
+      "steps": [
+        { "num": "01", "text": "Evalúa 5 áreas: Mente, Tiempo, Energía, Dinero y Hábitos" },
+        { "num": "02", "text": "Mira en tu gráfica qué área te está robando calma hoy" },
+        { "num": "03", "text": "Llévate 1 acción práctica de 5 minutos para hoy mismo" }
+      ],
+      "quote": "Lo que anotas dejas de cargarlo.",
+      "ctaHeadline": "Haz tu Test V.I.D.A. gratis",
+      "ctaSub": "3 minutos · Sin crear cuenta · Enlace en el perfil",
+      "caption": "No te falta fuerza de voluntad. Muchas veces llegas agotado a las 4 de la tarde porque traes 25 pendientes dando vueltas en la cabeza al mismo tiempo.\n\nEn 3 minutos puedes ver en blanco y negro cuál de tus 5 áreas te está pesando más hoy (Mente, Tiempo, Energía, Dinero o Hábitos) y llevarte tu primer paso práctico.\n\n📌 Guárdalo para hacerlo hoy en un respiro.\n👉 Haz tu Test V.I.D.A. gratis (sin crear cuenta) en el enlace del perfil (@vida.orden).\n\n#vidaenorden #ruidomental #claridadmental #ordenpersonal #habitosdiarios #menosruidomasvida",
+      "primerComentario": "Si hoy tuvieras que elegir cuál área te pesa más: ¿Mente saturada o Falta de tiempo? 👇 El Test V.I.D.A. gratis (3 min, sin registro) está en el enlace de la bio."
+    },
+    {
+      "id": "Reel02-Dinero321",
+      "outputFile": "02-fugas-dinero.mp4",
+      "pilar": "Dinero · Regla 3–2–1",
+      "accent": "#9B7B54",
+      "hookTop": "NO ES TU SUELDO.",
+      "hookTurn": "SON $2,600 AL MES EN FUGAS.",
+      "hookSub": "Un café, un envío y dos vueltas chicas se comen tu quincena.",
+      "demoImage": "demos/demo-dinero-321.png",
+      "demoLabel": "Mi Dinero en Orden · Regla 3–2–1",
+      "steps": [
+        { "num": "01", "text": "Anota 1 gasto en 10 segundos (sin Excel eternos)" },
+        { "num": "02", "text": "Etiqueta: Necesario (3) · Útil (2) · Impulso (1)" },
+        { "num": "03", "text": "Mira al instante qué porcentaje se va en impulsos" }
+      ],
+      "quote": "El dinero no se arregla pensando; se arregla registrando.",
+      "ctaHeadline": "Prueba 1 gasto gratis hoy",
+      "ctaSub": "Abierto en el Día 1 de nuestra App · Enlace en el perfil",
+      "caption": "No siempre es lo que ganas: un envío de $65 por cansancio, un café de $58 y dos vueltas rápidas al OXXO superan los $2,600 MXN al mes sin que te des cuenta.\n\nCon la Regla 3-2-1 (Necesario, Útil o Impulso) tardas 10 segundos al día y ves tus fugas en blanco y negro, sin culpas ni hojas de cálculo gigantes.\n\n📌 Guárdalo y anota hoy tu gasto más chico.\n👉 Prueba gratis registrar 1 gasto real en el Día 1 de la App (sin crear cuenta) en el enlace del perfil (@vida.orden).\n\n#vidaenorden #finanzaspersonales #ordendeldinero #gastosconscientes #quincena #menosruidomasvida",
+      "primerComentario": "¿Qué fuga pequeña se te escapa más seguido entre semana: envíos de comida o cafés/antojos de paso? 👇 Prueba gratis el registro 3-2-1 en el enlace de la bio."
+    },
+    {
+      "id": "Reel03-DescargaMental",
+      "outputFile": "03-descarga-mental.mp4",
+      "pilar": "Mente · Descarga de 3 min",
+      "accent": "#4A5D4E",
+      "hookTop": "NO NECESITAS OTRA AGENDA.",
+      "hookTurn": "VACÍA TU CABEZA EN 3 MIN.",
+      "hookSub": "Tu mente sirve para decidir, no para guardar listas sueltas.",
+      "demoImage": "demos/demo-descarga-mental.png",
+      "demoLabel": "Descarga Mental · Temporizador 03:00",
+      "steps": [
+        { "num": "01", "text": "Pon 3 minutos y escribe todo sin ordenarlo bonito" },
+        { "num": "02", "text": "Subraya solo tu Prioridad #1 (tu TPU de hoy)" },
+        { "num": "03", "text": "Estaciona el resto sin culpa: ya no se te olvida" }
+      ],
+      "quote": "Menos ruido mental. Más claridad para decidir.",
+      "ctaHeadline": "Usa la Descarga Mental gratis",
+      "ctaSub": "Incluida en el Día 1 de la App · Enlace en el perfil",
+      "caption": "Comprar otra libreta o bajar otra app de tareas no quita la saturación si sigues cargando 20 pendientes en la cabeza.\n\nHaz esto hoy en 3 minutos: vacía todo sin filtro, elige únicamente tu prioridad #1 y deja el resto estacionado.\n\n📌 Guárdalo para el momento en que te sientas saturado.\n👉 La Descarga Mental con temporizador de 3 min está abierta gratis en el Día 1 de nuestra App (sin crear cuenta) en el enlace del perfil (@vida.orden).\n\n#vidaenorden #descargamental #ansiedadcotidiana #ordenmental #productividadsimple #menosruidomasvida",
+      "primerComentario": "Pruébalo 3 minutos antes de dormir hoy: tu cabeza descansa distinto cuando ya no intenta recordar pendientes. Enlace gratis en la bio."
+    },
+    {
+      "id": "Reel04-DiaBase",
+      "outputFile": "04-dia-base-miercoles.mp4",
+      "pilar": "Tiempo · Día Base + Plan B",
+      "accent": "#C67D5B",
+      "hookTop": "TU RUTINA NO FALLA POR FLOJERA.",
+      "hookTurn": "FALLA CADA MIÉRCOLES.",
+      "hookSub": "Porque está hecha para días perfectos, no para semanas reales.",
+      "demoImage": "demos/demo-dia1-planb.png",
+      "demoLabel": "Día 1 gratis · Ejemplo real + Plan B 60s",
+      "steps": [
+        { "num": "01", "text": "10 minutos al día (sin horarios imposibles por hora)" },
+        { "num": "02", "text": "Cada día trae Plan B de 60 seg si llegaste fundido" },
+        { "num": "03", "text": "Vuelves al volante al día siguiente sin reiniciar de cero" }
+      ],
+      "quote": "Un día ordenado no es perfecto. Es un día donde tú llevas el volante.",
+      "ctaHeadline": "Prueba el Día 1 gratis hoy",
+      "ctaSub": "App de 30 Días + Test V.I.D.A. · Enlace en el perfil",
+      "caption": "Si tu rutina solo aguanta cuando tienes tiempo libre y energía al 100%, el miércoles con tráfico y pendientes la rompe en pedazos.\n\nPor eso en VIDA EN ORDEN cada día toma solo 10 minutos — y trae un Plan B de 60 segundos para los días en que llegas fundido, para no volver a abandonar.\n\n📌 Guárdalo para dejar el ciclo de empezar de cero cada lunes.\n👉 Prueba gratis el Test V.I.D.A. y el Día 1 de la App (sin cuenta) en el enlace del perfil (@vida.orden).\n\n#vidaenorden #diabase #habitosreales #rutinasimple #constancia #menosruidomasvida",
+      "primerComentario": "¿Qué día de la semana suele romperse tu rutina más seguido: miércoles o jueves? 👇 Prueba gratis el Día 1 con Plan B en el enlace de la bio."
+    }
+  ]
+}
