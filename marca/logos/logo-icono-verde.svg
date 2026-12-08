@@ -1,0 +1,15 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="1080" fill="#4A5D4E"/>
+  <circle cx="540" cy="540" r="468" stroke="#FAF7F2" stroke-opacity="0.16" stroke-width="6"/>
+  <g transform="translate(210, 210) scale(5.5)">
+    <circle cx="60" cy="60" r="52" stroke="#FAF7F2" stroke-width="3.6"/>
+    <circle cx="60" cy="60" r="38" stroke="#FAF7F2" stroke-width="1.6" stroke-opacity="0.38"/>
+    <line x1="60" y1="14" x2="60" y2="106" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="14" y1="60" x2="106" y2="60" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M40 24.5C34.5 34.8 31.5 47 31.5 60C31.5 73 34.5 85.2 40 95.5" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+    <path d="M80 24.5C85.5 34.8 88.5 47 88.5 60C88.5 73 85.5 85.2 80 95.5" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+    <path d="M24.5 40C34.8 34.5 47 31.5 60 31.5C73 31.5 85.2 34.5 95.5 40" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+    <path d="M24.5 80C34.8 85.5 47 88.5 60 88.5C73 88.5 85.2 85.5 95.5 80" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+    <circle cx="60" cy="60" r="7.5" fill="#C67D5B"/>
+  </g>
+</svg>

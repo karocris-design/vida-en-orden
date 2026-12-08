@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""
+Generador local de logos en alta calidad (PNG 1080x1080 / 1600x500 + SVG)
+para VIDA EN ORDEN (Instagram, TikTok, Pinterest, WhatsApp, Linktree).
+Usa exactamente los tokens oficiales de marca/design-tokens.json.
+"""
+
+import shutil
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+MARCA_DIR = Path(__file__).resolve().parent
+OUT_DIR = MARCA_DIR / "logos"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+GOOGLE_FONTS = """
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+"""
+
+
+def icon_svg(stroke="#FAF7F2", accent="#C67D5B", size=240) -> str:
+    """Emblema editorial VIDA EN ORDEN: círculo de calma + cuadrícula de orden + punto central terracota."""
+    return f"""
+    <svg width="{size}" height="{size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="52" stroke="{stroke}" stroke-width="3.6"/>
+      <circle cx="60" cy="60" r="38" stroke="{stroke}" stroke-width="1.6" stroke-opacity="0.38"/>
+      <line x1="60" y1="14" x2="60" y2="106" stroke="{stroke}" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="14" y1="60" x2="106" y2="60" stroke="{stroke}" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M40 24.5C34.5 34.8 31.5 47 31.5 60C31.5 73 34.5 85.2 40 95.5" stroke="{stroke}" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+      <path d="M80 24.5C85.5 34.8 88.5 47 88.5 60C88.5 73 85.5 85.2 80 95.5" stroke="{stroke}" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+      <path d="M24.5 40C34.8 34.5 47 31.5 60 31.5C73 31.5 85.2 34.5 95.5 40" stroke="{stroke}" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+      <path d="M24.5 80C34.8 85.5 47 88.5 60 88.5C73 88.5 85.2 85.5 95.5 80" stroke="{stroke}" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+      <circle cx="60" cy="60" r="7.5" fill="{accent}"/>
+    </svg>
+    """
+
+
+def render_html(page, html: str, width: int, height: int, out_path: Path) -> None:
+    page.set_viewport_size({"width": width, "height": height})
+    page.set_content(html, wait_until="networkidle")
+    page.evaluate("() => document.fonts.ready")
+    page.wait_for_timeout(200)
+    page.screenshot(path=str(out_path))
+    print(f"✓ {out_path.relative_to(MARCA_DIR.parent)}")
+
+
+def main() -> None:
+    # Guardar SVG vectorial puro del emblema (fondo verde salvia circular)
+    svg_standalone = """<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="1080" fill="#4A5D4E"/>
+  <circle cx="540" cy="540" r="468" stroke="#FAF7F2" stroke-opacity="0.16" stroke-width="6"/>
+  <g transform="translate(210, 210) scale(5.5)">
+    <circle cx="60" cy="60" r="52" stroke="#FAF7F2" stroke-width="3.6"/>
+    <circle cx="60" cy="60" r="38" stroke="#FAF7F2" stroke-width="1.6" stroke-opacity="0.38"/>
+    <line x1="60" y1="14" x2="60" y2="106" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="14" y1="60" x2="106" y2="60" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M40 24.5C34.5 34.8 31.5 47 31.5 60C31.5 73 34.5 85.2 40 95.5" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+    <path d="M80 24.5C85.5 34.8 88.5 47 88.5 60C88.5 73 85.5 85.2 80 95.5" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+    <path d="M24.5 40C34.8 34.5 47 31.5 60 31.5C73 31.5 85.2 34.5 95.5 40" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+    <path d="M24.5 80C34.8 85.5 47 88.5 60 88.5C73 88.5 85.2 85.5 95.5 80" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.82"/>
+    <circle cx="60" cy="60" r="7.5" fill="#C67D5B"/>
+  </g>
+</svg>
+"""
+    (OUT_DIR / "logo-icono-verde.svg").write_text(svg_standalone, encoding="utf-8")
+    print("✓ marca/logos/logo-icono-verde.svg")
+
+    chrome_path = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+    launch_kwargs = {"headless": True}
+    if chrome_path:
+        launch_kwargs["executable_path"] = chrome_path
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(**launch_kwargs)
+        ctx = browser.new_context(viewport={"width": 1080, "height": 1080}, device_scale_factor=2)
+        page = ctx.new_page()
+
+        # 1. Logo Perfil Verde Salvia (RECOMENDADO para Instagram, TikTok, WhatsApp, Linktree)
+        # Diseñado con zona segura circular perfecta y texto grande muy legible en miniatura.
+        html_verde = f"""<!doctype html><html><head><meta charset="utf-8">{GOOGLE_FONTS}
+        <style>
+          * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+          body {{
+            width: 1080px; height: 1080px;
+            background: radial-gradient(circle at 50% 34%, #576D5C 0%, #4A5D4E 58%, #3B4B3E 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            position: relative; overflow: hidden;
+          }}
+          .ring {{
+            position: absolute;
+            width: 920px; height: 920px;
+            border-radius: 50%;
+            border: 3px solid rgba(250, 247, 242, 0.20);
+          }}
+          .wrap {{
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; gap: 34px; z-index: 2; padding: 80px;
+          }}
+          .title {{
+            font-family: 'Lora', Georgia, serif;
+            font-size: 98px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            line-height: 1.04;
+            color: #FAF7F2;
+          }}
+          .divider {{
+            width: 112px; height: 5px; border-radius: 99px;
+            background: #C67D5B;
+          }}
+          .slogan {{
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+            font-size: 42px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            color: rgba(250, 247, 242, 0.88);
+          }}
+        </style></head><body>
+          <div class="ring"></div>
+          <div class="wrap">
+            {icon_svg(stroke="#FAF7F2", accent="#C67D5B", size=285)}
+            <div class="title">VIDA<br>EN ORDEN</div>
+            <div class="divider"></div>
+            <div class="slogan">Menos ruido. Más vida.</div>
+          </div>
+        </body></html>"""
+        render_html(page, html_verde, 1080, 1080, OUT_DIR / "logo-perfil-verde.png")
+
+        # 2. Logo Perfil Crema Editorial (alternativa luminosa para Pinterest / Linktree / Web)
+        html_crema = f"""<!doctype html><html><head><meta charset="utf-8">{GOOGLE_FONTS}
+        <style>
+          * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+          body {{
+            width: 1080px; height: 1080px;
+            background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FAF7F2 65%, #F2ECE1 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            position: relative; overflow: hidden;
+          }}
+          .ring {{
+            position: absolute;
+            width: 920px; height: 920px;
+            border-radius: 50%;
+            border: 4px solid rgba(74, 93, 78, 0.22);
+          }}
+          .wrap {{
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; gap: 34px; z-index: 2; padding: 80px;
+          }}
+          .title {{
+            font-family: 'Lora', Georgia, serif;
+            font-size: 98px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            line-height: 1.04;
+            color: #232320;
+          }}
+          .divider {{
+            width: 112px; height: 5px; border-radius: 99px;
+            background: #C67D5B;
+          }}
+          .slogan {{
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+            font-size: 42px;
+            font-weight: 500;
+            color: #4A5D4E;
+          }}
+        </style></head><body>
+          <div class="ring"></div>
+          <div class="wrap">
+            {icon_svg(stroke="#4A5D4E", accent="#C67D5B", size=285)}
+            <div class="title">VIDA<br>EN ORDEN</div>
+            <div class="divider"></div>
+            <div class="slogan">Menos ruido. Más vida.</div>
+          </div>
+        </body></html>"""
+        render_html(page, html_crema, 1080, 1080, OUT_DIR / "logo-perfil-crema.png")
+
+        # 3. Logo Solo Ícono (ultralimpio para tamaños muy chicos o marcas de agua)
+        html_icono = f"""<!doctype html><html><head><meta charset="utf-8">
+        <style>
+          * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+          body {{
+            width: 1080px; height: 1080px;
+            background: radial-gradient(circle at 50% 34%, #576D5C 0%, #4A5D4E 58%, #3B4B3E 100%);
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+          }}
+          .ring {{
+            position: absolute;
+            width: 920px; height: 920px;
+            border-radius: 50%;
+            border: 3px solid rgba(250, 247, 242, 0.18);
+          }}
+        </style></head><body>
+          <div class="ring"></div>
+          {icon_svg(stroke="#FAF7F2", accent="#C67D5B", size=620)}
+        </body></html>"""
+        render_html(page, html_icono, 1080, 1080, OUT_DIR / "logo-icono-verde.png")
+
+        # 4. Logo Horizontal HD (1600x500 — para encabezados, banners, PDFs o YouTube/Facebook)
+        html_horiz = f"""<!doctype html><html><head><meta charset="utf-8">{GOOGLE_FONTS}
+        <style>
+          * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+          body {{
+            width: 1600px; height: 500px;
+            background: #FAF7F2;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+          }}
+          .row {{
+            display: flex; align-items: center; gap: 56px;
+          }}
+          .badge {{
+            width: 250px; height: 250px; border-radius: 50%;
+            background: radial-gradient(circle at 50% 34%, #576D5C 0%, #4A5D4E 65%, #3B4B3E 100%);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 18px 40px rgba(35, 35, 32, 0.10);
+          }}
+          .text {{ display: flex; flex-direction: column; gap: 14px; }}
+          .title {{
+            font-family: 'Lora', Georgia, serif;
+            font-size: 98px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #232320;
+            line-height: 1;
+          }}
+          .subrow {{ display: flex; align-items: center; gap: 22px; }}
+          .bar {{ width: 64px; height: 4px; border-radius: 99px; background: #C67D5B; }}
+          .slogan {{
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+            font-size: 40px;
+            color: #4A5D4E;
+          }}
+        </style></head><body>
+          <div class="row">
+            <div class="badge">
+              {icon_svg(stroke="#FAF7F2", accent="#C67D5B", size=176)}
+            </div>
+            <div class="text">
+              <div class="title">VIDA EN ORDEN</div>
+              <div class="subrow">
+                <div class="bar"></div>
+                <div class="slogan">Menos ruido. Más vida.</div>
+              </div>
+            </div>
+          </div>
+        </body></html>"""
+        render_html(page, html_horiz, 1600, 500, OUT_DIR / "logo-horizontal-hd.png")
+
+        browser.close()
+
+    print("\nListo: 4 logos HD + 1 SVG generados en marca/logos/")
+
+
+if __name__ == "__main__":
+    main()
