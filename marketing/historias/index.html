@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Historias Destacadas — VIDA EN ORDEN</title>
+  <style>
+    :root {
+      --bg: #FAF7F2; --card: #FFFFFF; --ink: #232320; --muted: #5C5851;
+      --green: #4A5D4E; --terra: #C67D5B; --border: #E4DDD0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px 16px 60px; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 760px; margin-inline: auto;
+    }
+    h1 { font-family: Georgia, serif; margin: 0 0 6px; font-size: 26px; }
+    p.sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; line-height: 1.45; }
+    .tip {
+      background: #E7ECE8; border-left: 4px solid var(--green); border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; line-height: 1.45; margin-bottom: 22px;
+    }
+    .sec {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .sec h2 { margin: 0 0 6px; font-size: 19px; font-family: Georgia, serif; color: var(--green); }
+    .sec p { margin: 0 0 12px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .item { display: flex; flex-direction: column; gap: 6px; }
+    .item img {
+      width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block;
+      background: #F2ECE1;
+    }
+    .item a.dl, button.copy {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+    }
+    .item a.dl { background: var(--green); color: #FAF7F2; border-color: var(--green); }
+    button.copy { background: #F2ECE1; color: var(--ink); width: 100%; margin-top: 10px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <h1>Historias Destacadas — VIDA EN ORDEN</h1>
+  <p class="sub">Guarda las imágenes directo en tu celular (toca <b>Descargar</b> o mantén presionada cada imagen) y pega el enlace exacto en el sticker de Instagram.</p>
+
+  <div class="tip">
+    <b>Cómo subirlas en 3 min:</b> Sube cada pantalla a tus Historias de Instagram, agrégale el <b>sticker de Enlace</b> en el espacio vacío de abajo, publícala y guárdala en su Destacada con su portada circular.
+  </div>
+
+  <div class="sec">
+    <h2>1. Portadas circulares (para los 3 círculos del perfil)</h2>
+    <p>Al crear cada Destacada, toca <b>Editar portada</b> y elige la que corresponde.</p>
+    <div class="grid">
+      <div class="item">
+        <img src="output/portada-01-empieza-aqui.png" alt="Portada Empieza Aquí" />
+        <a class="dl" href="output/portada-01-empieza-aqui.png" download>Descargar · Empieza</a>
+      </div>
+      <div class="item">
+        <img src="output/portada-02-test-gratis.png" alt="Portada Test Gratis" />
+        <a class="dl" href="output/portada-02-test-gratis.png" download>Descargar · Test</a>
+      </div>
+      <div class="item">
+        <img src="output/portada-03-app-30-dias.png" alt="Portada App 30 Días" />
+        <a class="dl" href="output/portada-03-app-30-dias.png" download>Descargar · App 30D</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>2. Destacada: Empieza Aquí (2 pantallas)</h2>
+    <p>En la <b>Pantalla 2</b> pega el sticker de enlace a Linktree con el texto <i>"Empezar gratis"</i>.</p>
+    <div class="grid">
+      <div class="item">
+        <img src="output/01-empieza-aqui-pantalla-1.png" alt="Empieza Aquí 1" />
+        <a class="dl" href="output/01-empieza-aqui-pantalla-1.png" download>Descargar Pantalla 1</a>
+      </div>
+      <div class="item">
+        <img src="output/02-empieza-aqui-pantalla-2.png" alt="Empieza Aquí 2" />
+        <a class="dl" href="output/02-empieza-aqui-pantalla-2.png" download>Descargar Pantalla 2</a>
+      </div>
+    </div>
+    <button class="copy" data-copy="https://linktr.ee/VidaOrden">📋 Copiar enlace sticker: https://linktr.ee/VidaOrden</button>
+  </div>
+
+  <div class="sec">
+    <h2>3. Destacada: Test Gratis (1 pantalla)</h2>
+    <p>Pega el sticker de enlace directo al Test con el texto <i>"Hacer Test V.I.D.A. gratis"</i>.</p>
+    <div class="grid">
+      <div class="item">
+        <img src="output/03-test-gratis-radar.png" alt="Test Gratis Radar" />
+        <a class="dl" href="output/03-test-gratis-radar.png" download>Descargar Test Gratis</a>
+      </div>
+    </div>
+    <button class="copy" data-copy="https://karocris-design.github.io/vida-en-orden/producto/webapp/">📋 Copiar enlace sticker: Test V.I.D.A. gratis</button>
+  </div>
+
+  <div class="sec">
+    <h2>4. Destacada: App 30 Días (2 pantallas)</h2>
+    <p>En la <b>Pantalla 2</b> pega el sticker de enlace directo al Día 1 gratis con el texto <i>"Probar Día 1 gratis"</i>.</p>
+    <div class="grid">
+      <div class="item">
+        <img src="output/04-app-descarga-mental.png" alt="App Descarga Mental" />
+        <a class="dl" href="output/04-app-descarga-mental.png" download>Descargar Pantalla 1</a>
+      </div>
+      <div class="item">
+        <img src="output/05-app-dinero-321.png" alt="App Dinero 3-2-1" />
+        <a class="dl" href="output/05-app-dinero-321.png" download>Descargar Pantalla 2</a>
+      </div>
+    </div>
+    <button class="copy" data-copy="https://karocris-design.github.io/vida-en-orden/producto/webapp/sistema/">📋 Copiar enlace sticker: Día 1 gratis de la App</button>
+  </div>
+
+  <div id="toast" class="toast">Copiado al portapapeles ✓</div>
+  <script>
+    const toast = document.getElementById('toast');
+    document.querySelectorAll('button.copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 1800);
+        } catch (e) {
+          prompt('Copia este enlace:', btn.dataset.copy);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
