@@ -56,6 +56,8 @@ function findEnvAndVoice() {
     REPO_ROOT,
     path.resolve(REPO_ROOT, "..", "educ-arte-studio"),
     path.resolve(REPO_ROOT, "..", "Fabrica-Valor-Motivacion"),
+    path.join(home, "educ-arte-studio"),
+    path.join(home, "Fabrica-Valor-Motivacion"),
     path.join(home, "Documents", "educ-arte-studio"),
     path.join(home, "Documents", "Fabrica-Valor-Motivacion"),
     path.join(home, "Desktop", "educ-arte-studio"),
