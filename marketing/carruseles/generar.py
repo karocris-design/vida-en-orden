@@ -39,27 +39,27 @@ def load_data_uri(rel_path: str) -> str:
 
 
 RADAR_SVG = """
-<svg viewBox="-50 0 460 310" width="420" height="283" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <polygon points="180,46 286,123 245,248 115,248 74,123" fill="rgba(242,236,225,0.45)" stroke="#DDD4C5" stroke-width="1.5"/>
-  <polygon points="180,73 260,131 229,225 131,225 100,131" fill="none" stroke="#DDD4C5" stroke-width="1.2"/>
-  <polygon points="180,100 233,139 213,202 147,202 127,139" fill="rgba(242,236,225,0.45)" stroke="#DDD4C5" stroke-width="1.2"/>
-  <polygon points="180,127 207,147 196,179 164,179 153,147" fill="none" stroke="#DDD4C5" stroke-width="1.2"/>
-  <line x1="180" y1="158" x2="180" y2="46" stroke="#DDD4C5" stroke-width="1.2"/>
-  <line x1="180" y1="158" x2="286" y2="123" stroke="#DDD4C5" stroke-width="1.2"/>
-  <line x1="180" y1="158" x2="245" y2="248" stroke="#DDD4C5" stroke-width="1.2"/>
-  <line x1="180" y1="158" x2="115" y2="248" stroke="#DDD4C5" stroke-width="1.2"/>
-  <line x1="180" y1="158" x2="74" y2="123" stroke="#DDD4C5" stroke-width="1.2"/>
-  <polygon points="180,76 268,129 224,220 132,226 98,132" fill="rgba(74,93,78,0.22)" stroke="#4A5D4E" stroke-width="3.2" stroke-linejoin="round"/>
-  <circle cx="180" cy="76" r="6.5" fill="#4A5D4E" stroke="#FFFFFF" stroke-width="2.5"/>
-  <circle cx="268" cy="129" r="6.5" fill="#C67D5B" stroke="#FFFFFF" stroke-width="2.5"/>
-  <circle cx="224" cy="220" r="6.5" fill="#6E8572" stroke="#FFFFFF" stroke-width="2.5"/>
-  <circle cx="132" cy="226" r="6.5" fill="#9B7B54" stroke="#FFFFFF" stroke-width="2.5"/>
-  <circle cx="98" cy="132" r="6.5" fill="#5F6F7E" stroke="#FFFFFF" stroke-width="2.5"/>
-  <text x="180" y="29" text-anchor="middle" fill="#232320" font-size="18" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Mente</text>
-  <text x="298" y="128" text-anchor="start" fill="#232320" font-size="18" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Tiempo</text>
-  <text x="255" y="274" text-anchor="middle" fill="#232320" font-size="18" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Energía</text>
-  <text x="105" y="274" text-anchor="middle" fill="#232320" font-size="18" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Dinero</text>
-  <text x="62" y="128" text-anchor="end" fill="#232320" font-size="18" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Hábitos</text>
+<svg viewBox="-55 0 470 315" width="440" height="295" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <polygon points="180,46 286,123 245,248 115,248 74,123" fill="rgba(242,236,225,0.6)" stroke="#CFC4B2" stroke-width="2"/>
+  <polygon points="180,73 260,131 229,225 131,225 100,131" fill="none" stroke="#CFC4B2" stroke-width="1.5"/>
+  <polygon points="180,100 233,139 213,202 147,202 127,139" fill="rgba(242,236,225,0.6)" stroke="#CFC4B2" stroke-width="1.5"/>
+  <polygon points="180,127 207,147 196,179 164,179 153,147" fill="none" stroke="#CFC4B2" stroke-width="1.5"/>
+  <line x1="180" y1="158" x2="180" y2="46" stroke="#CFC4B2" stroke-width="1.5"/>
+  <line x1="180" y1="158" x2="286" y2="123" stroke="#CFC4B2" stroke-width="1.5"/>
+  <line x1="180" y1="158" x2="245" y2="248" stroke="#CFC4B2" stroke-width="1.5"/>
+  <line x1="180" y1="158" x2="115" y2="248" stroke="#CFC4B2" stroke-width="1.5"/>
+  <line x1="180" y1="158" x2="74" y2="123" stroke="#CFC4B2" stroke-width="1.5"/>
+  <polygon points="180,76 268,129 224,220 132,226 98,132" fill="rgba(74,93,78,0.28)" stroke="#243629" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="180" cy="76" r="8" fill="#243629" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="268" cy="129" r="8" fill="#D96B43" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="224" cy="220" r="8" fill="#4A5D4E" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="132" cy="226" r="8" fill="#9B7B54" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="98" cy="132" r="8" fill="#4A5D6E" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="180" y="29" text-anchor="middle" fill="#141412" font-size="22" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Mente</text>
+  <text x="298" y="130" text-anchor="start" fill="#141412" font-size="22" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Tiempo</text>
+  <text x="255" y="280" text-anchor="middle" fill="#141412" font-size="22" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Energía</text>
+  <text x="105" y="280" text-anchor="middle" fill="#141412" font-size="22" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Dinero</text>
+  <text x="62" y="130" text-anchor="end" fill="#141412" font-size="22" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Hábitos</text>
 </svg>
 """
 
@@ -72,25 +72,15 @@ def render_body(slide: dict, carousel: dict, accent: str) -> str:
     stype = slide["type"]
 
     if stype == "cover":
-        img_uri = load_data_uri(slide.get("image") or carousel.get("coverImage", ""))
-        photo_html = f"""
-          <div class="cover-photo-frame">
-            <img src="{img_uri}" alt="" class="cover-photo" />
-          </div>
-        """ if img_uri else ""
-        cover_class = "cover-wrap has-photo" if img_uri else "cover-wrap"
         return f"""
-        <div class="{cover_class}">
-          {photo_html}
-          <div class="cover-copy">
-            <div class="accent-bar" style="background: {accent};"></div>
-            <p class="eyebrow" style="color: {accent};">{esc(slide['eyebrow'])}</p>
-            <h1 class="cover-title">
-              {esc(slide['headline'])}
-              <span class="cover-highlight" style="color: {accent};">{esc(slide['highlight'])}</span>
-            </h1>
-            <p class="cover-subtitle">{esc(slide['subtitle'])}</p>
-          </div>
+        <div class="cover-poster">
+          <div class="cover-pill">{esc(slide['eyebrow'])}</div>
+          <h1 class="cover-title">
+            {esc(slide['headline'])}
+            <span class="cover-highlight">{esc(slide['highlight'])}</span>
+          </h1>
+          <div class="cover-rule"></div>
+          <p class="cover-subtitle">{esc(slide['subtitle'])}</p>
         </div>
         """
 
@@ -99,15 +89,15 @@ def render_body(slide: dict, carousel: dict, accent: str) -> str:
         good_li = "".join(f'<li><span class="mark mark-good">✓</span><span>{esc(x)}</span></li>' for x in slide["goodItems"])
         return f"""
         <div class="content-wrap">
-          <p class="eyebrow" style="color: {accent};">{esc(slide['eyebrow'])}</p>
+          <div class="eyebrow-pill">{esc(slide['eyebrow'])}</div>
           <h2 class="slide-title">{esc(slide['headline'])}</h2>
           <div class="contrast-stack">
-            <div class="paper-card card-muted">
-              <div class="card-tag card-tag-muted">{esc(slide['badTitle'])}</div>
+            <div class="contrast-card card-bad">
+              <div class="card-tag tag-bad">{esc(slide['badTitle'])}</div>
               <ul class="bullet-list">{bad_li}</ul>
             </div>
-            <div class="paper-card card-featured" style="border-left: 8px solid {accent};">
-              <div class="card-tag" style="color: {accent};">{esc(slide['goodTitle'])}</div>
+            <div class="contrast-card card-good">
+              <div class="card-tag tag-good">{esc(slide['goodTitle'])}</div>
               <ul class="bullet-list">{good_li}</ul>
             </div>
           </div>
@@ -123,14 +113,14 @@ def render_body(slide: dict, carousel: dict, accent: str) -> str:
         """ if img_uri else ""
         return f"""
         <div class="content-wrap">
-          <p class="eyebrow" style="color: {accent};">{esc(slide['eyebrow'])}</p>
+          <div class="eyebrow-pill">{esc(slide['eyebrow'])}</div>
           <h2 class="slide-title concept-title">{esc(slide['headline'])}</h2>
           {strip_html}
-          <div class="paper-card concept-main">
+          <div class="bold-card concept-main">
             <p class="body-lg">{esc(slide['body'])}</p>
           </div>
-          <div class="callout-card" style="border-left: 7px solid {accent};">
-            <p class="callout-label" style="color: {accent};">{esc(slide['calloutLabel'])}</p>
+          <div class="callout-dark">
+            <p class="callout-label">{esc(slide['calloutLabel'])}</p>
             <p class="callout-text">{esc(slide['calloutText'])}</p>
           </div>
         </div>
@@ -140,8 +130,8 @@ def render_body(slide: dict, carousel: dict, accent: str) -> str:
         cards = []
         for item in slide["items"]:
             cards.append(f"""
-            <div class="paper-card step-card">
-              <div class="step-num" style="background: {accent};">{esc(item['num'])}</div>
+            <div class="bold-card step-card">
+              <div class="step-num">{esc(item['num'])}</div>
               <div class="step-copy">
                 <h3>{esc(item['title'])}</h3>
                 <p>{esc(item['desc'])}</p>
@@ -150,7 +140,7 @@ def render_body(slide: dict, carousel: dict, accent: str) -> str:
             """)
         return f"""
         <div class="content-wrap">
-          <p class="eyebrow" style="color: {accent};">{esc(slide['eyebrow'])}</p>
+          <div class="eyebrow-pill">{esc(slide['eyebrow'])}</div>
           <h2 class="slide-title">{esc(slide['headline'])}</h2>
           <div class="steps-stack">
             {''.join(cards)}
@@ -161,9 +151,10 @@ def render_body(slide: dict, carousel: dict, accent: str) -> str:
     if stype == "quote":
         return f"""
         <div class="quote-wrap">
-          <div class="quote-rule"></div>
+          <div class="quote-mark">“</div>
           <p class="quote-eyebrow">{esc(slide['eyebrow'])}</p>
           <blockquote class="quote-text">{esc(slide['quote'])}</blockquote>
+          <div class="quote-rule"></div>
           <p class="quote-subnote">{esc(slide['subnote'])}</p>
         </div>
         """
@@ -171,13 +162,13 @@ def render_body(slide: dict, carousel: dict, accent: str) -> str:
     if stype == "cta":
         return f"""
         <div class="cta-wrap">
-          <p class="eyebrow" style="color: {accent};">{esc(slide['eyebrow'])}</p>
+          <div class="cta-eyebrow">{esc(slide['eyebrow'])}</div>
           <h2 class="cta-title">{esc(slide['headline'])}</h2>
           <div class="cta-radar-card">
             {RADAR_SVG}
           </div>
           <p class="cta-body">{esc(slide['body'])}</p>
-          <div class="cta-pill" style="background: #4A5D4E;">
+          <div class="cta-pill">
             <span>{esc(slide['badge'])}</span>
           </div>
         </div>
@@ -190,9 +181,27 @@ def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total:
     colors = tokens["colors"]
     accent = colors["dimensions"].get(carousel.get("accentDim", "mente"), colors["primary"])
     stype = slide["type"]
-    quote_theme = slide.get("theme", "sage") if stype == "quote" else ""
-    is_dark = stype == "quote" and quote_theme == "sage"
-    is_warm = stype == "quote" and quote_theme == "warm"
+
+    is_dark_slide = stype in ("cover", "quote", "cta")
+    bg_class = "theme-dark" if is_dark_slide else "theme-light"
+
+    bg_style = ""
+    if stype == "cover":
+        cover_uri = load_data_uri(slide.get("image") or carousel.get("coverImage", ""))
+        if cover_uri:
+            bg_style = (
+                f"background-image: linear-gradient(180deg, rgba(16, 24, 19, 0.56) 0%, "
+                f"rgba(16, 24, 19, 0.78) 46%, rgba(14, 20, 16, 0.96) 100%), "
+                f"url('{cover_uri}'); background-size: cover; background-position: center;"
+            )
+    elif stype == "quote":
+        quote_theme = slide.get("theme", "sage")
+        quote_bg_uri = load_data_uri("assets/bg-calma-sage.jpg" if quote_theme == "sage" else "assets/bg-pausa-warm.jpg")
+        if quote_bg_uri:
+            bg_style = (
+                f"background-image: linear-gradient(155deg, rgba(22, 34, 26, 0.86) 0%, rgba(14, 22, 17, 0.95) 100%), "
+                f"url('{quote_bg_uri}'); background-size: cover; background-position: center;"
+            )
 
     dots = "".join(
         f'<span class="dot {"active" if i == idx else ""}"></span>'
@@ -201,64 +210,47 @@ def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total:
     footer_right = "Guarda este post ↗" if idx == total - 1 else "Desliza →"
     body_html = render_body(slide, carousel, accent)
 
-    bg_class = "theme-sage" if is_dark else ("theme-warm" if is_warm else "theme-paper")
-    quote_bg_uri = ""
-    if is_dark:
-        quote_bg_uri = load_data_uri("assets/bg-calma-sage.jpg")
-    elif is_warm:
-        quote_bg_uri = load_data_uri("assets/bg-pausa-warm.jpg")
-
-    quote_bg_style = ""
-    if is_dark and quote_bg_uri:
-        quote_bg_style = (
-            f"background-image: linear-gradient(155deg, rgba(44, 58, 47, 0.72) 0%, rgba(34, 46, 37, 0.86) 100%), "
-            f"url('{quote_bg_uri}'); background-size: cover; background-position: center;"
-        )
-    elif is_warm and quote_bg_uri:
-        quote_bg_style = (
-            f"background-image: linear-gradient(160deg, rgba(247, 241, 231, 0.78) 0%, rgba(238, 229, 214, 0.88) 100%), "
-            f"url('{quote_bg_uri}'); background-size: cover; background-position: center;"
-        )
-
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     html, body {{
       width: 1080px;
       height: 1350px;
       overflow: hidden;
-      font-family: {tokens['typography']['fontBody']};
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }}
     .canvas {{
       width: 1080px;
       height: 1350px;
-      padding: 72px 84px 66px;
+      padding: 54px 62px 50px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
     }}
-    .theme-paper {{
-      background-color: {colors['bgPrimary']};
+    .theme-light {{
+      background-color: #FAF7F2;
       background-image:
-        radial-gradient(circle at 12% 6%, rgba(239, 231, 218, 0.9) 0%, transparent 44%),
-        radial-gradient(circle at 90% 92%, rgba(231, 236, 232, 0.78) 0%, transparent 46%);
-      color: {colors['textPrimary']};
+        radial-gradient(circle at 96% 4%, rgba(217, 107, 67, 0.10) 0%, transparent 36%),
+        radial-gradient(circle at 6% 96%, rgba(36, 54, 41, 0.08) 0%, transparent 38%);
+      color: #141412;
     }}
-    .theme-sage {{
-      background: linear-gradient(155deg, #4A5D4E 0%, #3A4B3E 100%);
-      color: #FAF7F2;
+    .theme-dark {{
+      background: linear-gradient(155deg, #213226 0%, #152119 100%);
+      color: #FFFFFF;
     }}
-    .theme-warm {{
-      background: linear-gradient(160deg, #F3EBDD 0%, #EAE0CE 100%);
-      color: {colors['textPrimary']};
+    .top-stripe {{
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 12px;
+      background: linear-gradient(90deg, #243629 0%, #D96B43 100%);
     }}
 
     /* TOP & FOOTER */
@@ -266,54 +258,55 @@ def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total:
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 26px;
-      border-bottom: 1.5px solid rgba(35, 35, 32, 0.12);
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(20, 20, 18, 0.14);
     }}
-    .theme-sage .slide-top {{
-      border-bottom-color: rgba(250, 247, 242, 0.22);
+    .theme-dark .slide-top {{
+      border-bottom-color: rgba(255, 255, 255, 0.22);
     }}
     .brand-lockup {{
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }}
     .brand-name {{
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: {colors['primary']};
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #1F2E23;
     }}
-    .theme-sage .brand-name {{
-      color: #FAF7F2;
+    .theme-dark .brand-name {{
+      color: #FFFFFF;
     }}
     .brand-sep {{
-      width: 1.5px;
-      height: 20px;
-      background: rgba(35, 35, 32, 0.2);
+      width: 2px;
+      height: 22px;
+      background: rgba(20, 20, 18, 0.28);
     }}
-    .theme-sage .brand-sep {{
-      background: rgba(250, 247, 242, 0.35);
+    .theme-dark .brand-sep {{
+      background: rgba(255, 255, 255, 0.4);
     }}
     .brand-pilar {{
-      font-size: 20px;
-      font-weight: 500;
-      color: {colors['textSecondary']};
+      font-size: 23px;
+      font-weight: 700;
+      color: #3D3A34;
     }}
-    .theme-sage .brand-pilar {{
-      color: rgba(250, 247, 242, 0.82);
+    .theme-dark .brand-pilar {{
+      color: rgba(255, 255, 255, 0.90);
     }}
     .slide-counter {{
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 24px;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
-      color: {colors['textSecondary']};
-      background: rgba(35, 35, 32, 0.06);
-      padding: 8px 20px;
+      color: #FFFFFF;
+      background: #1F2E23;
+      padding: 8px 22px;
       border-radius: 999px;
     }}
-    .theme-sage .slide-counter {{
-      background: rgba(250, 247, 242, 0.14);
-      color: #FAF7F2;
+    .theme-dark .slide-counter {{
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
     }}
 
     .slide-main {{
@@ -321,169 +314,182 @@ def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total:
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 28px 0;
+      padding: 20px 0;
     }}
 
     .slide-footer {{
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 24px;
-      border-top: 1.5px solid rgba(35, 35, 32, 0.12);
+      padding-top: 20px;
+      border-top: 2px solid rgba(20, 20, 18, 0.14);
     }}
-    .theme-sage .slide-footer {{
-      border-top-color: rgba(250, 247, 242, 0.22);
+    .theme-dark .slide-footer {{
+      border-top-color: rgba(255, 255, 255, 0.22);
     }}
     .slogan {{
-      font-family: {tokens['typography']['fontHeading']};
+      font-family: 'Lora', Georgia, serif;
       font-style: italic;
-      font-size: 23px;
-      color: {colors['textSecondary']};
+      font-size: 26px;
+      font-weight: 600;
+      color: #2E2C27;
     }}
-    .theme-sage .slogan {{
-      color: rgba(250, 247, 242, 0.82);
+    .theme-dark .slogan {{
+      color: rgba(255, 255, 255, 0.90);
     }}
     .footer-right {{
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }}
     .dots {{
       display: flex;
-      gap: 8px;
+      gap: 9px;
       align-items: center;
     }}
     .dot {{
-      width: 9px;
-      height: 9px;
+      width: 11px;
+      height: 11px;
       border-radius: 999px;
-      background: rgba(35, 35, 32, 0.2);
+      background: rgba(20, 20, 18, 0.22);
     }}
     .dot.active {{
-      width: 28px;
-      background: {colors['primary']};
+      width: 34px;
+      background: #D96B43;
     }}
-    .theme-sage .dot {{
-      background: rgba(250, 247, 242, 0.3);
+    .theme-dark .dot {{
+      background: rgba(255, 255, 255, 0.35);
     }}
-    .theme-sage .dot.active {{
-      background: #FAF7F2;
+    .theme-dark .dot.active {{
+      background: #F4A982;
     }}
     .swipe-cue {{
-      font-size: 21px;
-      font-weight: 700;
-      color: {colors['textPrimary']};
+      font-size: 25px;
+      font-weight: 800;
+      color: #141412;
     }}
-    .theme-sage .swipe-cue {{
-      color: #FAF7F2;
+    .theme-dark .swipe-cue {{
+      color: #FFFFFF;
     }}
 
-    /* SHARED TYPOGRAPHY */
-    .eyebrow {{
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+    /* SHARED BOLD TYPOGRAPHY */
+    .eyebrow-pill {{
+      display: inline-block;
+      align-self: flex-start;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #D96B43;
+      color: #FFFFFF;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }}
     .slide-title {{
-      font-family: {tokens['typography']['fontHeading']};
-      font-size: 56px;
-      font-weight: 500;
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      margin-bottom: 42px;
-      color: {colors['textPrimary']};
+      font-family: 'Lora', Georgia, serif;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 34px;
+      color: #141412;
     }}
 
-    /* COVER */
-    .cover-wrap {{
+    /* COVER POSTER (FULL BLEED, GIANT HIGH-CONTRAST) */
+    .cover-poster {{
       display: flex;
       flex-direction: column;
-      justify-content: center;
-    }}
-    .cover-wrap.has-photo {{
-      justify-content: flex-start;
-      gap: 34px;
-    }}
-    .cover-photo-frame {{
-      width: 100%;
-      height: 455px;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 1.5px solid {colors['border']};
-      box-shadow: 0 18px 40px rgba(35, 35, 32, 0.09);
-      background: {colors['bgMuted']};
-    }}
-    .cover-photo {{
-      width: 100%;
+      justify-content: flex-end;
       height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
+      padding-bottom: 24px;
     }}
-    .cover-copy {{
-      display: flex;
-      flex-direction: column;
-    }}
-    .accent-bar {{
-      width: 84px;
-      height: 5px;
+    .cover-pill {{
+      display: inline-block;
+      align-self: flex-start;
+      padding: 12px 26px;
       border-radius: 999px;
-      margin-bottom: 22px;
+      background: #D96B43;
+      color: #FFFFFF;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
     }}
     .cover-title {{
-      font-family: {tokens['typography']['fontHeading']};
-      font-size: 60px;
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: {colors['textPrimary']};
-      margin-bottom: 22px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 86px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin-bottom: 28px;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.45);
     }}
     .cover-highlight {{
       display: block;
-      margin-top: 6px;
+      margin-top: 8px;
       font-style: italic;
-      font-weight: 600;
+      font-weight: 700;
+      color: #F4A982;
+    }}
+    .cover-rule {{
+      width: 112px;
+      height: 7px;
+      border-radius: 999px;
+      background: #D96B43;
+      margin-bottom: 26px;
     }}
     .cover-subtitle {{
-      font-size: 29px;
-      line-height: 1.44;
-      color: {colors['textSecondary']};
-      max-width: 860px;
+      font-size: 35px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 900px;
     }}
 
-    /* PAPER CARDS */
-    .paper-card {{
+    /* BOLD CARDS (MODERN EDITORIAL OFFSET SHADOW) */
+    .bold-card {{
       background: #FFFFFF;
-      border: 1.5px solid {colors['border']};
+      border: 3px solid #1F2E23;
       border-radius: 26px;
-      padding: 36px 40px;
-      box-shadow: 0 12px 30px rgba(35, 35, 32, 0.05);
+      padding: 32px 36px;
+      box-shadow: 8px 8px 0 rgba(31, 46, 35, 0.16);
     }}
 
-    /* CONTRAST */
+    /* CONTRAST (DARK CHARCOAL VS DEEP FOREST GREEN) */
     .contrast-stack {{
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 26px;
     }}
-    .card-muted {{
-      background: #F4EFE6;
-      border-color: #E0D7C8;
-      box-shadow: none;
+    .contrast-card {{
+      border-radius: 28px;
+      padding: 34px 38px;
+    }}
+    .card-bad {{
+      background: #272522;
+      border: 3px solid #3D3933;
+      color: #F5EFE6;
+    }}
+    .card-good {{
+      background: #1F3325;
+      border: 3px solid #1F3325;
+      border-left: 14px solid #D96B43;
+      color: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(20, 34, 24, 0.24);
     }}
     .card-tag {{
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }}
-    .card-tag-muted {{
-      color: #7A746B;
-    }}
+    .tag-bad {{ color: #F2957B; }}
+    .tag-good {{ color: #F4A982; }}
     .bullet-list {{
       list-style: none;
       display: flex;
@@ -494,47 +500,43 @@ def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total:
       display: flex;
       align-items: flex-start;
       gap: 18px;
-      font-size: 29px;
-      line-height: 1.38;
-      color: {colors['textPrimary']};
-    }}
-    .card-muted .bullet-list li {{
-      color: #544F48;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.32;
     }}
     .mark {{
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 24px;
+      font-weight: 800;
       flex-shrink: 0;
       margin-top: 2px;
     }}
     .mark-bad {{
-      background: rgba(132, 127, 118, 0.2);
-      color: #6B655D;
+      background: #D95338;
+      color: #FFFFFF;
     }}
     .mark-good {{
-      background: #E7ECE8;
-      color: #3B4B3E;
+      background: #D96B43;
+      color: #FFFFFF;
     }}
 
     /* CONCEPT */
     .concept-title {{
-      margin-bottom: 26px;
-      font-size: 52px;
+      margin-bottom: 22px;
+      font-size: 60px;
     }}
     .concept-photo-strip {{
       width: 100%;
-      height: 220px;
+      height: 190px;
       border-radius: 22px;
       overflow: hidden;
-      border: 1.5px solid {colors['border']};
-      margin-bottom: 24px;
-      box-shadow: 0 10px 26px rgba(35, 35, 32, 0.06);
+      border: 3px solid #1F2E23;
+      margin-bottom: 22px;
     }}
     .concept-photo-strip img {{
       width: 100%;
@@ -544,70 +546,78 @@ def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total:
       display: block;
     }}
     .concept-main {{
-      margin-bottom: 24px;
-      padding: 34px 40px;
+      margin-bottom: 22px;
+      padding: 32px 36px;
     }}
     .body-lg {{
-      font-size: 31px;
-      line-height: 1.48;
-      color: {colors['textPrimary']};
+      font-size: 35px;
+      font-weight: 600;
+      line-height: 1.40;
+      color: #141412;
     }}
-    .callout-card {{
-      background: #F2ECE1;
-      border-radius: 0 24px 24px 0;
-      padding: 36px 42px;
+    .callout-dark {{
+      background: #1F3325;
+      border-left: 14px solid #D96B43;
+      border-radius: 0 26px 26px 0;
+      padding: 32px 38px;
+      color: #FFFFFF;
     }}
     .callout-label {{
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 23px;
+      font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      color: #F4A982;
+      margin-bottom: 12px;
     }}
     .callout-text {{
-      font-family: {tokens['typography']['fontHeading']};
+      font-family: 'Lora', Georgia, serif;
       font-style: italic;
-      font-size: 33px;
-      line-height: 1.44;
-      color: {colors['textPrimary']};
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.36;
+      color: #FFFFFF;
     }}
 
     /* STEPS */
     .steps-stack {{
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }}
     .step-card {{
       display: flex;
       align-items: flex-start;
-      gap: 28px;
-      padding: 32px 36px;
+      gap: 26px;
+      padding: 28px 32px;
     }}
     .step-num {{
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: #1F2E23;
       color: #FFFFFF;
-      font-size: 26px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 36px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 2px;
+      border-bottom: 6px solid #D96B43;
     }}
     .step-copy h3 {{
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1.26;
-      color: {colors['textPrimary']};
-      margin-bottom: 10px;
+      font-size: 37px;
+      font-weight: 800;
+      line-height: 1.20;
+      color: #141412;
+      margin-bottom: 8px;
     }}
     .step-copy p {{
-      font-size: 26px;
-      line-height: 1.44;
-      color: {colors['textSecondary']};
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.36;
+      color: #2B2A26;
     }}
 
     /* QUOTE */
@@ -616,91 +626,113 @@ def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total:
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      padding: 0 10px;
+      padding: 0 8px;
     }}
-    .quote-rule {{
-      width: 84px;
-      height: 5px;
-      border-radius: 999px;
-      background: {colors['accent']};
-      margin-bottom: 34px;
-    }}
-    .theme-sage .quote-rule {{
-      background: #E2A98C;
+    .quote-mark {{
+      font-family: 'Lora', Georgia, serif;
+      font-size: 150px;
+      line-height: 0.7;
+      color: #D96B43;
+      margin-bottom: 16px;
     }}
     .quote-eyebrow {{
-      font-size: 22px;
-      font-weight: 700;
+      font-size: 25px;
+      font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      opacity: 0.82;
-      margin-bottom: 28px;
+      color: #F4A982;
+      margin-bottom: 24px;
     }}
     .quote-text {{
-      font-family: {tokens['typography']['fontHeading']};
-      font-size: 66px;
-      font-weight: 500;
-      line-height: 1.24;
-      letter-spacing: -0.015em;
-      margin-bottom: 42px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 34px;
+    }}
+    .quote-rule {{
+      width: 110px;
+      height: 7px;
+      border-radius: 999px;
+      background: #D96B43;
+      margin-bottom: 28px;
     }}
     .quote-subnote {{
-      font-size: 30px;
-      line-height: 1.48;
-      opacity: 0.88;
-      max-width: 780px;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.40;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 860px;
     }}
 
-    /* CTA */
+    /* CTA (BOLD DARK FOREST + BRIGHT TERRACOTTA BUTTON) */
     .cta-wrap {{
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }}
+    .cta-eyebrow {{
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.30);
+      color: #F4A982;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }}
     .cta-title {{
-      font-family: {tokens['typography']['fontHeading']};
-      font-size: 54px;
-      font-weight: 500;
-      line-height: 1.18;
-      margin-bottom: 30px;
-      max-width: 860px;
-      color: {colors['textPrimary']};
+      font-family: 'Lora', Georgia, serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 26px;
+      max-width: 900px;
+      color: #FFFFFF;
     }}
     .cta-radar-card {{
       background: #FFFFFF;
-      border: 1.5px solid {colors['border']};
+      border: 4px solid #F4A982;
       border-radius: 30px;
-      padding: 24px 44px;
-      margin-bottom: 32px;
-      box-shadow: 0 14px 34px rgba(35, 35, 32, 0.06);
+      padding: 18px 36px;
+      margin-bottom: 26px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
     }}
     .cta-body {{
-      font-size: 28px;
-      line-height: 1.46;
-      color: {colors['textSecondary']};
-      max-width: 820px;
-      margin-bottom: 34px;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 860px;
+      margin-bottom: 30px;
     }}
     .cta-pill {{
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 22px 42px;
+      padding: 24px 46px;
       border-radius: 999px;
+      background: #D96B43;
       color: #FFFFFF;
-      font-size: 26px;
-      font-weight: 700;
+      font-size: 30px;
+      font-weight: 800;
       letter-spacing: 0.01em;
-      box-shadow: 0 12px 28px rgba(74, 93, 78, 0.25);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }}
   </style>
 </head>
 <body>
-  <div class="canvas {bg_class}" style="{quote_bg_style}">
+  <div class="canvas {bg_class}" style="{bg_style}">
+    <div class="top-stripe"></div>
     <header class="slide-top">
       <div class="brand-lockup">
         <span class="brand-name">{esc(tokens['brand']['name'])}</span>
