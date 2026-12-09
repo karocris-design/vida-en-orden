@@ -255,9 +255,89 @@ def main() -> None:
         </body></html>"""
         render_html(page, html_horiz, 1600, 500, OUT_DIR / "logo-horizontal-hd.png")
 
+        # 5. Portada horizontal para Página de Facebook (1640x624 exacto = 820x312 @ 2x)
+        # Todo el contenido vive dentro de la zona segura central (600x260) para que NO se corte
+        # en celular ni lo tape la foto de perfil circular en computadora.
+        html_fb = f"""<!doctype html><html><head><meta charset="utf-8">{GOOGLE_FONTS}
+        <style>
+          * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+          body {{
+            width: 820px; height: 312px;
+            background: radial-gradient(circle at 50% 30%, #576D5C 0%, #4A5D4E 58%, #364539 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            position: relative; overflow: hidden;
+          }}
+          .top-accent {{
+            position: absolute; top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, #C67D5B 0%, #E5C1A8 50%, #C67D5B 100%);
+          }}
+          .halo-left {{
+            position: absolute; left: -120px; top: -90px;
+            width: 340px; height: 340px; border-radius: 50%;
+            border: 1.5px solid rgba(250, 247, 242, 0.10);
+          }}
+          .halo-right {{
+            position: absolute; right: -110px; bottom: -110px;
+            width: 360px; height: 360px; border-radius: 50%;
+            border: 1.5px solid rgba(250, 247, 242, 0.10);
+          }}
+          .safe {{
+            width: 580px;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            gap: 11px; z-index: 2;
+            padding-bottom: 6px;
+          }}
+          .brand-row {{
+            display: flex; align-items: center; gap: 16px;
+          }}
+          .title {{
+            font-family: 'Lora', Georgia, serif;
+            font-size: 46px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #FAF7F2;
+            line-height: 1;
+          }}
+          .divider {{
+            width: 72px; height: 3px; border-radius: 99px; background: #C67D5B;
+          }}
+          .slogan {{
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+            font-size: 22px;
+            color: rgba(250, 247, 242, 0.92);
+          }}
+          .pill {{
+            margin-top: 4px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            background: rgba(250, 247, 242, 0.13);
+            border: 1px solid rgba(250, 247, 242, 0.28);
+            color: #FAF7F2;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+          }}
+        </style></head><body>
+          <div class="top-accent"></div>
+          <div class="halo-left"></div>
+          <div class="halo-right"></div>
+          <div class="safe">
+            <div class="brand-row">
+              {icon_svg(stroke="#FAF7F2", accent="#C67D5B", size=58)}
+              <div class="title">VIDA EN ORDEN</div>
+            </div>
+            <div class="divider"></div>
+            <div class="slogan">Menos ruido. Más vida.</div>
+            <div class="pill">Sistema práctico de 10 min/día · Mente · Tiempo · Energía · Dinero</div>
+          </div>
+        </body></html>"""
+        render_html(page, html_fb, 820, 312, OUT_DIR / "portada-facebook-hd.png")
+
         browser.close()
 
-    print("\nListo: 4 logos HD + 1 SVG generados en marca/logos/")
+    print("\nListo: 5 logos/portadas HD + 1 SVG generados en marca/logos/")
 
 
 if __name__ == "__main__":
