@@ -343,17 +343,51 @@
     if (topGuideBtn) topGuideBtn.textContent = 'Guía';
 
     if (isBuyer) {
+      const totalDays = state.tier === 'completa' ? 30 : 7;
+      const doneCount = Object.entries(state.days).filter(([k, d]) => Number(k) <= totalDays && d && d.done).length;
+      const pct = Math.round((doneCount / totalDays) * 100);
+      const st = computeStreak();
+      let nextDay = 1;
+      for (let i = 1; i <= totalDays; i++) {
+        if (!state.days[String(i)] || !state.days[String(i)].done) {
+          nextDay = i;
+          break;
+        }
+        nextDay = i;
+      }
+
       if (buyerBadge) {
         buyerBadge.textContent = state.tier === 'completa'
           ? '✓ Acceso activado · Edición Completa (30 Días)'
           : '✓ Acceso activado · Edición Esencial (Semana 1 + SOS)';
       }
+      const dLabel = document.getElementById('dash-progress-label');
+      const dFill = document.getElementById('dash-progress-fill');
+      const dStreak = document.getElementById('dash-streak-pill');
+      if (dLabel) dLabel.textContent = `${doneCount} de ${totalDays} días completados (${pct}%)`;
+      if (dFill) dFill.style.width = `${pct}%`;
+      if (dStreak) dStreak.textContent = `Racha: ${st} ${st === 1 ? 'día' : 'días'}`;
+
+      const full = canAccessFullTools();
+      const baseTile = document.querySelector('.js-dash-tab[data-tab="base"]');
+      const dineroTile = document.querySelector('.js-dash-tab[data-tab="dinero"]');
+      const avanceTile = document.querySelector('.js-dash-tab[data-tab="avance"]');
+      const baseSub = document.getElementById('dash-base-sub');
+      const dineroSub = document.getElementById('dash-dinero-sub');
+      const avanceSub = document.getElementById('dash-avance-sub');
+      if (baseTile) baseTile.classList.toggle('is-locked', !full);
+      if (dineroTile) dineroTile.classList.toggle('is-locked', !full);
+      if (avanceTile) avanceTile.classList.toggle('is-locked', !full);
+      if (baseSub) baseSub.textContent = full ? 'Tu estructura' : '🔒 Solo Completa ($199)';
+      if (dineroSub) dineroSub.textContent = full ? 'Control gastos' : '🔒 1 muestra · Completa';
+      if (avanceSub) avanceSub.textContent = full ? 'Día 1 vs. 30' : '🔒 Comparativa en $199';
+
       if (buyerUpgradeNote) {
         buyerUpgradeNote.hidden = state.tier === 'completa';
       }
-      const startLabel = state.tier === 'completa'
-        ? 'Entendido, empezar mi Día 1 →'
-        : 'Entendido, ir a mi Semana 1 y SOS →';
+      const startLabel = doneCount === 0
+        ? (state.tier === 'completa' ? 'Entendido, empezar mi Día 1 →' : 'Entendido, empezar mi Semana 1 (Día 1) →')
+        : `Continuar con mi Día ${nextDay} →`;
       const bTop = document.getElementById('btn-buyer-start-top');
       const bBot = document.getElementById('btn-buyer-start-bottom');
       if (bTop) bTop.textContent = startLabel;
@@ -373,7 +407,7 @@
       const isEsencial = w.number === 1;
       const planLabel = state.tier === 'completa'
         ? 'Incluida en tu acceso ✓'
-        : (isEsencial ? (state.tier === 'esencial' ? 'Incluida ✓' : 'Desde Esencial ($99)') : 'Completa ($199)');
+        : (isEsencial ? (state.tier === 'esencial' ? 'Incluida ✓' : 'Desde Esencial ($99)') : '🔒 Completa ($199)');
       const gains = (w.expectedOutcome || []).slice(0, 2).join(' ');
       const card = document.createElement('div');
       card.className = 'phase-card';
@@ -402,6 +436,20 @@
   document.getElementById('btn-open-welcome').addEventListener('click', () => {
     renderWelcome();
     setWelcomeVisible(!welcomeVisible);
+  });
+
+  const btnBrandHome = document.getElementById('btn-brand-home');
+  if (btnBrandHome) {
+    btnBrandHome.addEventListener('click', () => {
+      renderWelcome();
+      setWelcomeVisible(true);
+    });
+  }
+
+  document.querySelectorAll('.js-dash-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchTab(btn.dataset.tab);
+    });
   });
 
   document.getElementById('btn-banner-phases').addEventListener('click', () => {
@@ -481,6 +529,13 @@
     if (copyAccessBtn) {
       copyAccessBtn.hidden = state.tier === 'demo';
     }
+
+    // Mostrar candado visual en pestañas bloqueadas para Demo y Esencial ($99)
+    const full = canAccessFullTools();
+    const navBase = document.querySelector('.nav-btn[data-tab="base"] span:last-child');
+    const navDinero = document.querySelector('.nav-btn[data-tab="dinero"] span:last-child');
+    if (navBase) navBase.textContent = full ? 'Base' : 'Base 🔒';
+    if (navDinero) navDinero.textContent = full ? 'Dinero' : 'Dinero 🔒';
   }
 
   // TAB 1: 30 DÍAS
@@ -1395,10 +1450,7 @@
       allDays = [];
       data.weeks.forEach(w => w.days.forEach(d => allDays.push(d)));
       renderAll();
-      const shouldShowWelcome = state.tier === 'demo' ? !state.seenWelcome : !state.seenBuyerGuide;
-      if (shouldShowWelcome) {
-        setWelcomeVisible(true);
-      }
+      setWelcomeVisible(true);
     })
     .catch(() => {
       document.getElementById('day-content-area').innerHTML =

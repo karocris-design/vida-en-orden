@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <div id="inapp-safari-banner" hidden style="background:#FFF4E5; color:#663C00; border-bottom:1px solid #F0D5A8; padding:10px 14px; font-size:0.84rem; text-align:center; line-height:1.4;">
@@ -25,10 +25,10 @@
   </div>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="../index.html">
+      <button type="button" id="btn-brand-home" class="brand" style="background:none;border:0;padding:0;text-align:left;cursor:pointer;">
         <span class="brand-name">VIDA EN ORDEN</span>
         <span class="brand-sub">Sistema de 30 Días · 10 min/día</span>
-      </a>
+      </button>
       <div class="topbar-right">
         <button type="button" id="btn-open-welcome" class="map-chip">Guía</button>
         <button type="button" id="btn-open-access" class="tier-badge">
@@ -37,21 +37,56 @@
       </div>
     </header>
 
-    <!-- PANTALLA INICIAL: MODO COMPRADOR (BIENVENIDA) O MODO MUESTRA (VENTA) + CONCEPTOS CLAVE -->
-    <section id="view-welcome" hidden aria-label="Bienvenida y guía de conceptos">
-      <!-- BLOQUE A: BIENVENIDA PARA QUIEN YA COMPRÓ (ESENCIAL / COMPLETA) -->
+    <!-- PANTALLA CENTRAL: DASHBOARD + GUÍA DE CONCEPTOS (COMPRADOR) O PORTADA + GUÍA (MUESTRA) -->
+    <section id="view-welcome" hidden aria-label="Dashboard y guía de conceptos">
+      <!-- BLOQUE A: DASHBOARD CENTRAL PARA QUIEN YA COMPRÓ (ESENCIAL / COMPLETA) -->
       <div id="welcome-buyer-block" hidden>
         <article class="card card-warm">
           <p id="buyer-welcome-badge" class="eyebrow" style="color: var(--primary);">✓ Acceso activado · Edición Completa (30 Días)</p>
-          <h1 class="serif-title">¡Bienvenido a VIDA EN ORDEN! Antes de empezar, conoce tus 6 conceptos clave</h1>
+          <h1 class="serif-title">Tu centro de control — VIDA EN ORDEN</h1>
           <p class="copy">
-            Tómate <strong>60 segundos</strong> para ubicar las herramientas que vas a usar durante tus 10 minutos diarios. Puedes volver a esta guía cuando quieras tocando <strong>«Guía»</strong> arriba.
+            Aquí tienes tu avance de hoy, tus accesos rápidos y la <strong>guía de los 6 conceptos clave</strong> para que siempre sepas qué hacer en tus 10 minutos diarios.
           </p>
-          <div class="btn-row" style="margin-top:12px;">
-            <button type="button" id="btn-buyer-start-top" class="btn btn-primary btn-full">Entendido, empezar mi Día 1 →</button>
+
+          <div class="dash-progress-box">
+            <div class="progress-head" style="margin-bottom:6px;">
+              <strong id="dash-progress-label" style="font-size:0.92rem;">0 de 30 días completados (0%)</strong>
+              <span id="dash-streak-pill" class="copy-sm">Racha: 0 días</span>
+            </div>
+            <div class="progress-track">
+              <div id="dash-progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
           </div>
-          <p class="copy-sm" style="margin-top:8px; opacity:0.88;">
-            💡 <strong>Tip:</strong> En celular, guarda esta página en tu pantalla de inicio (<em>Compartir → Agregar a inicio</em>) para entrar diario sin perder tu avance.
+
+          <div class="btn-row" style="margin-top:12px;">
+            <button type="button" id="btn-buyer-start-top" class="btn btn-primary btn-full">Empezar mi Día 1 →</button>
+          </div>
+
+          <div class="dash-shortcuts" aria-label="Accesos rápidos">
+            <button type="button" class="dash-tile js-dash-tab" data-tab="sos">
+              <span class="dash-ico">✨</span>
+              <strong>SOS / Descarga</strong>
+              <span id="dash-sos-sub">3 min + 4–2–6</span>
+            </button>
+            <button type="button" class="dash-tile js-dash-tab" data-tab="base">
+              <span class="dash-ico">⚓</span>
+              <strong>Día Base / Ancla</strong>
+              <span id="dash-base-sub">Tu estructura</span>
+            </button>
+            <button type="button" class="dash-tile js-dash-tab" data-tab="dinero">
+              <span class="dash-ico">💵</span>
+              <strong>Dinero 3–2–1</strong>
+              <span id="dash-dinero-sub">Control gastos</span>
+            </button>
+            <button type="button" class="dash-tile js-dash-tab" data-tab="avance">
+              <span class="dash-ico">🎯</span>
+              <strong>Mi Avance</strong>
+              <span id="dash-avance-sub">Día 1 vs. 30</span>
+            </button>
+          </div>
+
+          <p class="copy-sm" style="margin-top:10px; opacity:0.88;">
+            💡 <strong>Tip:</strong> En celular, guarda esta página en tu pantalla de inicio (<em>Compartir → Agregar a inicio</em>). <a href="../index.html" style="color:var(--primary); font-weight:600;">Volver al Test V.I.D.A.</a>
           </p>
         </article>
       </div>
@@ -547,6 +582,6 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=9"></script>
+  <script src="./app.js?v=10"></script>
 </body>
 </html>
