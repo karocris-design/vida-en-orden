@@ -60,6 +60,7 @@
       tier: 'demo', // 'demo' | 'esencial' | 'completa'
       lastKey: '',
       seenWelcome: false,
+      seenBuyerGuide: false,
       activeWeek: 1,
       selectedDay: 1,
       days: {}, // { "1": { done, microDone, expenseDone, tpuText, tpuDone, notes, completedAt } }
@@ -278,9 +279,13 @@
     }
     state.tier = tier;
     state.lastKey = clean;
+    state.seenWelcome = true;
     saveState();
     closeAccessModal();
     renderAll();
+    if (!state.seenBuyerGuide) {
+      setWelcomeVisible(true);
+    }
     showToast(tier === 'completa' ? '🎉 Edición Completa activada (30 días)' : '✓ Edición Esencial activada (Semana 1 + SOS)');
   }
 
@@ -325,6 +330,35 @@
 
   function renderWelcome() {
     if (!contentData) return;
+    const isBuyer = state.tier === 'esencial' || state.tier === 'completa';
+    const buyerBlock = document.getElementById('welcome-buyer-block');
+    const salesBlock = document.getElementById('welcome-sales-block');
+    const buyerBadge = document.getElementById('buyer-welcome-badge');
+    const buyerUpgradeNote = document.getElementById('buyer-upgrade-note');
+    const topGuideBtn = document.getElementById('btn-open-welcome');
+
+    if (buyerBlock) buyerBlock.hidden = !isBuyer;
+    if (salesBlock) salesBlock.hidden = isBuyer;
+    if (topGuideBtn) topGuideBtn.textContent = isBuyer ? 'Guía' : '4 Fases';
+
+    if (isBuyer) {
+      if (buyerBadge) {
+        buyerBadge.textContent = state.tier === 'completa'
+          ? '✓ Acceso activado · Edición Completa (30 Días)'
+          : '✓ Acceso activado · Edición Esencial (Semana 1 + SOS)';
+      }
+      if (buyerUpgradeNote) {
+        buyerUpgradeNote.hidden = state.tier === 'completa';
+      }
+      const startLabel = state.tier === 'completa'
+        ? 'Entendido, empezar mi Día 1 →'
+        : 'Entendido, ir a mi Semana 1 y SOS →';
+      const bTop = document.getElementById('btn-buyer-start-top');
+      const bBot = document.getElementById('btn-buyer-start-bottom');
+      if (bTop) bTop.textContent = startLabel;
+      if (bBot) bBot.textContent = startLabel;
+    }
+
     const list = document.getElementById('welcome-phases-list');
     list.innerHTML = '';
     const colors = { 1: '#4A5D4E', 2: '#C67D5B', 3: '#9B7B54', 4: '#5F6F7E' };
@@ -332,7 +366,9 @@
     contentData.weeks.forEach(w => {
       const accent = colors[w.number] || '#4A5D4E';
       const isEsencial = w.number === 1;
-      const planLabel = isEsencial ? 'Desde Esencial ($99)' : 'Completa ($199)';
+      const planLabel = state.tier === 'completa'
+        ? 'Incluida en tu acceso ✓'
+        : (isEsencial ? (state.tier === 'esencial' ? 'Incluida ✓' : 'Desde Esencial ($99)') : 'Completa ($199)');
       const gains = (w.expectedOutcome || []).slice(0, 2).join(' ');
       const card = document.createElement('div');
       card.className = 'phase-card';
@@ -340,7 +376,7 @@
       card.innerHTML = `
         <div class="phase-head">
           <span class="phase-num" style="color:${accent};">Fase ${w.number} · ${esc(w.daysRange)}</span>
-          <span class="phase-plan-tag ${isEsencial ? 'tag-esencial' : ''}">${planLabel}</span>
+          <span class="phase-plan-tag ${isEsencial || state.tier === 'completa' ? 'tag-esencial' : ''}">${planLabel}</span>
         </div>
         <h3>${esc(w.title)}</h3>
         <p class="phase-why"><strong>Para qué sirve:</strong> ${esc(w.focus)}</p>
@@ -351,14 +387,7 @@
 
     const startBtn = document.getElementById('btn-welcome-start');
     const keyBtn = document.getElementById('btn-welcome-key');
-    if (state.tier === 'completa') {
-      startBtn.textContent = 'Ir a mi recorrido de 30 días →';
-      keyBtn.hidden = true;
-    } else if (state.tier === 'esencial') {
-      startBtn.textContent = 'Ir a mi Semana 1 y Hoja SOS →';
-      keyBtn.hidden = false;
-      keyBtn.textContent = 'Subir a Edición Completa (tengo clave)';
-    } else {
+    if (startBtn && keyBtn) {
       startBtn.textContent = 'Probar el Día 1 gratis ahora →';
       keyBtn.hidden = false;
       keyBtn.textContent = 'Ya tengo mi clave de acceso';
@@ -375,18 +404,28 @@
     setWelcomeVisible(true);
   });
 
-  document.getElementById('btn-welcome-start').addEventListener('click', () => {
+  function enterAppFromWelcome() {
     state.seenWelcome = true;
+    if (state.tier !== 'demo') {
+      state.seenBuyerGuide = true;
+    }
     saveState();
     setWelcomeVisible(false);
     switchTab('dias');
-  });
+  }
+
+  document.getElementById('btn-welcome-start').addEventListener('click', enterAppFromWelcome);
+  const btnBuyerTop = document.getElementById('btn-buyer-start-top');
+  const btnBuyerBot = document.getElementById('btn-buyer-start-bottom');
+  if (btnBuyerTop) btnBuyerTop.addEventListener('click', enterAppFromWelcome);
+  if (btnBuyerBot) btnBuyerBot.addEventListener('click', enterAppFromWelcome);
 
   document.getElementById('btn-welcome-key').addEventListener('click', openAccessModal);
 
   function switchTab(tabId) {
     if (welcomeVisible) {
       state.seenWelcome = true;
+      if (state.tier !== 'demo') state.seenBuyerGuide = true;
       saveState();
       setWelcomeVisible(false);
     }
@@ -1351,7 +1390,8 @@
       allDays = [];
       data.weeks.forEach(w => w.days.forEach(d => allDays.push(d)));
       renderAll();
-      if (!state.seenWelcome) {
+      const shouldShowWelcome = state.tier === 'demo' ? !state.seenWelcome : !state.seenBuyerGuide;
+      if (shouldShowWelcome) {
         setWelcomeVisible(true);
       }
     })

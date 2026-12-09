@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <div id="inapp-safari-banner" hidden style="background:#FFF4E5; color:#663C00; border-bottom:1px solid #F0D5A8; padding:10px 14px; font-size:0.84rem; text-align:center; line-height:1.4;">
@@ -37,87 +37,164 @@
       </div>
     </header>
 
-    <!-- PANTALLA INICIAL: DOLOR + BOTONES DE COMPRA ARRIBA, CONTENIDO Y 4 FASES ABAJO -->
-    <section id="view-welcome" hidden aria-label="Antes de empezar: tus 4 fases">
-      <article id="welcome-invest-card" class="card card-warm">
-        <p class="eyebrow" style="color: var(--accent);">VIDA EN ORDEN · App de 30 Días + Cuaderno PDF</p>
-        <h1 class="serif-title">¿Terminas el día agotado sintiendo que casi no avanzaste —y sin saber en qué se fue tu quincena?</h1>
-        <p class="copy">
-          No te falta fuerza de voluntad: te falta una <strong>App simple de 10 minutos al día</strong> en tu celular (sin crear cuenta) + Cuaderno imprimible para bajar el ruido mental, ordenar tu semana y controlar tus gastos en pesos.
-        </p>
-
-        <div class="invest-strip">
-          <div class="invest-box invest-featured">
-            <strong>Edición Completa · $199 MXN (Más elegida · &lt;$7/día)</strong>
-            <p>App completa de 30 días (retos con ejemplos en pesos y Plan B, Hoja SOS, Día Base, Triple Ancla, Dinero 3-2-1 y Gráfica Día 1 vs. 30) + Cuaderno PDF + Bono Diario 30 hojas.</p>
-            <button type="button" class="btn btn-accent btn-sm btn-full js-buy-completa" style="margin-top:8px;">Obtener Completa ($199 MXN) →</button>
+    <!-- PANTALLA INICIAL: MODO COMPRADOR (BIENVENIDA + CONCEPTOS) O MODO MUESTRA (VENTA) -->
+    <section id="view-welcome" hidden aria-label="Bienvenida y guía de conceptos">
+      <!-- BLOQUE A: BIENVENIDA PARA QUIEN YA COMPRÓ (ESENCIAL / COMPLETA) -->
+      <div id="welcome-buyer-block" hidden>
+        <article class="card card-warm">
+          <p id="buyer-welcome-badge" class="eyebrow" style="color: var(--primary);">✓ Acceso activado · Edición Completa (30 Días)</p>
+          <h1 class="serif-title">¡Bienvenido a VIDA EN ORDEN! Antes de empezar, conoce tus 6 conceptos clave</h1>
+          <p class="copy">
+            Tómate <strong>60 segundos</strong> para ubicar las herramientas que vas a usar durante tus 10 minutos diarios. Puedes volver a esta guía cuando quieras tocando <strong>«Guía»</strong> arriba.
+          </p>
+          <div class="btn-row" style="margin-top:12px;">
+            <button type="button" id="btn-buyer-start-top" class="btn btn-primary btn-full">Entendido, empezar mi Día 1 →</button>
           </div>
-          <div class="invest-box">
-            <strong>Edición Esencial · $99 MXN</strong>
-            <p>App de Arranque: Fase 1 (Días 1–7) + Botón SOS 4-2-6 + Descarga Mental + Cuaderno PDF incluido (Digital e Impresión).</p>
-            <button type="button" class="btn btn-secondary btn-sm btn-full js-buy-esencial" style="margin-top:8px;">Obtener Esencial ($99 MXN)</button>
-          </div>
-        </div>
+          <p class="copy-sm" style="margin-top:8px; opacity:0.88;">
+            💡 <strong>Tip:</strong> En celular, guarda esta página en tu pantalla de inicio (<em>Compartir → Agregar a inicio</em>) para entrar diario sin perder tu avance.
+          </p>
+        </article>
 
-        <div class="btn-row">
-          <button type="button" id="btn-welcome-start" class="btn btn-primary btn-full">Probar el Día 1 gratis ahora →</button>
-          <button type="button" id="btn-welcome-key" class="btn btn-secondary btn-full">Ya tengo mi clave de acceso</button>
-        </div>
+        <article class="card card-sage">
+          <p class="eyebrow">Glosario práctico · En 1 minuto</p>
+          <h2 class="section-title">Los 6 conceptos de lo que compraste</h2>
+          <p class="copy-sm">Todo el sistema gira alrededor de estas 6 ideas simples (sin teoría de relleno):</p>
 
-        <p class="copy-sm" style="margin-top:10px; opacity:0.9; text-align:center;">
-          ✓ Pruebas Día 1, Descarga Mental y Dinero 3-2-1 gratis · ✓ Pago único seguro en Hotmart · ✓ Garantía 7 días · ✓ Sin suscripciones
-        </p>
-      </article>
-
-      <article class="card card-sage">
-        <p class="eyebrow">Qué incluye por dentro · Sin relleno</p>
-        <h2 class="section-title">Mira el sistema real antes de decidir</h2>
-
-        <div class="pdf-preview-box" aria-label="Vista previa real de los cuadernos PDF incluidos">
-          <div class="pdf-preview-head">
-            <strong>Así se ven tus Cuadernos PDF</strong>
-            <span>Toca para acercar · Digital + Impresión</span>
-          </div>
-          <div class="pdf-preview-grid">
-            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-01-portada.jpg" data-caption="Cuaderno de Trabajo Principal (65 págs. · Digital e Impresión)">
-              <img src="../assets/pdf-preview/preview-01-portada.jpg" alt="Portada del Cuaderno de Trabajo VIDA EN ORDEN" loading="lazy" />
-              <span>Cuaderno Principal</span>
-            </button>
-            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-02-dia1-planb.jpg" data-caption="Ejemplo real en pesos MXN + Plan B de 60 segundos">
-              <img src="../assets/pdf-preview/preview-02-dia1-planb.jpg" alt="Página de Día 1 con ejemplo real en pesos y Plan B" loading="lazy" />
-              <span>Ejemplos + Plan B</span>
-            </button>
-            <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-03-diario-bono.jpg" data-caption="Bono Cuaderno Diario Imprimible (30 hojas con Regla 3-2-1)">
-              <img src="../assets/pdf-preview/preview-03-diario-bono.jpg" alt="Hoja del Bono Cuaderno Diario Imprimible de 30 Días" loading="lazy" />
-              <span>Bono Diario (30 hojas)</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="value-grid">
-          <div class="value-item">
-            <span class="value-ico">🧠</span>
-            <div>
-              <strong>Calma mental práctica</strong>
-              <span>Sacas pendientes de la cabeza con la Descarga Mental de 3 min y tienes un botón de rescate (Hoja SOS con temporizador 4-2-6) para días pesados.</span>
+          <div class="concepts-grid">
+            <div class="concept-card">
+              <span class="concept-tag">1 · El método</span>
+              <strong>Método V.I.D.A.</strong>
+              <p><strong>V</strong>ida (ver dónde estás hoy), <strong>I</strong>ntención (elegir qué importa), <strong>D</strong>irección (ordenar tiempo y dinero) y <strong>A</strong>cción (10 min al día sin perfección).</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-tag">2 · Mente</span>
+              <strong>Descarga Mental (3 min)</strong>
+              <p>Vaciar todo lo que traes dando vueltas en la cabeza a la app o a una hoja, sin ordenarlo bonito, y elegir solo <strong>1 o 2 cosas</strong> que sí importan hoy.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-tag">3 · Enfoque</span>
+              <strong>TPU (Tu Prioridad Única)</strong>
+              <p>La <strong>única tarea clave</strong> del día. Si hoy solo logras tu TPU, el día ya valió la pena aunque haya imprevistos.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-tag">4 · Estructura</span>
+              <strong>Día Base y Triple Ancla</strong>
+              <p>Tu <strong>Día Base</strong> son 3 momentos fijos (arranque, prioridad y cierre). Tu <strong>Triple Ancla</strong> son 3 micro-acciones mínimas (Mente, Día y Dinero) que sostienen tu semana.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-tag">5 · Dinero</span>
+              <strong>Regla 3–2–1 del Dinero</strong>
+              <p>Anotar gastos en 10 segundos y clasificarlos sin culpa: <strong>Necesario (3)</strong>, <strong>Útil (2)</strong> o <strong>Impulso (1)</strong> para detectar fugas reales en pesos.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-tag">6 · Rescate</span>
+              <strong>Hoja SOS + Plan B (60 seg)</strong>
+              <p>Si llegas fundido o tuviste un día caótico, usas el botón <strong>SOS</strong> (respiración 4–2–6) o el <strong>Plan B de 60 segundos</strong> de cada día para no abandonar ni reiniciar de cero.</p>
             </div>
           </div>
-          <div class="value-item">
-            <span class="value-ico">🧭</span>
-            <div>
-              <strong>Orden real en solo 10 minutos al día</strong>
-              <span>Un Día Base, una Triple Ancla y un Plan B de 2 minutos pensados para semanas con trabajo, familia y cansancio.</span>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow">Mapa rápido de tu App</p>
+          <h2 class="section-title">Para qué sirve cada pestaña de abajo</h2>
+          <div class="tab-guide-list">
+            <div class="tab-guide-item"><strong>📖 30 Días:</strong><span>Tu reto diario de 10 min (con ejemplo real en pesos y Plan B).</span></div>
+            <div class="tab-guide-item"><strong>✨ SOS:</strong><span>Descarga Mental de 3 min + respiración guiada 4–2–6 para días pesados.</span></div>
+            <div class="tab-guide-item"><strong>⚓ Base:</strong><span>Aquí guardas tu Día Base y marcas tu Triple Ancla diaria.</span></div>
+            <div class="tab-guide-item"><strong>💵 Dinero:</strong><span>Registro rápido de gastos con la Regla 3–2–1 y porcentaje de impulsos.</span></div>
+            <div class="tab-guide-item"><strong>🎯 Avance:</strong><span>Tu comparativa Día 1 vs. Día 30 y respaldo de seguridad de tu progreso.</span></div>
+          </div>
+          <div id="buyer-upgrade-note" class="copy-sm" hidden style="margin-top:12px; padding:10px 12px; background:var(--bg-muted); border-radius:var(--radius-sm);">
+            Tu <strong>Edición Esencial ($99)</strong> incluye Semana 1 (Días 1–7) + Hoja SOS + Descarga Mental + tus Cuadernos PDF. Cuando quieras subir a los 30 días completos, toca <strong>«Esencial»</strong> arriba.
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" id="btn-buyer-start-bottom" class="btn btn-primary btn-full">Empezar ahora con mi Día 1 →</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- BLOQUE B: PORTADA DE VENTA + PRUEBA GRATIS (MODO MUESTRA) -->
+      <div id="welcome-sales-block">
+        <article id="welcome-invest-card" class="card card-warm">
+          <p class="eyebrow" style="color: var(--accent);">VIDA EN ORDEN · App de 30 Días + Cuaderno PDF</p>
+          <h1 class="serif-title">¿Terminas el día agotado sintiendo que casi no avanzaste —y sin saber en qué se fue tu quincena?</h1>
+          <p class="copy">
+            No te falta fuerza de voluntad: te falta una <strong>App simple de 10 minutos al día</strong> en tu celular (sin crear cuenta) + Cuaderno imprimible para bajar el ruido mental, ordenar tu semana y controlar tus gastos en pesos.
+          </p>
+
+          <div class="invest-strip">
+            <div class="invest-box invest-featured">
+              <strong>Edición Completa · $199 MXN (Más elegida · &lt;$7/día)</strong>
+              <p>App completa de 30 días (retos con ejemplos en pesos y Plan B, Hoja SOS, Día Base, Triple Ancla, Dinero 3-2-1 y Gráfica Día 1 vs. 30) + Cuaderno PDF + Bono Diario 30 hojas.</p>
+              <button type="button" class="btn btn-accent btn-sm btn-full js-buy-completa" style="margin-top:8px;">Obtener Completa ($199 MXN) →</button>
+            </div>
+            <div class="invest-box">
+              <strong>Edición Esencial · $99 MXN</strong>
+              <p>App de Arranque: Fase 1 (Días 1–7) + Botón SOS 4-2-6 + Descarga Mental + Cuaderno PDF incluido (Digital e Impresión).</p>
+              <button type="button" class="btn btn-secondary btn-sm btn-full js-buy-esencial" style="margin-top:8px;">Obtener Esencial ($99 MXN)</button>
             </div>
           </div>
-          <div class="value-item">
-            <span class="value-ico">💵</span>
-            <div>
-              <strong>Tranquilidad con tu quincena</strong>
-              <span>Registras tus gastos en 30 segundos con la Regla 3-2-1 y detectas fugas hormiga reales en pesos.</span>
+
+          <div class="btn-row">
+            <button type="button" id="btn-welcome-start" class="btn btn-primary btn-full">Probar el Día 1 gratis ahora →</button>
+            <button type="button" id="btn-welcome-key" class="btn btn-secondary btn-full">Ya tengo mi clave de acceso</button>
+          </div>
+
+          <p class="copy-sm" style="margin-top:10px; opacity:0.9; text-align:center;">
+            ✓ Pruebas Día 1, Descarga Mental y Dinero 3-2-1 gratis · ✓ Pago único seguro en Hotmart · ✓ Garantía 7 días · ✓ Sin suscripciones
+          </p>
+        </article>
+
+        <article class="card card-sage">
+          <p class="eyebrow">Qué incluye por dentro · Sin relleno</p>
+          <h2 class="section-title">Mira el sistema real antes de decidir</h2>
+
+          <div class="pdf-preview-box" aria-label="Vista previa real de los cuadernos PDF incluidos">
+            <div class="pdf-preview-head">
+              <strong>Así se ven tus Cuadernos PDF</strong>
+              <span>Toca para acercar · Digital + Impresión</span>
+            </div>
+            <div class="pdf-preview-grid">
+              <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-01-portada.jpg" data-caption="Cuaderno de Trabajo Principal (65 págs. · Digital e Impresión)">
+                <img src="../assets/pdf-preview/preview-01-portada.jpg" alt="Portada del Cuaderno de Trabajo VIDA EN ORDEN" loading="lazy" />
+                <span>Cuaderno Principal</span>
+              </button>
+              <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-02-dia1-planb.jpg" data-caption="Ejemplo real en pesos MXN + Plan B de 60 segundos">
+                <img src="../assets/pdf-preview/preview-02-dia1-planb.jpg" alt="Página de Día 1 con ejemplo real en pesos y Plan B" loading="lazy" />
+                <span>Ejemplos + Plan B</span>
+              </button>
+              <button type="button" class="pdf-thumb" data-src="../assets/pdf-preview/preview-03-diario-bono.jpg" data-caption="Bono Cuaderno Diario Imprimible (30 hojas con Regla 3-2-1)">
+                <img src="../assets/pdf-preview/preview-03-diario-bono.jpg" alt="Hoja del Bono Cuaderno Diario Imprimible de 30 Días" loading="lazy" />
+                <span>Bono Diario (30 hojas)</span>
+              </button>
             </div>
           </div>
-        </div>
-      </article>
+
+          <div class="value-grid">
+            <div class="value-item">
+              <span class="value-ico">🧠</span>
+              <div>
+                <strong>Calma mental práctica</strong>
+                <span>Sacas pendientes de la cabeza con la Descarga Mental de 3 min y tienes un botón de rescate (Hoja SOS con temporizador 4-2-6) para días pesados.</span>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-ico">🧭</span>
+              <div>
+                <strong>Orden real en solo 10 minutos al día</strong>
+                <span>Un Día Base, una Triple Ancla y un Plan B de 2 minutos pensados para semanas con trabajo, familia y cansancio.</span>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-ico">💵</span>
+              <div>
+                <strong>Tranquilidad con tu quincena</strong>
+                <span>Registras tus gastos en 30 segundos con la Regla 3-2-1 y detectas fugas hormiga reales en pesos.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
 
       <article class="card">
         <p class="eyebrow">Qué logras en cada una de las 4 fases</p>
@@ -482,6 +559,6 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=7"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

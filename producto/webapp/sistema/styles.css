@@ -179,6 +179,75 @@ body {
   color: var(--text-secondary);
 }
 
+.concepts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (min-width: 580px) {
+  .concepts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.concept-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.concept-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.concept-card > strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.concept-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.tab-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tab-guide-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.tab-guide-item strong {
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
 .phases-stack {
   display: flex;
   flex-direction: column;
