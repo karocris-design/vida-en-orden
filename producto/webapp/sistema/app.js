@@ -238,9 +238,10 @@
         <p>${esc(desc)}</p>
         <div class="btn-row" style="justify-content: center;">
           <button type="button" class="btn btn-accent ${buyClass}">${buyLabel}</button>
-          <button type="button" class="btn btn-primary js-open-modal">Ya tengo clave</button>
-          <button type="button" class="btn btn-secondary js-open-welcome">Ver 4 Fases</button>
+          <button type="button" class="btn btn-primary js-open-modal">Ya compré (tengo clave)</button>
+          <button type="button" class="btn btn-secondary js-open-welcome">Ver guía y conceptos</button>
         </div>
+        <p class="copy-sm" style="margin-top:10px; opacity:0.85;">Al comprar en Hotmart recibes tu enlace directo (se abre solo) + clave de respaldo.</p>
       </div>
     `;
   }
@@ -339,7 +340,7 @@
 
     if (buyerBlock) buyerBlock.hidden = !isBuyer;
     if (salesBlock) salesBlock.hidden = isBuyer;
-    if (topGuideBtn) topGuideBtn.textContent = isBuyer ? 'Guía' : '4 Fases';
+    if (topGuideBtn) topGuideBtn.textContent = 'Guía';
 
     if (isBuyer) {
       if (buyerBadge) {
@@ -357,6 +358,10 @@
       const bBot = document.getElementById('btn-buyer-start-bottom');
       if (bTop) bTop.textContent = startLabel;
       if (bBot) bBot.textContent = startLabel;
+    } else {
+      if (buyerUpgradeNote) buyerUpgradeNote.hidden = true;
+      const bBot = document.getElementById('btn-buyer-start-bottom');
+      if (bBot) bBot.textContent = 'Entendido, probar el Día 1 gratis →';
     }
 
     const list = document.getElementById('welcome-phases-list');
@@ -390,7 +395,7 @@
     if (startBtn && keyBtn) {
       startBtn.textContent = 'Probar el Día 1 gratis ahora →';
       keyBtn.hidden = false;
-      keyBtn.textContent = 'Ya tengo mi clave de acceso';
+      keyBtn.textContent = 'Ya compré (tengo clave de Hotmart)';
     }
   }
 
@@ -464,12 +469,12 @@
       planH.textContent = 'Edición Esencial ($99) ✓';
       planD.textContent = 'Incluye Fase 1 (Días 1–7), Descarga Mental y Hoja SOS interactiva. Puedes subir a Edición Completa ($199) cuando gustes ingresando tu nueva clave.';
     } else {
-      badge.textContent = 'Muestra · Clave';
+      badge.textContent = 'Desbloquear';
       banner.hidden = welcomeVisible;
-      bTitle.textContent = 'Modo muestra gratis (Día 1)';
-      bBody.textContent = 'Prueba gratis el Día 1 completo, la Descarga Mental de 3 min y 1 registro en Dinero 3–2–1. Si ya adquiriste tu edición, activa tu clave.';
+      bTitle.textContent = 'Estás en la prueba gratis (Día 1)';
+      bBody.textContent = 'Puedes usar gratis el Día 1, la Descarga Mental (3 min) y 1 gasto en Dinero 3–2–1. Los demás días se desbloquean al instante al adquirir tu edición en Hotmart.';
       planH.textContent = 'Modo Muestra (Día 1 gratis)';
-      planD.textContent = 'Estás explorando el Día 1, Descarga Mental y 1 gasto de ejemplo en Dinero 3–2–1. Activa tu clave Esencial ($99) o Completa ($199) cuando gustes.';
+      planD.textContent = 'Estás explorando el Día 1, Descarga Mental y 1 gasto de ejemplo en Dinero 3–2–1. Al comprar en Hotmart recibes tu enlace directo (se abre solo) + tu clave de respaldo.';
     }
 
     const copyAccessBtn = document.getElementById('btn-copy-access-link');

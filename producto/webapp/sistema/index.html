@@ -30,14 +30,14 @@
         <span class="brand-sub">Sistema de 30 Días · 10 min/día</span>
       </a>
       <div class="topbar-right">
-        <button type="button" id="btn-open-welcome" class="map-chip">4 Fases</button>
+        <button type="button" id="btn-open-welcome" class="map-chip">Guía</button>
         <button type="button" id="btn-open-access" class="tier-badge">
-          Muestra · Clave
+          Desbloquear
         </button>
       </div>
     </header>
 
-    <!-- PANTALLA INICIAL: MODO COMPRADOR (BIENVENIDA + CONCEPTOS) O MODO MUESTRA (VENTA) -->
+    <!-- PANTALLA INICIAL: MODO COMPRADOR (BIENVENIDA) O MODO MUESTRA (VENTA) + CONCEPTOS CLAVE -->
     <section id="view-welcome" hidden aria-label="Bienvenida y guía de conceptos">
       <!-- BLOQUE A: BIENVENIDA PARA QUIEN YA COMPRÓ (ESENCIAL / COMPLETA) -->
       <div id="welcome-buyer-block" hidden>
@@ -53,63 +53,6 @@
           <p class="copy-sm" style="margin-top:8px; opacity:0.88;">
             💡 <strong>Tip:</strong> En celular, guarda esta página en tu pantalla de inicio (<em>Compartir → Agregar a inicio</em>) para entrar diario sin perder tu avance.
           </p>
-        </article>
-
-        <article class="card card-sage">
-          <p class="eyebrow">Glosario práctico · En 1 minuto</p>
-          <h2 class="section-title">Los 6 conceptos de lo que compraste</h2>
-          <p class="copy-sm">Todo el sistema gira alrededor de estas 6 ideas simples (sin teoría de relleno):</p>
-
-          <div class="concepts-grid">
-            <div class="concept-card">
-              <span class="concept-tag">1 · El método</span>
-              <strong>Método V.I.D.A.</strong>
-              <p><strong>V</strong>ida (ver dónde estás hoy), <strong>I</strong>ntención (elegir qué importa), <strong>D</strong>irección (ordenar tiempo y dinero) y <strong>A</strong>cción (10 min al día sin perfección).</p>
-            </div>
-            <div class="concept-card">
-              <span class="concept-tag">2 · Mente</span>
-              <strong>Descarga Mental (3 min)</strong>
-              <p>Vaciar todo lo que traes dando vueltas en la cabeza a la app o a una hoja, sin ordenarlo bonito, y elegir solo <strong>1 o 2 cosas</strong> que sí importan hoy.</p>
-            </div>
-            <div class="concept-card">
-              <span class="concept-tag">3 · Enfoque</span>
-              <strong>TPU (Tu Prioridad Única)</strong>
-              <p>La <strong>única tarea clave</strong> del día. Si hoy solo logras tu TPU, el día ya valió la pena aunque haya imprevistos.</p>
-            </div>
-            <div class="concept-card">
-              <span class="concept-tag">4 · Estructura</span>
-              <strong>Día Base y Triple Ancla</strong>
-              <p>Tu <strong>Día Base</strong> son 3 momentos fijos (arranque, prioridad y cierre). Tu <strong>Triple Ancla</strong> son 3 micro-acciones mínimas (Mente, Día y Dinero) que sostienen tu semana.</p>
-            </div>
-            <div class="concept-card">
-              <span class="concept-tag">5 · Dinero</span>
-              <strong>Regla 3–2–1 del Dinero</strong>
-              <p>Anotar gastos en 10 segundos y clasificarlos sin culpa: <strong>Necesario (3)</strong>, <strong>Útil (2)</strong> o <strong>Impulso (1)</strong> para detectar fugas reales en pesos.</p>
-            </div>
-            <div class="concept-card">
-              <span class="concept-tag">6 · Rescate</span>
-              <strong>Hoja SOS + Plan B (60 seg)</strong>
-              <p>Si llegas fundido o tuviste un día caótico, usas el botón <strong>SOS</strong> (respiración 4–2–6) o el <strong>Plan B de 60 segundos</strong> de cada día para no abandonar ni reiniciar de cero.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <p class="eyebrow">Mapa rápido de tu App</p>
-          <h2 class="section-title">Para qué sirve cada pestaña de abajo</h2>
-          <div class="tab-guide-list">
-            <div class="tab-guide-item"><strong>📖 30 Días:</strong><span>Tu reto diario de 10 min (con ejemplo real en pesos y Plan B).</span></div>
-            <div class="tab-guide-item"><strong>✨ SOS:</strong><span>Descarga Mental de 3 min + respiración guiada 4–2–6 para días pesados.</span></div>
-            <div class="tab-guide-item"><strong>⚓ Base:</strong><span>Aquí guardas tu Día Base y marcas tu Triple Ancla diaria.</span></div>
-            <div class="tab-guide-item"><strong>💵 Dinero:</strong><span>Registro rápido de gastos con la Regla 3–2–1 y porcentaje de impulsos.</span></div>
-            <div class="tab-guide-item"><strong>🎯 Avance:</strong><span>Tu comparativa Día 1 vs. Día 30 y respaldo de seguridad de tu progreso.</span></div>
-          </div>
-          <div id="buyer-upgrade-note" class="copy-sm" hidden style="margin-top:12px; padding:10px 12px; background:var(--bg-muted); border-radius:var(--radius-sm);">
-            Tu <strong>Edición Esencial ($99)</strong> incluye Semana 1 (Días 1–7) + Hoja SOS + Descarga Mental + tus Cuadernos PDF. Cuando quieras subir a los 30 días completos, toca <strong>«Esencial»</strong> arriba.
-          </div>
-          <div class="btn-row" style="margin-top:14px;">
-            <button type="button" id="btn-buyer-start-bottom" class="btn btn-primary btn-full">Empezar ahora con mi Día 1 →</button>
-          </div>
         </article>
       </div>
 
@@ -137,7 +80,7 @@
 
           <div class="btn-row">
             <button type="button" id="btn-welcome-start" class="btn btn-primary btn-full">Probar el Día 1 gratis ahora →</button>
-            <button type="button" id="btn-welcome-key" class="btn btn-secondary btn-full">Ya tengo mi clave de acceso</button>
+            <button type="button" id="btn-welcome-key" class="btn btn-secondary btn-full">Ya compré (tengo clave de Hotmart)</button>
           </div>
 
           <p class="copy-sm" style="margin-top:10px; opacity:0.9; text-align:center;">
@@ -169,32 +112,66 @@
               </button>
             </div>
           </div>
-
-          <div class="value-grid">
-            <div class="value-item">
-              <span class="value-ico">🧠</span>
-              <div>
-                <strong>Calma mental práctica</strong>
-                <span>Sacas pendientes de la cabeza con la Descarga Mental de 3 min y tienes un botón de rescate (Hoja SOS con temporizador 4-2-6) para días pesados.</span>
-              </div>
-            </div>
-            <div class="value-item">
-              <span class="value-ico">🧭</span>
-              <div>
-                <strong>Orden real en solo 10 minutos al día</strong>
-                <span>Un Día Base, una Triple Ancla y un Plan B de 2 minutos pensados para semanas con trabajo, familia y cansancio.</span>
-              </div>
-            </div>
-            <div class="value-item">
-              <span class="value-ico">💵</span>
-              <div>
-                <strong>Tranquilidad con tu quincena</strong>
-                <span>Registras tus gastos en 30 segundos con la Regla 3-2-1 y detectas fugas hormiga reales en pesos.</span>
-              </div>
-            </div>
-          </div>
         </article>
       </div>
+
+      <!-- BLOQUE COMPARTIDO: LOS 6 CONCEPTOS CLAVE + MAPA DE PESTAÑAS (VISIBLE PARA MUESTRA Y COMPRADORES) -->
+      <article class="card card-sage">
+        <p class="eyebrow">Glosario práctico · En 1 minuto</p>
+        <h2 class="section-title">Los 6 conceptos clave del sistema</h2>
+        <p class="copy-sm">Antes de empezar tu Día 1, ubica estas 6 ideas simples que vas a usar todos los días:</p>
+
+        <div class="concepts-grid">
+          <div class="concept-card">
+            <span class="concept-tag">1 · El método</span>
+            <strong>Método V.I.D.A.</strong>
+            <p><strong>V</strong>ida (ver dónde estás hoy), <strong>I</strong>ntención (elegir qué importa), <strong>D</strong>irección (ordenar tiempo y dinero) y <strong>A</strong>cción (10 min al día sin perfección).</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag">2 · Mente</span>
+            <strong>Descarga Mental (3 min)</strong>
+            <p>Vaciar todo lo que traes dando vueltas en la cabeza a la app o a una hoja, sin ordenarlo bonito, y elegir solo <strong>1 o 2 cosas</strong> que sí importan hoy.</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag">3 · Enfoque</span>
+            <strong>TPU (Tu Prioridad Única)</strong>
+            <p>La <strong>única tarea clave</strong> del día. Si hoy solo logras tu TPU, el día ya valió la pena aunque haya imprevistos.</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag">4 · Estructura</span>
+            <strong>Día Base y Triple Ancla</strong>
+            <p>Tu <strong>Día Base</strong> son 3 momentos fijos (arranque, prioridad y cierre). Tu <strong>Triple Ancla</strong> son 3 micro-acciones mínimas (Mente, Día y Dinero) que sostienen tu semana.</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag">5 · Dinero</span>
+            <strong>Regla 3–2–1 del Dinero</strong>
+            <p>Anotar gastos en 10 segundos y clasificarlos sin culpa: <strong>Necesario (3)</strong>, <strong>Útil (2)</strong> o <strong>Impulso (1)</strong> para detectar fugas reales en pesos.</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag">6 · Rescate</span>
+            <strong>Hoja SOS + Plan B (60 seg)</strong>
+            <p>Si llegas fundido o tuviste un día caótico, usas el botón <strong>SOS</strong> (respiración 4–2–6) o el <strong>Plan B de 60 segundos</strong> de cada día para no abandonar ni reiniciar de cero.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">Mapa rápido de tu App</p>
+        <h2 class="section-title">Para qué sirve cada pestaña de abajo</h2>
+        <div class="tab-guide-list">
+          <div class="tab-guide-item"><strong>📖 30 Días:</strong><span>Tu reto diario de 10 min (con ejemplo real en pesos y Plan B).</span></div>
+          <div class="tab-guide-item"><strong>✨ SOS:</strong><span>Descarga Mental de 3 min + respiración guiada 4–2–6 para días pesados.</span></div>
+          <div class="tab-guide-item"><strong>⚓ Base:</strong><span>Aquí guardas tu Día Base y marcas tu Triple Ancla diaria.</span></div>
+          <div class="tab-guide-item"><strong>💵 Dinero:</strong><span>Registro rápido de gastos con la Regla 3–2–1 y porcentaje de impulsos.</span></div>
+          <div class="tab-guide-item"><strong>🎯 Avance:</strong><span>Tu comparativa Día 1 vs. Día 30 y respaldo de seguridad de tu progreso.</span></div>
+        </div>
+        <div id="buyer-upgrade-note" class="copy-sm" hidden style="margin-top:12px; padding:10px 12px; background:var(--bg-muted); border-radius:var(--radius-sm);">
+          Tu <strong>Edición Esencial ($99)</strong> incluye Semana 1 (Días 1–7) + Hoja SOS + Descarga Mental + tus Cuadernos PDF. Cuando quieras subir a los 30 días completos, toca <strong>«Esencial»</strong> arriba.
+        </div>
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" id="btn-buyer-start-bottom" class="btn btn-primary btn-full">Entendido, empezar con mi Día 1 →</button>
+        </div>
+      </article>
 
       <article class="card">
         <p class="eyebrow">Qué logras en cada una de las 4 fases</p>
@@ -208,11 +185,12 @@
     </section>
 
     <div id="access-banner" class="demo-banner" hidden>
-      <strong id="access-banner-title">Modo muestra gratis (Día 1)</strong>
-      <p id="access-banner-body">Prueba el Día 1 completo sin costo. Si ya adquiriste tu edición Esencial ($99) o Completa ($199), ingresa tu clave para desbloquear tu plan.</p>
+      <strong id="access-banner-title">Estás en la prueba gratis (Día 1)</strong>
+      <p id="access-banner-body">Puedes usar gratis el Día 1, la Descarga Mental (3 min) y 1 gasto en Dinero 3–2–1. Los demás días se desbloquean al instante al adquirir tu edición en Hotmart.</p>
       <div class="btn-row">
-        <button type="button" id="btn-banner-unlock" class="btn btn-primary btn-sm">Ingresar clave de acceso</button>
-        <button type="button" id="btn-banner-phases" class="btn btn-secondary btn-sm">Ver qué incluye cada fase</button>
+        <button type="button" class="btn btn-accent btn-sm js-buy-completa">Desbloquear 30 días ($199) →</button>
+        <button type="button" id="btn-banner-unlock" class="btn btn-primary btn-sm">Ya compré (ingresar clave)</button>
+        <button type="button" id="btn-banner-phases" class="btn btn-secondary btn-sm">Ver guía y conceptos</button>
       </div>
     </div>
 
@@ -527,25 +505,35 @@
     </button>
   </nav>
 
-  <!-- MODAL DE CLAVE DE ACCESO -->
+  <!-- MODAL DE DESBLOQUEO / CLAVE DE HOTMART -->
   <div id="access-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
-      <p class="eyebrow">Acceso sin crear cuenta</p>
-      <h2 id="modal-title" class="section-title">Activa tu App VIDA EN ORDEN</h2>
-      <p class="copy">Escribe la clave que recibiste al adquirir tu acceso:</p>
+      <p class="eyebrow">Desbloqueo sin crear cuenta</p>
+      <h2 id="modal-title" class="section-title">¿Cómo se desbloquean los 30 días?</h2>
+
+      <div style="background:var(--bg-primary); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; margin-bottom:14px;">
+        <strong style="display:block; font-size:0.93rem; margin-bottom:4px;">1. Si todavía no lo has comprado:</strong>
+        <p class="copy-sm" style="margin:0 0 10px;">
+          Al hacer tu pago único en Hotmart recibes tu <strong>enlace directo</strong> (se desbloquea solo) + tus <strong>Cuadernos PDF</strong> y tu clave de respaldo.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-accent btn-sm btn-full js-buy-completa">Obtener Completa ($199 MXN) →</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-full js-buy-esencial">Obtener Esencial ($99 MXN)</button>
+        </div>
+      </div>
+
+      <p class="copy-sm" style="margin:0 0 8px;"><strong>2. Si ya compraste en Hotmart</strong> (escribe la clave que viene en tu correo o área de bienvenida):</p>
       <div class="field">
-        <label for="access-key-input">Clave de acceso</label>
-        <input id="access-key-input" type="text" class="input" autocomplete="off" placeholder="Escribe tu clave de acceso aquí" />
+        <label for="access-key-input">Tu clave de Hotmart</label>
+        <input id="access-key-input" type="text" class="input" autocomplete="off" placeholder="Ej. VOC-0000-MX o VOE-0000-MX" />
       </div>
       <p id="access-key-error" class="copy-sm" style="color: #A63D2F; margin-bottom: 12px;" hidden></p>
       <div class="btn-row">
-        <button type="button" id="btn-submit-key" class="btn btn-primary btn-full">Activar acceso</button>
+        <button type="button" id="btn-submit-key" class="btn btn-primary btn-full">Activar mi clave</button>
         <button type="button" id="btn-close-modal" class="btn btn-ghost btn-full">Seguir probando Día 1 gratis</button>
       </div>
-      <p class="copy-sm" style="margin-top: 12px;">
-        <strong>Edición Esencial ($99 · Garantía 7 días):</strong> App de Arranque (Semana 1 + Hoja SOS + Descarga Mental) + Cuaderno PDF incluido.<br />
-        <strong>Edición Completa ($199 · Garantía 7 días):</strong> App completa de 30 días + Día Base + Triple Ancla + Dinero 3-2-1 + Comparativa Día 1 vs. 30 + Cuaderno PDF + Bono 30 hojas imprimibles.<br />
-        ¿Problemas con tu acceso? Escribe a <strong>contacto.vidaenorden@gmail.com</strong> (&lt;24 h).
+      <p class="copy-sm" style="margin-top: 12px; opacity:0.88;">
+        ¿Compraste y no encuentras tu clave? Escribe a <strong>contacto.vidaenorden@gmail.com</strong> (te respondemos en &lt;24 h).
       </p>
     </div>
   </div>
@@ -559,6 +547,6 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=8"></script>
+  <script src="./app.js?v=9"></script>
 </body>
 </html>
