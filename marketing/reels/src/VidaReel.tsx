@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Audio,
   Img,
   Sequence,
   interpolate,
@@ -28,6 +29,8 @@ export type VidaReelProps = {
   quote: string;
   ctaHeadline: string;
   ctaSub: string;
+  audioFile?: string;
+  hasAudio?: boolean;
   brandName: string;
   brandSlogan: string;
   brandHandle: string;
@@ -446,9 +449,14 @@ export const VidaReel: React.FC<VidaReelProps> = (props) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const progressPct = Math.min(100, (frame / durationInFrames) * 100);
+  const ctaDuration = Math.max(165, durationInFrames - 495);
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
+      {props.hasAudio && props.audioFile ? (
+        <Audio src={staticFile(props.audioFile)} volume={1} />
+      ) : null}
+
       <Sequence from={0} durationInFrames={84}>
         <HookScene
           pilar={props.pilar}
@@ -468,7 +476,7 @@ export const VidaReel: React.FC<VidaReelProps> = (props) => {
         />
       </Sequence>
 
-      <Sequence from={495} durationInFrames={165}>
+      <Sequence from={495} durationInFrames={ctaDuration}>
         <CtaScene
           accent={props.accent}
           quote={props.quote}

@@ -11,7 +11,10 @@ dist/
 __pycache__/
 *.pyc
 
-# Videos renderizados localmente con Remotion (nunca subir MP4 pesados al repo)
+# Videos y audios generados localmente con Remotion / Gemini TTS (nunca subir MP4/WAV ni claves al repo público)
 marketing/reels/out/
+marketing/reels/public/audio/*.wav
 marketing/reels/node_modules/
+marketing/reels/.env
+marketing/reels/.gemini_voice_id
 

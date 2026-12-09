@@ -2,12 +2,21 @@ import React from "react";
 import { Composition } from "remotion";
 import { VidaReel, type VidaReelProps } from "./VidaReel";
 import data from "./reels.json";
+import rawTimings from "./voice-timings.json";
+
+const voiceTimings = rawTimings as Record<string, number>;
 
 export const RemotionRoot: React.FC = () => {
   const { brand, reels } = data;
   return (
     <>
       {reels.map((r) => {
+        const audioDur = voiceTimings[r.id];
+        const hasAudio = typeof audioDur === "number" && audioDur > 0 && Boolean(r.audioFile);
+        const durationInFrames = hasAudio
+          ? Math.max(660, Math.ceil((audioDur + 0.5) * 30))
+          : 660;
+
         const defaultProps: VidaReelProps = {
           id: r.id,
           pilar: r.pilar,
@@ -21,6 +30,8 @@ export const RemotionRoot: React.FC = () => {
           quote: r.quote,
           ctaHeadline: r.ctaHeadline,
           ctaSub: r.ctaSub,
+          audioFile: r.audioFile,
+          hasAudio,
           brandName: brand.name,
           brandSlogan: brand.slogan,
           brandHandle: brand.handle,
@@ -31,7 +42,7 @@ export const RemotionRoot: React.FC = () => {
             key={r.id}
             id={r.id}
             component={VidaReel}
-            durationInFrames={660}
+            durationInFrames={durationInFrames}
             fps={30}
             width={1080}
             height={1920}
