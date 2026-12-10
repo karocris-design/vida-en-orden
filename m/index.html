@@ -342,7 +342,7 @@
       const SHEET_EDIT_URL = 'https://docs.google.com/spreadsheets/d/18rWDt3eQQqrQWvTqwOR3hwNJC5tNNxQdo_WN72nXnz4/edit';
       const CARR_JSON_URL = '../marketing/carruseles/carruseles.json';
       const REELS_JSON_URL = '../marketing/reels/src/reels.json';
-      const STATE_KEY = 'estacion_diaria_state_v1';
+      const STATE_KEY = 'estacion_diaria_state_v2';
       const CACHE_KEY = 'kanban_sheet_cache_v4';
 
       const QUICK_LINKS = [
@@ -358,132 +358,110 @@
       // 9-day publishing calendar (Dec 10 to Dec 18, 2026) — 3 live projects ONLY
       const SCHEDULE = [
         {
-          id: 'jue-10', short: 'Jue 10', label: 'Hoy · Jueves 10 Dic',
-          focus: 'Preparar despegue de mañana + cerrar Reels v2 + identidad YouTube',
-          veo: {
-            setupOnly: true,
-            title: 'Dejar listo Linktree y Hotmart antes del Día 1 de mañana',
-            detail: 'Deja solo 2 botones en linktr.ee/VidaOrden (Test gratis y Día 1 gratis) y verifica tus 2 links de pago ($99 y $199) en Hotmart.',
-            links: [
-              { label: 'Abrir Linktree ↗', url: 'https://linktr.ee/admin' },
-              { label: 'Abrir Hotmart ↗', url: 'https://app.hotmart.com' }
-            ]
-          },
-          motivacion: [
-            {
-              id: 'm_10_1',
-              title: 'Publicar REEL_015 (cierre del estilo anterior)',
-              detail: 'Búscalo en iCloud. Sube a IG (5 hashtags), FB (con archivo .srt) y YT Shorts. Pon primer comentario fijado y compártelo en Historias.'
-            }
-          ],
-          educarte: [
-            {
-              id: 'e_10_1',
-              title: 'Subir 4 archivos de identidad a YouTube Studio (5 min)',
-              detail: 'En Drive → "EducArte — Identidad Visual / 04_YouTube_Studio_Listo": foto de perfil, portada, marca de agua y descripción limpia.',
-              url: 'https://studio.youtube.com', urlLabel: 'Abrir YouTube Studio ↗'
-            }
-          ]
-        },
-        {
-          id: 'vie-11', short: 'Vie 11', label: 'Viernes 11 Dic · Día 1',
-          focus: 'Estreno Día 1 de VIDA EN ORDEN + Estreno cinematográfico REEL_016 + Short Van Gogh',
-          veo: { carrIdx: 0, reelIdx: 0, note: 'IG: música suave en tendencia + compartir en Historias + fijar 1er comentario.' },
+          id: 'vie-11', short: 'Vie 11', label: 'Viernes 11 Dic · Mañana',
+          focus: 'VEO (Carrusel #02 + Reel #03) · Estreno REEL_016 v3.0 · Responder 34 comentarios de La Gran Ola',
+          veo: { carrIdx: 1, reelIdx: 2, note: 'Ya subiste Carrusel #01, Reel #01 y Reel #02. Hoy toca Carrusel #02 (Triple Ancla) + Reel #03 (Descarga Mental). IG: música suave + Historias + 1er comentario fijado.' },
           motivacion: [
             {
               id: 'm_11_1',
-              title: 'Estrenar REEL_016_v2 — "5 SEÑALES DE QUE PERDISTE EL RUMBO"',
-              detail: 'Primer video del nuevo estilo ilustrado cinematográfico (en iCloud). Sube con .srt en FB, 5 hashtags en IG, 1er comentario fijado e Historias.'
+              title: '🎬 Estrenar REEL_016_v2 — "5 SEÑALES DE QUE PERDISTE EL RUMBO"',
+              detail: 'Ya subiste hasta REEL_015. Hoy estrena el nuevo estilo ilustrado cinematográfico v3.0 (ya en iCloud). Sube con .srt en FB, 5 hashtags en IG, 1er comentario fijado e Historias.'
             }
           ],
           educarte: [
             {
               id: 'e_11_1',
-              title: 'Publicar Short de 35 s de La Noche Estrellada',
-              detail: 'En YouTube Studio enlázalo como "Video relacionado" al video largo de Van Gogh (ya lleva 822 vistas; este Short lo empuja arriba de 1,000).',
+              title: '💬 Responder los 34 comentarios de La Gran Ola (5 min)',
+              detail: 'Tu Ep. 2 ya lleva 193 vistas, 12.4% CTR y 3:12 de retención. Responder esos 34 comentarios hoy empuja más el video en YouTube.',
               url: 'https://studio.youtube.com', urlLabel: 'Abrir YouTube Studio ↗'
+            },
+            {
+              id: 'e_11_2',
+              title: '📱 Subir Short de La Noche Estrellada (o 2.º Short de La Gran Ola)',
+              detail: 'Enlázalo como "Video relacionado" al video largo correspondiente para traer suscriptores nuevos.',
+              url: 'https://studio.youtube.com', urlLabel: 'Subir en Studio ↗'
             }
           ]
         },
         {
-          id: 'sab-12', short: 'Sáb 12', label: 'Sábado 12 Dic · Día 2',
-          focus: 'Día 2 VIDA EN ORDEN + REEL_017 + Carrusel Día 7 en Motivación',
-          veo: { carrIdx: 1, reelIdx: 1, note: 'IG: música suave en tendencia + Historias + 1er comentario fijado.' },
+          id: 'sab-12', short: 'Sáb 12', label: 'Sábado 12 Dic',
+          focus: 'VEO (Carrusel #03 + Reel #04) · Motivación (REEL_017 + Carrusel Día 7)',
+          veo: { carrIdx: 2, reelIdx: 3, note: 'Carrusel #03 (Ruido Mental) + Reel #04 (Día Base). Recuerda compartir en Historias con sticker de enlace.' },
           motivacion: [
             {
               id: 'm_12_1',
-              title: 'Publicar REEL_017 — "RUTINA DE 15 MIN ANTES DEL RUIDO"',
-              detail: 'Ya está en iCloud (CTA Guardar). Sube con .srt en FB, 1er comentario fijado e Historias.'
+              title: '🎬 Publicar REEL_017 — "RUTINA DE 15 MIN ANTES DEL RUIDO"',
+              detail: 'En iCloud (CTA Guardar). Sube con .srt en FB, 5 hashtags en IG, 1er comentario fijado e Historias.'
             },
             {
               id: 'm_12_2',
-              title: 'Carrusel Día 7 (Evalúa tu semana) en tu Mac',
-              detail: 'Sube sus 6 fotos, exporta y publica en IG SIEMPRE con música suave en tendencia + compártelo en Historias hoy mismo.'
+              title: '🖼️ Carrusel Día 7 (Evalúa tu semana) en Mac',
+              detail: 'Sube sus 6 fotos, exporta y publica en IG SIEMPRE con música suave en tendencia + Historias el mismo día.'
             }
           ],
           educarte: []
         },
         {
-          id: 'dom-13', short: 'Dom 13', label: 'Domingo 13 Dic · Día 3',
-          focus: 'Día 3 VIDA EN ORDEN + REEL_018 + Preparar Ep. 2 EducArte',
-          veo: { carrIdx: 2, reelIdx: 2, note: 'Responde cualquier comentario/mensaje de quienes hicieron el Test V.I.D.A.' },
+          id: 'dom-13', short: 'Dom 13', label: 'Domingo 13 Dic',
+          focus: 'VEO (Carrusel #04 + arranca Venta Directa Reel #05) · REEL_018 · Preparar Ep. 3 EducArte',
+          veo: { carrIdx: 3, reelIdx: 4, note: 'Carrusel #04 (Dinero Simple) + Reel #05 (Venta Directa: $120 envío vs $99). Confirma tus botones de Hotmart.' },
           motivacion: [
             {
               id: 'm_13_1',
-              title: 'Publicar REEL_018 — "NO NECESITAS MENOS PROBLEMAS"',
+              title: '🎬 Publicar REEL_018 — "NO NECESITAS MENOS PROBLEMAS"',
               detail: 'En iCloud (CTA Enviar). Sube con .srt en FB, 1er comentario fijado e Historias.'
             }
           ],
           educarte: [
             {
               id: 'e_13_1',
-              title: 'Avanzar Episodio 2: La Gran Ola de Kanagawa',
-              detail: 'Usa la voz ágil nueva (3 bloques $0) y recuerda subirlo 24 h antes de encargarlo a tus 450 alumnos.'
+              title: '🎨 Elegir obra y armar Episodio 3 de EducArte',
+              detail: 'Ya llevas +33 suscriptores y 2.8K vistas en 28 días. Mantener 1 episodio semanal (voz ágil 3 bloques $0) mantiene el canal en subida.'
             }
           ]
         },
         {
-          id: 'lun-14', short: 'Lun 14', label: 'Lunes 14 Dic · Día 4',
-          focus: 'Cierre de Carruseles educativos (Día 4 VEO) + REEL_019',
-          veo: { carrIdx: 3, reelIdx: 3, note: 'Último día de bloque educativo antes de arrancar venta directa mañana.' },
+          id: 'lun-14', short: 'Lun 14', label: 'Lunes 14 Dic',
+          focus: 'VEO Venta Directa (Carrusel #05 + Reel #06) · REEL_019',
+          veo: { carrIdx: 4, reelIdx: 5, note: 'Bloque de venta directa: Carrusel #05 ($120 vs $99) + Reel #06 (Coaching $800 vs Sistema $99).' },
           motivacion: [
             {
               id: 'm_14_1',
-              title: 'Publicar REEL_019 — "TU CASA NECESITA TU PRESENCIA"',
+              title: '🎬 Publicar REEL_019 — "TU CASA NECESITA TU PRESENCIA"',
               detail: 'En iCloud (CTA Guardar). Sube con .srt en FB, 1er comentario fijado e Historias.'
             }
           ],
           educarte: [
             {
               id: 'e_14_1',
-              title: 'Revisar cómo subió Van Gogh con el Short (YouTube Studio)',
-              detail: 'Checa si pasó las 1,000 vistas y qué portada ganó la prueba A/B para aplicarla en La Gran Ola.',
-              url: 'https://studio.youtube.com', urlLabel: 'Ver YouTube Studio ↗'
+              title: '📊 Corte rápido de La Gran Ola (7 días)',
+              detail: 'Toma captura de YouTube Studio para guardar aprendizajes antes de cerrar el Episodio 3.',
+              url: 'https://studio.youtube.com', urlLabel: 'Abrir YouTube Studio ↗'
             }
           ]
         },
         {
-          id: 'mar-15', short: 'Mar 15', label: 'Martes 15 Dic · Día 5 (Venta)',
-          focus: 'Arrancan piezas de VENTA DIRECTA ($99 / $199) + REEL_020 (cierre lote v3.0)',
-          veo: { carrIdx: 4, reelIdx: 4, note: '¡Hoy inicia la serie de venta directa! Confirma que tus botones de Hotmart abran perfecto.' },
+          id: 'mar-15', short: 'Mar 15', label: 'Martes 15 Dic',
+          focus: 'VEO Venta Directa (Carrusel #06 + Reel #07) · REEL_020 (cierre lote v3.0)',
+          veo: { carrIdx: 5, reelIdx: 6, note: 'Carrusel #06 ($800 vs $99) + Reel #07 (Prueba el Día 1 sin riesgo).' },
           motivacion: [
             {
               id: 'm_15_1',
-              title: 'Publicar REEL_020 — "LA PANTALLA DE NOCHE TE ROBA LA FUERZA"',
-              detail: 'Cierre de tus 5 Reels cinematográficos v3.0 en iCloud (CTA Guardar + 1er comentario fijado + Historias).'
+              title: '🎬 Publicar REEL_020 — "LA PANTALLA DE NOCHE TE ROBA LA FUERZA"',
+              detail: 'Cierre de tus 5 videos cinematográficos v3.0 en iCloud (CTA Guardar + 1er comentario fijado + Historias).'
             }
           ],
           educarte: []
         },
         {
-          id: 'mie-16', short: 'Mié 16', label: 'Miércoles 16 Dic · Día 6 (Venta)',
-          focus: 'Día 6 Venta Directa VEO + Corte semanal de métricas',
-          veo: { carrIdx: 5, reelIdx: 5, note: 'Venta directa: $800 de coaching vs. $99 sistema diario.' },
+          id: 'mie-16', short: 'Mié 16', label: 'Miércoles 16 Dic',
+          focus: 'VEO Venta Directa (Carrusel #07 + Reel #08) · Corte de métricas del lote v3.0',
+          veo: { carrIdx: 6, reelIdx: 7, note: 'Carrusel #07 (Día 1 sin riesgo) + Reel #08 (En 30 días seguirás igual).' },
           motivacion: [
             {
               id: 'm_16_1',
-              title: 'Corte semanal de métricas del lote v3.0 (REEL_016 al 020)',
-              detail: 'Toma capturas rápidas de IG, YT y FB y pásalas al chat de métricas para ver si subió la retención en los primeros 3 segundos.',
+              title: '📈 Corte semanal de métricas (REEL_016 al REEL_020)',
+              detail: 'Compara si el estilo cinematográfico v3.0 subió la retención en los primeros 3 segundos antes de producir REEL_021 al 025.',
               url: 'https://docs.google.com/spreadsheets/d/1Buh6guyO42OxobH34BefpBtqOGf5O-POY82hl2rtdEE/edit',
               urlLabel: 'Abrir Hoja Métricas ↗'
             }
@@ -491,28 +469,21 @@
           educarte: []
         },
         {
-          id: 'jue-17', short: 'Jue 17', label: 'Jueves 17 Dic · Día 7 (Venta)',
-          focus: 'Día 7 Venta Directa ("Prueba el Día 1 sin riesgo")',
-          veo: { carrIdx: 6, reelIdx: 6, note: 'Empuja fuerte el enlace directo al Día 1 gratis sin crear cuenta.' },
+          id: 'jue-17', short: 'Jue 17', label: 'Jueves 17 Dic',
+          focus: 'VEO Cierre de lote (Carrusel #08) · Siguiente lote de Reels Motivación',
+          veo: { carrIdx: 7, reelIdx: -1, note: 'Cierre de los 8 carruseles (Carrusel #08: Urgencia 30 días). Revisa cuántos Tests y ventas entraron.' },
           motivacion: [
             {
               id: 'm_17_1',
-              title: 'Producir siguiente lote de Reels v3.0 (según métricas de ayer)',
-              detail: 'Pide en tu chat de Reels la siguiente tanda aplicando lo que mejor retuvo del lote 16–20.'
+              title: '⚙️ Producir REEL_021 al REEL_025 en tu chat de Reels',
+              detail: 'Aplicando lo que mejor rindió del corte de ayer.'
             }
           ],
-          educarte: []
-        },
-        {
-          id: 'vie-18', short: 'Vie 18', label: 'Viernes 18 Dic · Día 8 (Cierre)',
-          focus: 'Día 8 Cierre de semana de lanzamiento VEO + Corte de ventas',
-          veo: { carrIdx: 7, reelIdx: 7, note: 'Cierre de los 8 carruseles + 8 reels. Revisa cuántos Tests y ventas entraron.' },
-          motivacion: [],
           educarte: [
             {
-              id: 'e_18_1',
-              title: 'Dejar listo Episodio 2 (La Gran Ola) para publicar el domingo/lunes',
-              detail: 'Súbelo 24 h antes de mandar la actividad de búsqueda a tus 450 alumnos.'
+              id: 'e_17_1',
+              title: '▶️ Publicar Episodio 3 de EducArte (24 h antes de clase)',
+              detail: 'Conecta la pantalla final en cadena con La Gran Ola y Van Gogh.'
             }
           ]
         }
@@ -523,7 +494,7 @@
           const raw = localStorage.getItem(STATE_KEY);
           if (raw) return JSON.parse(raw);
         } catch (_) {}
-        return { mode: 'hoy', activeDay: 'jue-10', done: {}, openPreview: {} };
+        return { mode: 'hoy', activeDay: 'vie-11', done: {}, openPreview: {} };
       }
 
       let state = loadState();
@@ -582,7 +553,7 @@
           if (day.veo.setupOnly) ids.push('v_setup_' + day.id);
           else {
             if (typeof day.veo.carrIdx === 'number') ids.push('v_carr_' + day.id);
-            if (typeof day.veo.reelIdx === 'number') ids.push('v_reel_' + day.id);
+            if (typeof day.veo.reelIdx === 'number' && day.veo.reelIdx >= 0) ids.push('v_reel_' + day.id);
           }
         }
         (day.motivacion || []).forEach(t => ids.push(t.id));
@@ -620,7 +591,7 @@
         }
 
         const carr = veoCarrs[v.carrIdx];
-        const reel = veoReels[v.reelIdx];
+        const reel = v.reelIdx >= 0 ? veoReels[v.reelIdx] : null;
         const cId = 'v_carr_' + day.id;
         const rId = 'v_reel_' + day.id;
         const cDone = Boolean(state.done[cId]);
@@ -680,7 +651,7 @@
               ${rPrevOpen ? `<div class="preview-cap">${esc(reel.caption || '')}</div>` : ''}
             </div>
           `;
-        } else {
+        } else if (v.reelIdx >= 0) {
           reelHtml = `<div class="task-box"><p class="task-sub">${veoLoaded ? 'Reel no encontrado.' : 'Cargando captions de Reels...'}</p></div>`;
         }
 
