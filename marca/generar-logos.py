@@ -335,9 +335,91 @@ def main() -> None:
         </body></html>"""
         render_html(page, html_fb, 820, 312, OUT_DIR / "portada-facebook-hd.png")
 
+        # 6. Banner horizontal para Canal de YouTube (2560x1440 exacto = 1280x720 @ 2x)
+        # Zona segura oficial de YouTube visible en TODOS los dispositivos (celular/desktop/TV):
+        # 1546x423 px centrada (= 773x211 px en escala 1x). Mantenemos todo el contenido dentro de 680x175 px.
+        html_yt = f"""<!doctype html><html><head><meta charset="utf-8">{GOOGLE_FONTS}
+        <style>
+          * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+          body {{
+            width: 1280px; height: 720px;
+            background: radial-gradient(circle at 50% 48%, #4F6454 0%, #37483B 54%, #212D24 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            position: relative; overflow: hidden;
+          }}
+          .band-bg {{
+            position: absolute; left: 0; right: 0; top: 254px; height: 212px;
+            background: linear-gradient(90deg, rgba(20, 30, 23, 0.35) 0%, rgba(20, 30, 23, 0.08) 25%, rgba(20, 30, 23, 0.08) 75%, rgba(20, 30, 23, 0.35) 100%);
+            border-top: 1px solid rgba(250, 247, 242, 0.12);
+            border-bottom: 1px solid rgba(250, 247, 242, 0.12);
+          }}
+          .ring-a {{
+            position: absolute; width: 620px; height: 620px; border-radius: 50%;
+            left: -180px; top: 50px;
+            border: 1.5px solid rgba(250, 247, 242, 0.09);
+          }}
+          .ring-b {{
+            position: absolute; width: 680px; height: 680px; border-radius: 50%;
+            right: -200px; top: 20px;
+            border: 1.5px solid rgba(217, 107, 67, 0.16);
+          }}
+          .safe-yt {{
+            width: 680px;
+            height: 184px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; gap: 9px; z-index: 2;
+          }}
+          .brand-row {{
+            display: flex; align-items: center; gap: 16px;
+          }}
+          .title {{
+            font-family: 'Lora', Georgia, serif;
+            font-size: 46px;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            color: #FAF7F2;
+            line-height: 1;
+          }}
+          .divider {{
+            width: 78px; height: 3.5px; border-radius: 99px; background: #D96B43;
+          }}
+          .slogan {{
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+            font-size: 21px;
+            color: rgba(250, 247, 242, 0.92);
+          }}
+          .pill {{
+            margin-top: 3px;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: rgba(250, 247, 242, 0.14);
+            border: 1px solid rgba(250, 247, 242, 0.30);
+            color: #FAF7F2;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+          }}
+        </style></head><body>
+          <div class="band-bg"></div>
+          <div class="ring-a"></div>
+          <div class="ring-b"></div>
+          <div class="safe-yt">
+            <div class="brand-row">
+              {icon_svg(stroke="#FAF7F2", accent="#D96B43", size=56)}
+              <div class="title">VIDA EN ORDEN</div>
+            </div>
+            <div class="divider"></div>
+            <div class="slogan">Menos ruido. Más vida.</div>
+            <div class="pill">Orden práctico en 10 min/día · Mente · Tiempo · Energía · Dinero</div>
+          </div>
+        </body></html>"""
+        render_html(page, html_yt, 1280, 720, OUT_DIR / "banner-youtube-2560x1440.png")
+
         browser.close()
 
-    print("\nListo: 5 logos/portadas HD + 1 SVG generados en marca/logos/")
+    print("\nListo: 6 logos/portadas HD + 1 SVG generados en marca/logos/")
 
 
 if __name__ == "__main__":
