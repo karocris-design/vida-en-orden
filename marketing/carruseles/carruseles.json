@@ -336,6 +336,342 @@
       "primerComentarioIG": "Sin culpas ni Excel gigantes: empieza anotando el gasto más chico que hiciste hoy y ponle etiqueta Necesario, Útil o Impulso.\n\nPuedes probar el registro de gastos 3-2-1 gratis en el enlace de la bio (sin crear cuenta).",
       "pinterestTitle": "Cómo detectar $2,600 MXN al mes en fugas pequeñas con la Regla 3-2-1",
       "pinterestDesc": "Controla tus gastos en 30 segundos al día con 3 etiquetas simples: Necesario, Útil o Impulso. Haz gratis el Test V.I.D.A. y prueba la App sin crear cuenta."
+    },
+    {
+      "id": "05-envio-vs-99",
+      "numero": "05",
+      "pilar": "Dinero · Contraste de precio",
+      "accentDim": "dinero",
+      "coverImage": "assets/04-dinero-simple.jpg",
+      "conceptImage": "assets/bg-pausa-warm.jpg",
+      "titulo": "Gastas $120 en un envío por cansancio, pero no inviertes $99 en ordenar tu mes",
+      "captionIG": "Pagamos $120 en un envío por llegar fundidos y ni lo pensamos… pero postergamos ordenar el caos que nos cuesta $2,600+ MXN cada mes.\n\nVIDA EN ORDEN te da 30 días guiados de 10 minutos + Regla 3-2-1 + Plan B de 60 s por un pago único de $99 MXN (menos que dos cafés, sin mensualidades).\n\n📌 Guárdalo y decide hoy frenar las fugas.\n\n👉 Prueba gratis el Día 1 o activa tus 30 Días por $99 MXN en el enlace del perfil (@vida.orden · linktr.ee/VidaOrden).",
+      "hashtags": "#vidaenorden #finanzaspersonales #quincena #ahorroreal #gastosconscientes #ordenpersonal #menosruidomasvida",
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "Dinero · Contraste real",
+          "headline": "Gastas $120 en un envío por cansancio…",
+          "highlight": "pero no inviertes $99 en ordenar tu mes",
+          "subtitle": "Por qué un pago único de menos de 2 cafés puede devolverte tranquilidad cada quincena."
+        },
+        {
+          "type": "contrast",
+          "eyebrow": "Haz las cuentas hoy",
+          "headline": "Lo que pierdes vs. lo que cuesta ordenarlo",
+          "badTitle": "Seguir en piloto automático",
+          "badItems": [
+            "Envíos y cafés por cansancio: $2,600+/mes",
+            "Evitar abrir la app del banco",
+            "Llegar apretado al final de quincena"
+          ],
+          "goodTitle": "Sistema VIDA EN ORDEN",
+          "goodItems": [
+            "Pago único de $99 MXN (sin suscripciones)",
+            "Regla 3-2-1 de 10 segundos al día",
+            "30 días guiados para recuperar el control"
+          ]
+        },
+        {
+          "type": "concept",
+          "eyebrow": "La verdad incómoda",
+          "headline": "No siempre necesitas ganar más; necesitas ver las fugas",
+          "body": "Cuando llegas agotado a las 7 pm, compras comodidad rápida sin darte cuenta. Ordenar tu día y registrar tus gastos en 10 segundos corta el problema de raíz.",
+          "calloutLabel": "Anclaje real",
+          "calloutText": "El sistema completo cuesta $99 MXN — menos que dos cafés — y se paga solo desde tu primera semana."
+        },
+        {
+          "type": "steps",
+          "eyebrow": "Cómo funciona desde hoy",
+          "headline": "3 pasos en menos de 10 minutos",
+          "items": [
+            {
+              "num": "01",
+              "title": "Anota 1 gasto en 10 segundos",
+              "desc": "Directo en la App de tu celular, sin hojas de cálculo complicadas."
+            },
+            {
+              "num": "02",
+              "title": "Etiqueta: Necesario, Útil o Impulso",
+              "desc": "Ves al instante qué porcentaje de tu quincena se escapa por cansancio."
+            },
+            {
+              "num": "03",
+              "title": "Cierra 1 sola fuga esta semana",
+              "desc": "Un ajuste pequeño sostenido 30 días te devuelve aire financiero real."
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "theme": "warm",
+          "eyebrow": "Principio V.I.D.A.",
+          "quote": "“Menos que dos cafés. Todo un mes de claridad con tu quincena.”",
+          "subnote": "Pago único · Acceso inmediato en tu celular."
+        },
+        {
+          "type": "cta",
+          "eyebrow": "Pago único $99 MXN · Sin suscripciones",
+          "headline": "Activa tus 30 Días hoy mismo",
+          "body": "Prueba gratis el Día 1 o desbloquea el Sistema Completo (Esencial $99 / Completo $199) directo en el enlace del perfil.",
+          "badge": "Test gratis o $99 MXN · linktr.ee/VidaOrden"
+        }
+      ],
+      "primerComentarioIG": "¿Qué se te escapa más seguido entre semana: envíos de comida o antojos rápidos por cansancio? 👇 Prueba gratis el Día 1 o activa el Sistema por $99 MXN (pago único): linktr.ee/VidaOrden",
+      "pinterestTitle": "Gastas $120 en un envío pero no $99 en ordenar tu mes (Regla 3-2-1)",
+      "pinterestDesc": "Frena las fugas silenciosas de $2,600+ MXN al mes con un sistema diario de 10 minutos y pago único de $99 MXN. Prueba el Día 1 gratis."
+    },
+    {
+      "id": "06-800-vs-99",
+      "numero": "06",
+      "pilar": "Sistema 30 Días · Oferta directa",
+      "accentDim": "mente",
+      "coverImage": "assets/03-ruido-mental.jpg",
+      "conceptImage": "assets/bg-calma-sage.jpg",
+      "titulo": "Una sesión de coaching cuesta $800; un sistema diario de 30 días cuesta $99",
+      "captionIG": "No necesitas otro curso eterno de 12 horas ni pagar mensualidades caras para recuperar tu calma mental.\n\nPor un pago único de $99 MXN (o $199 la versión completa con bonos) tienes el Test V.I.D.A., la App diaria de 30 días y herramientas prácticas de 10 minutos listas en tu celular.\n\n📌 Guárdalo y empieza hoy sin fricción.\n\n👉 Entra directo a linktr.ee/VidaOrden (enlace en el perfil @vida.orden).",
+      "hashtags": "#vidaenorden #claridadmental #productividadreal #habitos30dias #ordenpersonal #herramientaspracticas #menosruidomasvida",
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "Sistema 30 Días · Oferta directa",
+          "headline": "Una sesión de coaching: $800 pesos.",
+          "highlight": "Un sistema diario de 30 días: $99 pago único",
+          "subtitle": "Sin teoría eterna ni mensualidades: herramientas prácticas en tu celular desde hoy."
+        },
+        {
+          "type": "contrast",
+          "eyebrow": "Por qué es distinto",
+          "headline": "Teoría cara vs. herramientas diarias",
+          "badTitle": "Lo que casi nadie termina",
+          "badItems": [
+            "Cursos grabados de 15 horas",
+            "Suscripciones mensuales que olvidas",
+            "Consejos bonitos sin paso práctico"
+          ],
+          "goodTitle": "VIDA EN ORDEN (30 Días)",
+          "goodItems": [
+            "Solo 10 minutos guiados al día",
+            "Descarga Mental, Regla 3-2-1 y Plan B",
+            "Pago único: $99 Esencial o $199 Completo"
+          ]
+        },
+        {
+          "type": "concept",
+          "eyebrow": "Sin humo ni motivación vacía",
+          "headline": "No necesitas motivación; necesitas un sistema corto",
+          "body": "Empiezas con el Test V.I.D.A. de 3 minutos para ver en blanco y negro cuál de tus 5 áreas te está drenando hoy, y sigues un plan concreto de 30 días.",
+          "calloutLabel": "Acceso inmediato",
+          "calloutText": "Funciona directo en tu celular como App, incluye versión PDF y no te cobra ni un peso extra al mes."
+        },
+        {
+          "type": "steps",
+          "eyebrow": "Qué incluye tu acceso",
+          "headline": "Todo lo que activas hoy",
+          "items": [
+            {
+              "num": "01",
+              "title": "Test V.I.D.A. en 3 minutos",
+              "desc": "Tu mapa de 5 dimensiones: Mente, Tiempo, Energía, Dinero y Hábitos."
+            },
+            {
+              "num": "02",
+              "title": "App interactiva de 30 días",
+              "desc": "10 min al día con temporizador de Descarga Mental, gastos 3-2-1 y Plan B."
+            },
+            {
+              "num": "03",
+              "title": "Dos opciones de pago único",
+              "desc": "Esencial por $99 MXN o Completo con bonos y guías extra por $199 MXN."
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "theme": "sage",
+          "eyebrow": "Principio V.I.D.A.",
+          "quote": "“No necesitas 3 horas libres al día: necesitas 10 minutos bien dirigidos.”",
+          "subnote": "Empieza gratis o desbloquea los 30 días hoy mismo."
+        },
+        {
+          "type": "cta",
+          "eyebrow": "Esencial $99 · Completo $199 · Pago único",
+          "headline": "Empieza gratis o activa hoy",
+          "body": "Haz primero el Test V.I.D.A. gratis o entra directo al Sistema de 30 Días en tu celular.",
+          "badge": "Sin suscripciones · linktr.ee/VidaOrden"
+        }
+      ],
+      "primerComentarioIG": "¿Prefieres empezar primero con el Test V.I.D.A. gratis de 3 min o activar directo el Sistema de 30 Días ($99 MXN pago único)? 👇 Ambos están aquí: linktr.ee/VidaOrden",
+      "pinterestTitle": "Sistema diario de orden mental y finanzas de 30 días por $99 MXN (pago único)",
+      "pinterestDesc": "Ordena tu mente, tiempo y dinero en 10 minutos al día con el Test V.I.D.A. y la App de 30 días. Sin suscripciones."
+    },
+    {
+      "id": "07-dia1-sin-riesgo",
+      "numero": "07",
+      "pilar": "Cero riesgo · Prueba hoy",
+      "accentDim": "habitos",
+      "coverImage": "assets/02-triple-ancla.jpg",
+      "conceptImage": "assets/bg-pausa-warm.jpg",
+      "titulo": "No me creas nada: prueba el Día 1 gratis sin crear cuenta",
+      "captionIG": "Cero promesas vacías y cero riesgo: entra al Día 1 de VIDA EN ORDEN gratis, sin crear cuenta y sin meter tarjeta.\n\nHaz la Descarga Mental de 3 minutos y prueba el Plan B de 60 segundos. Si en 10 minutos no sientes alivio real en la cabeza, cierras la página y no pagas un peso.\n\n📌 Guárdalo para probarlo hoy en un respiro.\n\n👉 Abre el Día 1 gratis en linktr.ee/VidaOrden (@vida.orden).",
+      "hashtags": "#vidaenorden #descargamental #habitosreales #sinestres #ordenmental #pruebagratis #menosruidomasvida",
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "Cero riesgo · Sin tarjeta",
+          "headline": "No me creas nada.",
+          "highlight": "Prueba el Día 1 gratis sin crear cuenta",
+          "subtitle": "Si en 10 minutos no sientes alivio en la cabeza, no pagas un solo peso."
+        },
+        {
+          "type": "concept",
+          "eyebrow": "Confianza con hechos",
+          "headline": "Primero lo sientes, después decides",
+          "body": "La mayoría de apps te piden correo y tarjeta antes de dejarte ver algo útil. Aquí entras directo a usar herramientas reales hoy mismo.",
+          "calloutLabel": "Garantía práctica",
+          "calloutText": "Si el Día 1 te da claridad real en 10 minutos, desbloqueas los 30 días por $99 MXN. Si no, te vas sin gastar nada."
+        },
+        {
+          "type": "steps",
+          "eyebrow": "Qué vas a hacer en 10 minutos",
+          "headline": "Tu prueba gratuita paso a paso",
+          "items": [
+            {
+              "num": "01",
+              "title": "Entra al enlace sin registrarte",
+              "desc": "Abre directo en tu celular desde linktr.ee/VidaOrden, sin contraseñas."
+            },
+            {
+              "num": "02",
+              "title": "Haz la Descarga Mental de 3 min",
+              "desc": "Vacía todos los pendientes que traes dando vueltas y elige solo 1 prioridad."
+            },
+            {
+              "num": "03",
+              "title": "Prueba el Plan B de 60 segundos",
+              "desc": "Mira cómo sostener tu día incluso cuando llegas fundido y sin tiempo."
+            }
+          ]
+        },
+        {
+          "type": "contrast",
+          "eyebrow": "Sin letras chiquitas",
+          "headline": "Así se siente probar sin trampas",
+          "badTitle": "Otras apps de hábitos",
+          "badItems": [
+            "Te piden tarjeta para la prueba",
+            "Cobro mensual automático escondido",
+            "20 notificaciones que estresan más"
+          ],
+          "goodTitle": "VIDA EN ORDEN",
+          "goodItems": [
+            "Día 1 y Test V.I.D.A. abiertos sin cuenta",
+            "Pago único opcional de $99 MXN",
+            "Calma práctica desde el minuto 1"
+          ]
+        },
+        {
+          "type": "quote",
+          "theme": "sage",
+          "eyebrow": "Principio V.I.D.A.",
+          "quote": "“Pruébalo en 10 minutos hoy. Decide con resultados reales.”",
+          "subnote": "Sin registro · Sin tarjeta · Directo en tu celular."
+        },
+        {
+          "type": "cta",
+          "eyebrow": "Día 1 abierto gratis hoy",
+          "headline": "Abre el Día 1 gratis ahora",
+          "body": "Haz la Descarga Mental de 3 min y prueba el Plan B de 60 s. Si te sirve, activa los 30 días por $99 MXN.",
+          "badge": "Gratis · Sin crear cuenta · linktr.ee/VidaOrden"
+        }
+      ],
+      "primerComentarioIG": "Si hoy tuvieras 10 minutos libres, ¿qué te urge ordenar primero: tu cabeza o tu dinero? 👇 Prueba el Día 1 gratis (sin registro ni tarjeta) aquí: linktr.ee/VidaOrden",
+      "pinterestTitle": "Prueba gratis el Día 1 de VIDA EN ORDEN (Descarga Mental 3 min + Plan B 60 s)",
+      "pinterestDesc": "Entra sin crear cuenta ni tarjeta, vacía tu mente en 3 minutos y prueba el sistema de 30 días antes de pagar un peso."
+    },
+    {
+      "id": "08-urgencia-30-dias",
+      "numero": "08",
+      "pilar": "Urgencia real · Empieza hoy",
+      "accentDim": "tiempo",
+      "coverImage": "assets/01-dia-base.jpg",
+      "conceptImage": "assets/bg-calma-sage.jpg",
+      "titulo": "Si no cambias tu sistema hoy, en 30 días seguirás igual de saturado",
+      "captionIG": "Hace 30 días dijiste \"la próxima semana me organizo\"… y hoy sigues cargando el mismo ruido mental y las mismas fugas de dinero.\n\nEl tiempo va a pasar igual. La única diferencia es si dentro de un mes sigues agotado o ya llevas el volante con 10 minutos al día (y Plan B de 60 s para días difíciles).\n\n📌 Guárdalo y deja de aplazarlo para el lunes.\n\n👉 Empieza hoy tu Test gratis o activa tus 30 días por $99 MXN en linktr.ee/VidaOrden (@vida.orden).",
+      "hashtags": "#vidaenorden #empiezahoy #ordenpersonal #disciplinareal #habitosdiarios #diabase #menosruidomasvida",
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "Urgencia real · 30 días",
+          "headline": "Si no cambias tu sistema hoy…",
+          "highlight": "en 30 días seguirás igual de saturado",
+          "subtitle": "El mes va a pasar igual: la diferencia es quién lleva el volante."
+        },
+        {
+          "type": "contrast",
+          "eyebrow": "Dos escenarios en 30 días",
+          "headline": "Esperar al lunes vs. empezar hoy",
+          "badTitle": "Si sigues igual",
+          "badItems": [
+            "Mismos 25 pendientes cada noche",
+            "Mismas fugas cada quincena",
+            "Culpa por volver a empezar de cero"
+          ],
+          "goodTitle": "Si activas tu Día 1 hoy",
+          "goodItems": [
+            "Cabeza despejada en 3 minutos",
+            "Plan B de 60 s para días pesados",
+            "30 días guiados con calma real"
+          ]
+        },
+        {
+          "type": "concept",
+          "eyebrow": "El costo de esperar",
+          "headline": "Nunca llega la \"semana perfecta\"",
+          "body": "Siempre habrá tráfico, pendientes y días cansados. Por eso este sistema no te pide 2 horas libres: te pide 10 minutos y trae Plan B para no volver a abandonar.",
+          "calloutLabel": "Decisión simple",
+          "calloutText": "Un mes se va volando. Hoy puedes empezar gratis en 3 minutos o activar tus 30 días por $99 MXN."
+        },
+        {
+          "type": "steps",
+          "eyebrow": "Tu arranque de hoy",
+          "headline": "Cómo salir del piloto automático hoy",
+          "items": [
+            {
+              "num": "01",
+              "title": "Haz tu Test V.I.D.A. (3 min)",
+              "desc": "Descubre al instante qué área te está robando más energía esta semana."
+            },
+            {
+              "num": "02",
+              "title": "Completa tu Día 1 hoy mismo",
+              "desc": "Solo 10 minutos reales para sentir la diferencia antes de dormir."
+            },
+            {
+              "num": "03",
+              "title": "Sostén tus 30 días por $99 MXN",
+              "desc": "Pago único sin suscripciones (o $199 Completo) directo en tu celular."
+            }
+          ]
+        },
+        {
+          "type": "quote",
+          "theme": "warm",
+          "eyebrow": "Principio V.I.D.A.",
+          "quote": "“Dentro de 30 días te vas a agradecer haber empezado hoy.”",
+          "subnote": "Menos ruido. Más vida."
+        },
+        {
+          "type": "cta",
+          "eyebrow": "Test gratis o Sistema $99 MXN",
+          "headline": "Empieza tu Día 1 hoy mismo",
+          "body": "No esperes al próximo lunes: abre tu diagnóstico de 3 minutos o activa los 30 días completos ahora.",
+          "badge": "Pago único $99 · linktr.ee/VidaOrden"
+        }
+      ],
+      "primerComentarioIG": "Con sinceridad: ¿cuántas semanas llevas diciendo \"el lunes me organizo\"? 👇 Hoy puedes probar gratis el Test de 3 min o empezar tus 30 días por $99 MXN: linktr.ee/VidaOrden",
+      "pinterestTitle": "Si no cambias tu sistema hoy, en 30 días seguirás igual de saturado",
+      "pinterestDesc": "Deja de esperar la semana perfecta. Empieza hoy un sistema de 10 minutos al día con Plan B de 60 segundos por $99 MXN (pago único)."
     }
   ]
 }
