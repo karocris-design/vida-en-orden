@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png" />
-  <title>Mis Proyectos — Kanban</title>
+  <title>Mis Proyectos — Hoy &amp; Tablero</title>
   <style>
     :root {
       --bg: #f6f5f2;
@@ -58,303 +58,498 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(38px + env(safe-area-inset-bottom));
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--fg);
       line-height: 1.45;
     }
-    .wrap { max-width: 1440px; margin: 0 auto; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
-    h1 { font-size: 21px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    h1 { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
     .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .head-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .mode-tab {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
     .btn {
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--fg);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 5px;
+      white-space: nowrap;
     }
     .btn-primary {
       background: var(--accent);
       color: var(--accent-fg);
       border-color: transparent;
     }
-    .btn:active { opacity: 0.8; transform: scale(0.98); }
-    .filters {
+    .btn:active { opacity: 0.78; transform: scale(0.98); }
+
+    /* Quick copy links bar */
+    .quick-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .quick-bar::-webkit-scrollbar { display: none; }
+
+    /* Day selector strip */
+    .day-strip {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
       scrollbar-width: none;
     }
-    .filters::-webkit-scrollbar { display: none; }
-    .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
+    .day-strip::-webkit-scrollbar { display: none; }
+    .day-pill {
+      padding: 8px 13px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
+      color: var(--fg);
+      text-align: left;
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .chip.active {
+    .day-pill.active {
       background: var(--accent);
       color: var(--accent-fg);
       border-color: transparent;
     }
+    .day-pill .d1 { font-size: 13px; font-weight: 800; }
+    .day-pill .d2 { font-size: 11px; opacity: 0.8; margin-top: 1px; }
 
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 1120px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .board {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      align-items: start;
-    }
-    @media (max-width: 1320px) {
-      .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 680px) {
-      .board { grid-template-columns: 1fr; }
-    }
-    .col {
+    .day-banner {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
-    .col-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid var(--border);
-    }
-    .col-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 14px;
-      font-weight: 800;
-      margin: 0;
-    }
-    .col-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .count {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
-    .card {
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .card-name { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; margin: 0; }
-    .card-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .pct { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; }
-    .bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
-    .fill { height: 100%; border-radius: 999px; }
-    .box-inst {
-      background: var(--inst-bg);
-      border: 1px solid var(--inst-bd);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-    .box-warn {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-bd);
-      color: var(--warn-fg);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-    }
-    .box-next {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-    .lbl {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    .box-inst .lbl { color: var(--accent); }
-    .box-inst p { margin: 0; font-size: 13px; font-weight: 600; color: var(--fg); }
-    .txt { margin: 0; font-size: 13px; color: var(--muted); }
-    .box-next p { margin: 0; font-size: 13px; color: var(--fg); }
-    .empty {
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 18px 10px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .day-banner-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .day-banner h2 { font-size: 17px; font-weight: 800; margin: 0; }
+    .day-banner p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
 
-    .notes-panel {
+    .station-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1060px) {
+      .station-grid { grid-template-columns: 1fr; }
+    }
+    .proj-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      position: sticky;
-      top: 14px;
+      gap: 12px;
     }
-    .notes-head {
+    .proj-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding-bottom: 9px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .notes-head h2 { font-size: 15px; font-weight: 800; margin: 0; }
-    .notes-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .note-list { display: flex; flex-direction: column; gap: 9px; }
-    .note-card {
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .note-proj {
+    .proj-title {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
+      gap: 8px;
+      font-size: 15px;
       font-weight: 800;
-      color: var(--fg);
-    }
-    .note-text {
       margin: 0;
-      font-size: 13px;
-      color: var(--fg);
-      white-space: pre-wrap;
-      word-break: break-word;
     }
-    .notes-actions {
+    .dot { width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0; }
+    .task-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
+      gap: 9px;
     }
-    .notes-actions .btn { width: 100%; }
+    .task-box.done { opacity: 0.6; }
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .task-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .task-title { font-size: 14px; font-weight: 700; margin: 0; }
+    .task-box.done .task-title { text-decoration: line-through; color: var(--muted); }
+    .task-sub { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .slides-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      scrollbar-width: none;
+    }
+    .slides-strip::-webkit-scrollbar { display: none; }
+    .slide-thumb {
+      width: 64px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+    .preview-cap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: pre-wrap;
+      max-height: 130px;
+      overflow-y: auto;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--inst-bg);
+      color: var(--accent);
+      border: 1px solid var(--inst-bd);
+    }
+    .empty {
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Kanban styles (Tab 2) */
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 8px; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .chip.active { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 14px; align-items: start; }
+    @media (max-width: 1120px) { .layout { grid-template-columns: 1fr; } }
+    .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    @media (max-width: 1320px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .board { grid-template-columns: 1fr; } }
+    .col { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 11px; }
+    .col-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+    .col-title { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; margin: 0; }
+    .col-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .count { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--card-inner); border: 1px solid var(--border); color: var(--muted); }
+    .card { background: var(--card-inner); border: 1px solid var(--border); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 9px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-name { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; margin: 0; }
+    .card-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pct { font-size: 16px; font-weight: 800; flex-shrink: 0; }
+    .box-inst { background: var(--inst-bg); border: 1px solid var(--inst-bd); border-radius: 10px; padding: 8px 10px; }
+    .box-warn { background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn-fg); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+    .box-next { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); margin-bottom: 3px; }
+    .box-inst .lbl { color: var(--accent); }
+    .box-inst p { margin: 0; font-size: 13px; font-weight: 600; color: var(--fg); }
+    .txt { margin: 0; font-size: 13px; color: var(--muted); }
+    .box-next p { margin: 0; font-size: 13px; color: var(--fg); }
+    .notes-panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 11px; position: sticky; top: 14px; }
+    .note-card { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 5px; }
+    .note-text { margin: 0; font-size: 13px; color: var(--fg); white-space: pre-wrap; }
+
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 16px;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
       background: var(--fg);
       color: var(--bg);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
       display: none;
       z-index: 99;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
-    .err-bar {
-      background: var(--warn-bg);
-      color: var(--warn-fg);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-    .center-msg { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 14px; }
   </style>
 </head>
 <body>
-  <div id="root" class="wrap">
-    <div class="center-msg">Cargando tu tablero desde Google Sheets...</div>
-  </div>
+  <div id="root" class="wrap"></div>
   <div id="toast" class="toast"></div>
 
   <script>
     (function () {
       const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQQvAqRtPj_lLBGKCvmbcWI3wLH4lWmuTjyJDMoUFYXm4DWfJqzNTVH6kmYKt-qrTUp8caF68bpBpg8/pub?output=csv';
       const SHEET_EDIT_URL = 'https://docs.google.com/spreadsheets/d/18rWDt3eQQqrQWvTqwOR3hwNJC5tNNxQdo_WN72nXnz4/edit';
-      const CACHE_KEY = 'kanban_sheet_cache_v3';
+      const CARR_JSON_URL = '../marketing/carruseles/carruseles.json';
+      const REELS_JSON_URL = '../marketing/reels/src/reels.json';
+      const STATE_KEY = 'estacion_diaria_state_v1';
+      const CACHE_KEY = 'kanban_sheet_cache_v4';
 
+      const QUICK_LINKS = [
+        { label: '📋 Link Test V.I.D.A.', copy: 'https://karocris-design.github.io/vida-en-orden/' },
+        { label: '📋 Link Día 1 Gratis', copy: 'https://karocris-design.github.io/vida-en-orden/producto/webapp/sistema/' },
+        { label: '📋 Linktree', copy: 'https://linktr.ee/VidaOrden' },
+        { label: '🖼️ Galería Carruseles ↗', href: '../marketing/carruseles/' },
+        { label: '📲 Historias VEO ↗', href: '../marketing/historias/' },
+        { label: '▶️ YouTube Studio ↗', href: 'https://studio.youtube.com' },
+        { label: '💳 Hotmart ↗', href: 'https://app.hotmart.com' }
+      ];
+
+      // 9-day publishing calendar (Dec 10 to Dec 18, 2026) — 3 live projects ONLY
+      const SCHEDULE = [
+        {
+          id: 'jue-10', short: 'Jue 10', label: 'Hoy · Jueves 10 Dic',
+          focus: 'Preparar despegue de mañana + cerrar Reels v2 + identidad YouTube',
+          veo: {
+            setupOnly: true,
+            title: 'Dejar listo Linktree y Hotmart antes del Día 1 de mañana',
+            detail: 'Deja solo 2 botones en linktr.ee/VidaOrden (Test gratis y Día 1 gratis) y verifica tus 2 links de pago ($99 y $199) en Hotmart.',
+            links: [
+              { label: 'Abrir Linktree ↗', url: 'https://linktr.ee/admin' },
+              { label: 'Abrir Hotmart ↗', url: 'https://app.hotmart.com' }
+            ]
+          },
+          motivacion: [
+            {
+              id: 'm_10_1',
+              title: 'Publicar REEL_015 (cierre del estilo anterior)',
+              detail: 'Búscalo en iCloud. Sube a IG (5 hashtags), FB (con archivo .srt) y YT Shorts. Pon primer comentario fijado y compártelo en Historias.'
+            }
+          ],
+          educarte: [
+            {
+              id: 'e_10_1',
+              title: 'Subir 4 archivos de identidad a YouTube Studio (5 min)',
+              detail: 'En Drive → "EducArte — Identidad Visual / 04_YouTube_Studio_Listo": foto de perfil, portada, marca de agua y descripción limpia.',
+              url: 'https://studio.youtube.com', urlLabel: 'Abrir YouTube Studio ↗'
+            }
+          ]
+        },
+        {
+          id: 'vie-11', short: 'Vie 11', label: 'Viernes 11 Dic · Día 1',
+          focus: 'Estreno Día 1 de VIDA EN ORDEN + Estreno cinematográfico REEL_016 + Short Van Gogh',
+          veo: { carrIdx: 0, reelIdx: 0, note: 'IG: música suave en tendencia + compartir en Historias + fijar 1er comentario.' },
+          motivacion: [
+            {
+              id: 'm_11_1',
+              title: 'Estrenar REEL_016_v2 — "5 SEÑALES DE QUE PERDISTE EL RUMBO"',
+              detail: 'Primer video del nuevo estilo ilustrado cinematográfico (en iCloud). Sube con .srt en FB, 5 hashtags en IG, 1er comentario fijado e Historias.'
+            }
+          ],
+          educarte: [
+            {
+              id: 'e_11_1',
+              title: 'Publicar Short de 35 s de La Noche Estrellada',
+              detail: 'En YouTube Studio enlázalo como "Video relacionado" al video largo de Van Gogh (ya lleva 822 vistas; este Short lo empuja arriba de 1,000).',
+              url: 'https://studio.youtube.com', urlLabel: 'Abrir YouTube Studio ↗'
+            }
+          ]
+        },
+        {
+          id: 'sab-12', short: 'Sáb 12', label: 'Sábado 12 Dic · Día 2',
+          focus: 'Día 2 VIDA EN ORDEN + REEL_017 + Carrusel Día 7 en Motivación',
+          veo: { carrIdx: 1, reelIdx: 1, note: 'IG: música suave en tendencia + Historias + 1er comentario fijado.' },
+          motivacion: [
+            {
+              id: 'm_12_1',
+              title: 'Publicar REEL_017 — "RUTINA DE 15 MIN ANTES DEL RUIDO"',
+              detail: 'Ya está en iCloud (CTA Guardar). Sube con .srt en FB, 1er comentario fijado e Historias.'
+            },
+            {
+              id: 'm_12_2',
+              title: 'Carrusel Día 7 (Evalúa tu semana) en tu Mac',
+              detail: 'Sube sus 6 fotos, exporta y publica en IG SIEMPRE con música suave en tendencia + compártelo en Historias hoy mismo.'
+            }
+          ],
+          educarte: []
+        },
+        {
+          id: 'dom-13', short: 'Dom 13', label: 'Domingo 13 Dic · Día 3',
+          focus: 'Día 3 VIDA EN ORDEN + REEL_018 + Preparar Ep. 2 EducArte',
+          veo: { carrIdx: 2, reelIdx: 2, note: 'Responde cualquier comentario/mensaje de quienes hicieron el Test V.I.D.A.' },
+          motivacion: [
+            {
+              id: 'm_13_1',
+              title: 'Publicar REEL_018 — "NO NECESITAS MENOS PROBLEMAS"',
+              detail: 'En iCloud (CTA Enviar). Sube con .srt en FB, 1er comentario fijado e Historias.'
+            }
+          ],
+          educarte: [
+            {
+              id: 'e_13_1',
+              title: 'Avanzar Episodio 2: La Gran Ola de Kanagawa',
+              detail: 'Usa la voz ágil nueva (3 bloques $0) y recuerda subirlo 24 h antes de encargarlo a tus 450 alumnos.'
+            }
+          ]
+        },
+        {
+          id: 'lun-14', short: 'Lun 14', label: 'Lunes 14 Dic · Día 4',
+          focus: 'Cierre de Carruseles educativos (Día 4 VEO) + REEL_019',
+          veo: { carrIdx: 3, reelIdx: 3, note: 'Último día de bloque educativo antes de arrancar venta directa mañana.' },
+          motivacion: [
+            {
+              id: 'm_14_1',
+              title: 'Publicar REEL_019 — "TU CASA NECESITA TU PRESENCIA"',
+              detail: 'En iCloud (CTA Guardar). Sube con .srt en FB, 1er comentario fijado e Historias.'
+            }
+          ],
+          educarte: [
+            {
+              id: 'e_14_1',
+              title: 'Revisar cómo subió Van Gogh con el Short (YouTube Studio)',
+              detail: 'Checa si pasó las 1,000 vistas y qué portada ganó la prueba A/B para aplicarla en La Gran Ola.',
+              url: 'https://studio.youtube.com', urlLabel: 'Ver YouTube Studio ↗'
+            }
+          ]
+        },
+        {
+          id: 'mar-15', short: 'Mar 15', label: 'Martes 15 Dic · Día 5 (Venta)',
+          focus: 'Arrancan piezas de VENTA DIRECTA ($99 / $199) + REEL_020 (cierre lote v3.0)',
+          veo: { carrIdx: 4, reelIdx: 4, note: '¡Hoy inicia la serie de venta directa! Confirma que tus botones de Hotmart abran perfecto.' },
+          motivacion: [
+            {
+              id: 'm_15_1',
+              title: 'Publicar REEL_020 — "LA PANTALLA DE NOCHE TE ROBA LA FUERZA"',
+              detail: 'Cierre de tus 5 Reels cinematográficos v3.0 en iCloud (CTA Guardar + 1er comentario fijado + Historias).'
+            }
+          ],
+          educarte: []
+        },
+        {
+          id: 'mie-16', short: 'Mié 16', label: 'Miércoles 16 Dic · Día 6 (Venta)',
+          focus: 'Día 6 Venta Directa VEO + Corte semanal de métricas',
+          veo: { carrIdx: 5, reelIdx: 5, note: 'Venta directa: $800 de coaching vs. $99 sistema diario.' },
+          motivacion: [
+            {
+              id: 'm_16_1',
+              title: 'Corte semanal de métricas del lote v3.0 (REEL_016 al 020)',
+              detail: 'Toma capturas rápidas de IG, YT y FB y pásalas al chat de métricas para ver si subió la retención en los primeros 3 segundos.',
+              url: 'https://docs.google.com/spreadsheets/d/1Buh6guyO42OxobH34BefpBtqOGf5O-POY82hl2rtdEE/edit',
+              urlLabel: 'Abrir Hoja Métricas ↗'
+            }
+          ],
+          educarte: []
+        },
+        {
+          id: 'jue-17', short: 'Jue 17', label: 'Jueves 17 Dic · Día 7 (Venta)',
+          focus: 'Día 7 Venta Directa ("Prueba el Día 1 sin riesgo")',
+          veo: { carrIdx: 6, reelIdx: 6, note: 'Empuja fuerte el enlace directo al Día 1 gratis sin crear cuenta.' },
+          motivacion: [
+            {
+              id: 'm_17_1',
+              title: 'Producir siguiente lote de Reels v3.0 (según métricas de ayer)',
+              detail: 'Pide en tu chat de Reels la siguiente tanda aplicando lo que mejor retuvo del lote 16–20.'
+            }
+          ],
+          educarte: []
+        },
+        {
+          id: 'vie-18', short: 'Vie 18', label: 'Viernes 18 Dic · Día 8 (Cierre)',
+          focus: 'Día 8 Cierre de semana de lanzamiento VEO + Corte de ventas',
+          veo: { carrIdx: 7, reelIdx: 7, note: 'Cierre de los 8 carruseles + 8 reels. Revisa cuántos Tests y ventas entraron.' },
+          motivacion: [],
+          educarte: [
+            {
+              id: 'e_18_1',
+              title: 'Dejar listo Episodio 2 (La Gran Ola) para publicar el domingo/lunes',
+              detail: 'Súbelo 24 h antes de mandar la actividad de búsqueda a tus 450 alumnos.'
+            }
+          ]
+        }
+      ];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return { mode: 'hoy', activeDay: 'jue-10', done: {}, openPreview: {} };
+      }
+
+      let state = loadState();
+      let veoCarrs = [];
+      let veoReels = [];
+      let veoLoaded = false;
+
+      // Kanban state
       const COLUMNS = [
         { id: 'Listo hoy', title: '⚡ Listo hoy', desc: 'Puedes avanzar ahora', dot: 'var(--ok)' },
         { id: 'En marcha', title: '⚙️ En marcha', desc: 'Avanzando o en proceso', dot: 'var(--accent)' },
         { id: 'En espera', title: '⏸️ En espera', desc: 'En pausa o por límite', dot: '#d97706' },
         { id: 'Entregado', title: '✅ Entregado', desc: 'Bloque cerrado', dot: 'var(--muted)' }
       ];
-
-      const GROUP_COLORS = {
-        'VIDA EN ORDEN': 'var(--c1)',
-        'EducArte': 'var(--c2)',
-        'Motivación': 'var(--c3)',
-        'Arcoíris de Fe': 'var(--c5)'
-      };
+      const GROUP_COLORS = { 'VIDA EN ORDEN': 'var(--c1)', 'EducArte': 'var(--c2)', 'Motivación': 'var(--c3)', 'Arcoíris de Fe': 'var(--c5)' };
       const FALLBACK_COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)'];
-
-      let currentRows = [];
+      let sheetRows = [];
       let selectedGroup = 'Todos';
       let lastSyncLabel = '';
-      let lastError = '';
+
+      function saveState() {
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
 
       function esc(s) {
-        return String(s || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       }
 
       function showToast(msg) {
@@ -365,78 +560,238 @@
         el._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
       }
 
-      function copyText(text, okMsg) {
+      function copyText(text, msg) {
+        if (!text) { showToast('Sin texto todavía'); return; }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
-        } else {
-          fallbackCopy(text, okMsg);
-        }
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else fallbackCopy(text, msg);
       }
 
-      function fallbackCopy(text, okMsg) {
+      function fallbackCopy(text, msg) {
         const ta = document.createElement('textarea');
         ta.value = text;
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); showToast(okMsg); } catch (_) { showToast('No se pudo copiar'); }
+        try { document.execCommand('copy'); showToast(msg); } catch (_) { showToast('No se pudo copiar'); }
         document.body.removeChild(ta);
       }
 
-      function parseCSV(text) {
-        const rows = [];
-        let row = [];
-        let field = '';
-        let inQuotes = false;
-        const clean = text.replace(/^\uFEFF/, '');
-
-        for (let i = 0; i < clean.length; i++) {
-          const ch = clean[i];
-          const next = clean[i + 1];
-          if (inQuotes) {
-            if (ch === '"' && next === '"') {
-              field += '"';
-              i++;
-            } else if (ch === '"') {
-              inQuotes = false;
-            } else {
-              field += ch;
-            }
-          } else {
-            if (ch === '"') {
-              inQuotes = true;
-            } else if (ch === ',') {
-              row.push(field);
-              field = '';
-            } else if (ch === '\r' && next === '\n') {
-              row.push(field);
-              rows.push(row);
-              row = [];
-              field = '';
-              i++;
-            } else if (ch === '\n' || ch === '\r') {
-              row.push(field);
-              rows.push(row);
-              row = [];
-              field = '';
-            } else {
-              field += ch;
-            }
+      function getDayTaskIds(day) {
+        const ids = [];
+        if (day.veo) {
+          if (day.veo.setupOnly) ids.push('v_setup_' + day.id);
+          else {
+            if (typeof day.veo.carrIdx === 'number') ids.push('v_carr_' + day.id);
+            if (typeof day.veo.reelIdx === 'number') ids.push('v_reel_' + day.id);
           }
         }
-        if (field.length > 0 || row.length > 0) {
-          row.push(field);
-          rows.push(row);
-        }
-        if (rows.length < 2) return [];
+        (day.motivacion || []).forEach(t => ids.push(t.id));
+        (day.educarte || []).forEach(t => ids.push(t.id));
+        return ids;
+      }
 
+      function getDayProgress(day) {
+        const ids = getDayTaskIds(day);
+        const done = ids.filter(id => Boolean(state.done[id])).length;
+        return { done, total: ids.length, pct: ids.length ? Math.round((done / ids.length) * 100) : 0 };
+      }
+
+      function renderVeoColumn(day) {
+        const v = day.veo;
+        if (!v) return `<div class="empty">Sin publicación de VIDA EN ORDEN hoy</div>`;
+
+        if (v.setupOnly) {
+          const tid = 'v_setup_' + day.id;
+          const isDone = Boolean(state.done[tid]);
+          return `
+            <div class="task-box ${isDone ? 'done' : ''}">
+              <div class="task-row">
+                <input type="checkbox" data-done-id="${tid}" ${isDone ? 'checked' : ''} />
+                <div>
+                  <p class="task-title">${esc(v.title)}</p>
+                  <p class="task-sub">${esc(v.detail)}</p>
+                </div>
+              </div>
+              <div class="btn-group">
+                ${(v.links || []).map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${esc(l.label)}</a>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        const carr = veoCarrs[v.carrIdx];
+        const reel = veoReels[v.reelIdx];
+        const cId = 'v_carr_' + day.id;
+        const rId = 'v_reel_' + day.id;
+        const cDone = Boolean(state.done[cId]);
+        const rDone = Boolean(state.done[rId]);
+        const cPrevOpen = Boolean(state.openPreview[cId]);
+        const rPrevOpen = Boolean(state.openPreview[rId]);
+
+        let carrHtml = '';
+        if (carr) {
+          const tags = Array.isArray(carr.hashtags) ? carr.hashtags.join(' ') : (carr.hashtags || '');
+          const fullCaption = ((carr.captionIG || '').trim() + (tags ? '\n\n' + tags.trim() : '')).trim();
+          const thumbs = [1,2,3,4,5,6].map(n => {
+            const num = String(n).padStart(2, '0');
+            const src = `../marketing/carruseles/output/${carr.id}/slide-${num}.png`;
+            return `<a href="${src}" target="_blank" rel="noopener noreferrer"><img class="slide-thumb" src="${src}" alt="Slide ${n}" loading="lazy" /></a>`;
+          }).join('');
+          carrHtml = `
+            <div class="task-box ${cDone ? 'done' : ''}">
+              <div class="task-row">
+                <input type="checkbox" data-done-id="${cId}" ${cDone ? 'checked' : ''} />
+                <div style="min-width:0;flex:1">
+                  <p class="task-title">🖼️ Carrusel #0${v.carrIdx + 1}: ${esc(carr.titulo)}</p>
+                  <p class="task-sub">${esc(v.note || '')} Toca cualquier foto para abrir/guardar.</p>
+                </div>
+              </div>
+              <div class="slides-strip">${thumbs}</div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" data-copy-carr-ig="${v.carrIdx}">📋 Caption IG</button>
+                <button type="button" class="btn" data-copy-carr-com="${v.carrIdx}">💬 1er Comentario</button>
+                <button type="button" class="btn" data-copy-carr-pin="${v.carrIdx}">📌 Pinterest</button>
+                <button type="button" class="btn" data-toggle-prev="${cId}">${cPrevOpen ? 'Ocultar' : 'Ver texto'}</button>
+              </div>
+              ${cPrevOpen ? `<div class="preview-cap">${esc(fullCaption)}</div>` : ''}
+            </div>
+          `;
+        } else {
+          carrHtml = `<div class="task-box"><p class="task-sub">${veoLoaded ? 'Carrusel no encontrado.' : 'Cargando captions de Carruseles...'}</p></div>`;
+        }
+
+        let reelHtml = '';
+        if (reel) {
+          const hook = ((reel.hookTop || '') + ' ' + (reel.hookTurn || '')).trim();
+          reelHtml = `
+            <div class="task-box ${rDone ? 'done' : ''}">
+              <div class="task-row">
+                <input type="checkbox" data-done-id="${rId}" ${rDone ? 'checked' : ''} />
+                <div style="min-width:0;flex:1">
+                  <p class="task-title">🎬 Reel #0${v.reelIdx + 1}: ${esc(hook || reel.id)}</p>
+                  <p class="task-sub">Archivo: <code>${esc(reel.outputFile || reel.id)}</code> · Sube a IG, TikTok, FB y YT Shorts.</p>
+                </div>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" data-copy-reel-cap="${v.reelIdx}">📋 Caption Reel</button>
+                <button type="button" class="btn" data-copy-reel-com="${v.reelIdx}">💬 1er Comentario</button>
+                <button type="button" class="btn" data-toggle-prev="${rId}">${rPrevOpen ? 'Ocultar' : 'Ver texto'}</button>
+              </div>
+              ${rPrevOpen ? `<div class="preview-cap">${esc(reel.caption || '')}</div>` : ''}
+            </div>
+          `;
+        } else {
+          reelHtml = `<div class="task-box"><p class="task-sub">${veoLoaded ? 'Reel no encontrado.' : 'Cargando captions de Reels...'}</p></div>`;
+        }
+
+        return carrHtml + reelHtml;
+      }
+
+      function renderSimpleTasks(list, emptyMsg) {
+        if (!list || !list.length) return `<div class="empty">${esc(emptyMsg)}</div>`;
+        return list.map(t => {
+          const isDone = Boolean(state.done[t.id]);
+          return `
+            <div class="task-box ${isDone ? 'done' : ''}">
+              <div class="task-row">
+                <input type="checkbox" data-done-id="${t.id}" ${isDone ? 'checked' : ''} />
+                <div style="min-width:0;flex:1">
+                  <p class="task-title">${esc(t.title)}</p>
+                  <p class="task-sub">${esc(t.detail)}</p>
+                </div>
+              </div>
+              ${t.url ? `<div class="btn-group"><a href="${t.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${esc(t.urlLabel || 'Abrir ↗')}</a></div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderHoyMode() {
+        const day = SCHEDULE.find(d => d.id === state.activeDay) || SCHEDULE[0];
+        const pr = getDayProgress(day);
+
+        const quickHtml = QUICK_LINKS.map((q, idx) =>
+          q.copy
+            ? `<button type="button" class="btn" data-quick-copy="${idx}">${esc(q.label)}</button>`
+            : `<a href="${q.href}" target="_blank" rel="noopener noreferrer" class="btn">${esc(q.label)}</a>`
+        ).join('');
+
+        const daysHtml = SCHEDULE.map(d => {
+          const p = getDayProgress(d);
+          return `
+            <button type="button" data-pick-day="${d.id}" class="day-pill ${d.id === day.id ? 'active' : ''}">
+              <div class="d1">${esc(d.short)}</div>
+              <div class="d2">${p.done}/${p.total} ${p.pct === 100 && p.total > 0 ? '✓' : ''}</div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="quick-bar">${quickHtml}</div>
+          <div class="day-strip">${daysHtml}</div>
+          <section class="day-banner">
+            <div class="day-banner-top">
+              <div>
+                <h2>${esc(day.label)}</h2>
+                <p>${esc(day.focus)}</p>
+              </div>
+              <span class="badge">${pr.done}/${pr.total} listas (${pr.pct}%)</span>
+            </div>
+            <div class="bar"><div class="fill" style="width:${pr.pct}%"></div></div>
+          </section>
+
+          <section class="station-grid">
+            <article class="proj-card">
+              <div class="proj-head">
+                <h3 class="proj-title"><span class="dot" style="background:var(--c1)"></span>VIDA EN ORDEN</h3>
+                <span class="badge">Captions 1 toque</span>
+              </div>
+              ${renderVeoColumn(day)}
+            </article>
+
+            <article class="proj-card">
+              <div class="proj-head">
+                <h3 class="proj-title"><span class="dot" style="background:var(--c4)"></span>Motivación</h3>
+                <span class="badge">iCloud + Mac</span>
+              </div>
+              ${renderSimpleTasks(day.motivacion, 'Libre hoy en Motivación 🙌')}
+            </article>
+
+            <article class="proj-card">
+              <div class="proj-head">
+                <h3 class="proj-title"><span class="dot" style="background:var(--c2)"></span>EducArte</h3>
+                <span class="badge">YouTube</span>
+              </div>
+              ${renderSimpleTasks(day.educarte, 'Libre hoy en EducArte 🙌')}
+            </article>
+          </section>
+        `;
+      }
+
+      // Kanban helpers
+      function parseCSV(text) {
+        const rows = []; let row = []; let field = ''; let inQuotes = false;
+        const clean = text.replace(/^\uFEFF/, '');
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i], next = clean[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') { field += '"'; i++; }
+            else if (ch === '"') inQuotes = false;
+            else field += ch;
+          } else {
+            if (ch === '"') inQuotes = true;
+            else if (ch === ',') { row.push(field); field = ''; }
+            else if (ch === '\r' && next === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; }
+            else if (ch === '\n' || ch === '\r') { row.push(field); rows.push(row); row = []; field = ''; }
+            else field += ch;
+          }
+        }
+        if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+        if (rows.length < 2) return [];
         const headers = rows[0].map(h => h.trim().toLowerCase());
-        return rows.slice(1)
-          .filter(r => r.some(cell => cell && cell.trim() !== ''))
-          .map(r => {
-            const obj = {};
-            headers.forEach((h, idx) => { obj[h] = (r[idx] || '').trim(); });
-            return obj;
-          });
+        return rows.slice(1).filter(r => r.some(c => c && c.trim() !== '')).map(r => {
+          const obj = {}; headers.forEach((h, idx) => { obj[h] = (r[idx] || '').trim(); }); return obj;
+        });
       }
 
       function normalizeColumn(val) {
@@ -453,53 +808,10 @@
         return GROUP_COLORS[item.grupo] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
       }
 
-      function renderNotesSection(visibleRows) {
-        const withNotes = visibleRows.filter(r => r.notas && r.notas.trim() !== '');
-        const listHtml = withNotes.length ? withNotes.map((r, idx) => {
-          const color = pickColor(r, idx);
-          return `
-            <div class="note-card">
-              <div class="note-proj">
-                <span class="dot" style="background:${color}"></span>
-                <span>${esc(r.proyecto)}</span>
-              </div>
-              <p class="note-text">${esc(r.notas)}</p>
-            </div>
-          `;
-        }).join('') : `
-          <div class="empty">
-            Todavía no hay notas escritas.<br><br>
-            Escribe en la columna <strong>notas</strong> de tu Google Sheet y aparecerán aquí en iPhone y Mac.
-          </div>
-        `;
-
-        return `
-          <aside id="notes-anchor" class="notes-panel">
-            <div class="notes-head">
-              <div>
-                <h2>📝 Mis notas</h2>
-                <div class="notes-sub">Leídas directo de tu Google Sheet</div>
-              </div>
-              <span class="count">${withNotes.length}</span>
-            </div>
-            <div class="note-list">${listHtml}</div>
-            <div class="notes-actions">
-              <a href="${SHEET_EDIT_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">✏️ Escribir o editar en la hoja</a>
-              ${withNotes.length ? `<button type="button" id="btn-copy-notes" class="btn">📋 Copiar notas para el chat</button>` : ''}
-            </div>
-          </aside>
-        `;
-      }
-
-      function render() {
+      function renderKanbanMode() {
         const groups = ['Todos'];
-        currentRows.forEach(r => {
-          if (r.grupo && !groups.includes(r.grupo)) groups.push(r.grupo);
-        });
-
-        const visible = selectedGroup === 'Todos'
-          ? currentRows
-          : currentRows.filter(r => r.grupo === selectedGroup);
+        sheetRows.forEach(r => { if (r.grupo && !groups.includes(r.grupo)) groups.push(r.grupo); });
+        const visible = selectedGroup === 'Todos' ? sheetRows : sheetRows.filter(r => r.grupo === selectedGroup);
 
         const filtersHtml = groups.map(g =>
           `<button type="button" data-group="${esc(g)}" class="chip ${g === selectedGroup ? 'active' : ''}">${esc(g)}</button>`
@@ -514,42 +826,23 @@
               <article class="card">
                 <div class="card-top">
                   <div>
-                    <h3 class="card-name">
-                      <span class="dot" style="background:${color}"></span>
-                      <span>${esc(c.proyecto)}</span>
-                    </h3>
+                    <h3 class="card-name"><span class="dot" style="background:${color}"></span><span>${esc(c.proyecto)}</span></h3>
                     <div class="card-date">${esc(c.fecha)}</div>
                   </div>
                   <div class="pct" style="color:${color}">${pct}%</div>
                 </div>
                 <div class="bar"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
-                <div class="box-inst">
-                  <div class="lbl">Último que pediste</div>
-                  <p>${esc(c.ultima_instruccion)}</p>
-                </div>
+                <div class="box-inst"><div class="lbl">Último que pediste</div><p>${esc(c.ultima_instruccion)}</p></div>
                 ${c.bloqueo ? `<div class="box-warn"><b>Pausa:</b> ${esc(c.bloqueo)}</div>` : ''}
-                <div>
-                  <div class="lbl">Qué hicimos</div>
-                  <p class="txt">${esc(c.que_hicimos)}</p>
-                </div>
-                <div class="box-next">
-                  <div class="lbl">Qué sigue</div>
-                  <p>${esc(c.que_sigue)}</p>
-                </div>
+                <div><div class="lbl">Qué hicimos</div><p class="txt">${esc(c.que_hicimos)}</p></div>
+                <div class="box-next"><div class="lbl">Qué sigue</div><p>${esc(c.que_sigue)}</p></div>
               </article>
             `;
           }).join('') : `<div class="empty">Nada aquí por ahora</div>`;
-
           return `
             <section class="col">
               <div class="col-head">
-                <div>
-                  <h2 class="col-title">
-                    <span class="dot" style="background:${col.dot}"></span>
-                    <span>${col.title}</span>
-                  </h2>
-                  <div class="col-desc">${col.desc}</div>
-                </div>
+                <div><h2 class="col-title"><span class="dot" style="background:${col.dot}"></span><span>${col.title}</span></h2><div class="col-desc">${col.desc}</div></div>
                 <span class="count">${items.length}</span>
               </div>
               ${cardsHtml}
@@ -557,90 +850,158 @@
           `;
         }).join('');
 
-        const notesCount = visible.filter(r => r.notas && r.notas.trim() !== '').length;
+        const withNotes = visible.filter(r => r.notas && r.notas.trim() !== '');
+        const notesHtml = withNotes.length ? withNotes.map((r, idx) => `
+          <div class="note-card">
+            <div class="card-name"><span class="dot" style="background:${pickColor(r, idx)}"></span><span>${esc(r.proyecto)}</span></div>
+            <p class="note-text">${esc(r.notas)}</p>
+          </div>
+        `).join('') : `<div class="empty">Sin notas en la hoja por ahora.</div>`;
 
+        return `
+          <div class="filters">${filtersHtml}</div>
+          <div class="layout">
+            <main class="board">${boardHtml}</main>
+            <aside class="notes-panel">
+              <div class="col-head">
+                <div><h2 class="col-title">📝 Mis notas</h2><div class="col-desc">${esc(lastSyncLabel || 'Google Sheet')}</div></div>
+                <span class="count">${withNotes.length}</span>
+              </div>
+              ${notesHtml}
+              <a href="${SHEET_EDIT_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%">✏️ Editar en Google Sheet ↗</a>
+            </aside>
+          </div>
+        `;
+      }
+
+      function render() {
         document.getElementById('root').innerHTML = `
           <header>
             <div>
               <h1>Mis Proyectos</h1>
-              <div class="meta">${esc(lastSyncLabel || 'Conectado a tu Google Sheet')}</div>
+              <div class="meta">Estación diaria (3 proyectos) + Tablero general</div>
             </div>
-            <div class="head-actions">
-              <button id="btn-jump-notes" type="button" class="btn">📝 Notas (${notesCount})</button>
-              <button id="btn-refresh" type="button" class="btn btn-primary">↻ Actualizar</button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="mode-tabs">
+                <button type="button" data-mode="hoy" class="mode-tab ${state.mode === 'hoy' ? 'active' : ''}">📅 Hoy</button>
+                <button type="button" data-mode="kanban" class="mode-tab ${state.mode === 'kanban' ? 'active' : ''}">📊 Tablero</button>
+              </div>
+              <button type="button" id="btn-sync-all" class="btn">↻</button>
             </div>
           </header>
-          ${lastError ? `<div class="err-bar">${esc(lastError)}</div>` : ''}
-          <div class="filters">${filtersHtml}</div>
-          <div class="layout">
-            <main class="board">${boardHtml}</main>
-            ${renderNotesSection(visible)}
-          </div>
+          ${state.mode === 'hoy' ? renderHoyMode() : renderKanbanMode()}
         `;
 
-        document.getElementById('btn-refresh').addEventListener('click', loadFromSheet);
-        document.getElementById('btn-jump-notes').addEventListener('click', () => {
-          const el = document.getElementById('notes-anchor');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.addEventListener('click', () => { state.mode = btn.dataset.mode; saveState(); render(); });
         });
-
-        document.querySelectorAll('[data-group]').forEach(btn => {
+        document.getElementById('btn-sync-all').addEventListener('click', () => {
+          loadVeoData();
+          loadSheet();
+          showToast('Actualizando...');
+        });
+        document.querySelectorAll('[data-pick-day]').forEach(btn => {
+          btn.addEventListener('click', () => { state.activeDay = btn.dataset.pickDay; saveState(); render(); });
+        });
+        document.querySelectorAll('[data-quick-copy]').forEach(btn => {
           btn.addEventListener('click', () => {
-            selectedGroup = btn.dataset.group;
+            const q = QUICK_LINKS[Number(btn.dataset.quickCopy)];
+            if (q && q.copy) copyText(q.copy, 'Enlace copiado');
+          });
+        });
+        document.querySelectorAll('[data-done-id]').forEach(cb => {
+          cb.addEventListener('change', () => { state.done[cb.dataset.doneId] = cb.checked; saveState(); render(); });
+        });
+        document.querySelectorAll('[data-toggle-prev]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.togglePrev;
+            state.openPreview[id] = !state.openPreview[id];
+            saveState();
             render();
           });
         });
-
-        const copyBtn = document.getElementById('btn-copy-notes');
-        if (copyBtn) {
-          copyBtn.addEventListener('click', () => {
-            const withNotes = visible.filter(r => r.notas && r.notas.trim() !== '');
-            const lines = ['Aquí van mis notas del tablero para seguirle:', ''];
-            withNotes.forEach(r => lines.push(`• [${r.proyecto}] ${r.notas}`));
-            copyText(lines.join('\n'), 'Notas copiadas');
+        document.querySelectorAll('[data-copy-carr-ig]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = veoCarrs[Number(btn.dataset.copyCarrIg)];
+            if (!c) return;
+            const tags = Array.isArray(c.hashtags) ? c.hashtags.join(' ') : (c.hashtags || '');
+            const txt = ((c.captionIG || '').trim() + (tags ? '\n\n' + tags.trim() : '')).trim();
+            copyText(txt, 'Caption IG + hashtags copiado');
           });
-        }
+        });
+        document.querySelectorAll('[data-copy-carr-com]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = veoCarrs[Number(btn.dataset.copyCarrCom)];
+            if (c) copyText(c.primerComentarioIG || '', '1er comentario copiado');
+          });
+        });
+        document.querySelectorAll('[data-copy-carr-pin]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = veoCarrs[Number(btn.dataset.copyCarrPin)];
+            if (!c) return;
+            const txt = (c.pinterestTitle || c.titulo || '') + '\n\n' + (c.pinterestDesc || '') + '\n\nhttps://karocris-design.github.io/vida-en-orden/';
+            copyText(txt.trim(), 'Título y descripción Pinterest copiados');
+          });
+        });
+        document.querySelectorAll('[data-copy-reel-cap]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = veoReels[Number(btn.dataset.copyReelCap)];
+            if (r) copyText(r.caption || '', 'Caption de Reel copiado');
+          });
+        });
+        document.querySelectorAll('[data-copy-reel-com]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = veoReels[Number(btn.dataset.copyReelCom)];
+            if (r) copyText(r.primerComentario || '', '1er comentario de Reel copiado');
+          });
+        });
+        document.querySelectorAll('[data-group]').forEach(btn => {
+          btn.addEventListener('click', () => { selectedGroup = btn.dataset.group; render(); });
+        });
       }
 
-      async function loadFromSheet() {
+      async function loadVeoData() {
         try {
-          const cached = localStorage.getItem(CACHE_KEY);
-          if (cached && currentRows.length === 0) {
-            currentRows = JSON.parse(cached);
-            lastSyncLabel = 'Actualizando desde tu hoja...';
-            render();
+          const [cRes, rRes] = await Promise.all([
+            fetch(CARR_JSON_URL + '?_t=' + Date.now(), { cache: 'no-store' }),
+            fetch(REELS_JSON_URL + '?_t=' + Date.now(), { cache: 'no-store' })
+          ]);
+          if (cRes.ok) {
+            const cd = await cRes.json();
+            veoCarrs = Array.isArray(cd) ? cd : (cd.carruseles || []);
+          }
+          if (rRes.ok) {
+            const rd = await rRes.json();
+            veoReels = Array.isArray(rd) ? rd : (rd.reels || []);
           }
         } catch (_) {}
-
-        try {
-          const res = await fetch(SHEET_CSV_URL + '&_t=' + Date.now(), {
-            method: 'GET',
-            credentials: 'omit',
-            cache: 'no-store'
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const csvText = await res.text();
-          const parsed = parseCSV(csvText);
-          if (!parsed.length) throw new Error('Hoja vacía');
-          currentRows = parsed;
-          lastError = '';
-          const hora = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-          lastSyncLabel = 'En vivo desde Google Sheets · ' + hora;
-          try { localStorage.setItem(CACHE_KEY, JSON.stringify(parsed)); } catch (_) {}
-          render();
-        } catch (err) {
-          lastError = 'No se pudo actualizar ahora (' + err.message + ').';
-          if (currentRows.length) {
-            lastSyncLabel = 'Mostrando última copia guardada';
-            render();
-          } else {
-            document.getElementById('root').innerHTML =
-              '<div class="center-msg">No se pudo leer tu Google Sheet (' + esc(err.message) + ').<br><br><button class="btn btn-primary" onclick="location.reload()">Reintentar</button></div>';
-          }
-        }
+        veoLoaded = true;
+        render();
       }
 
-      loadFromSheet();
+      async function loadSheet() {
+        try {
+          const cached = localStorage.getItem(CACHE_KEY);
+          if (cached && !sheetRows.length) sheetRows = JSON.parse(cached);
+        } catch (_) {}
+        try {
+          const res = await fetch(SHEET_CSV_URL + '&_t=' + Date.now(), { method: 'GET', credentials: 'omit', cache: 'no-store' });
+          if (res.ok) {
+            const parsed = parseCSV(await res.text());
+            if (parsed.length) {
+              sheetRows = parsed;
+              const hora = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+              lastSyncLabel = 'En vivo · ' + hora;
+              try { localStorage.setItem(CACHE_KEY, JSON.stringify(parsed)); } catch (_) {}
+              render();
+            }
+          }
+        } catch (_) {}
+      }
+
+      render();
+      loadVeoData();
+      loadSheet();
     })();
   </script>
 </body>
