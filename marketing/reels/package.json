@@ -13,6 +13,10 @@
     "render:02": "node generate-voice.mjs --only=Reel02-Dinero321 && remotion render src/index.ts Reel02-Dinero321 out/02-fugas-dinero.mp4",
     "render:03": "node generate-voice.mjs --only=Reel03-DescargaMental && remotion render src/index.ts Reel03-DescargaMental out/03-descarga-mental.mp4",
     "render:04": "node generate-voice.mjs --only=Reel04-DiaBase && remotion render src/index.ts Reel04-DiaBase out/04-dia-base-miercoles.mp4",
+    "render:05": "node generate-voice.mjs --only=Reel05-Gastas120Envio && remotion render src/index.ts Reel05-Gastas120Envio out/05-envio-vs-99.mp4",
+    "render:06": "node generate-voice.mjs --only=Reel06-TerapiaVsSistema && remotion render src/index.ts Reel06-TerapiaVsSistema out/06-800-vs-99.mp4",
+    "render:07": "node generate-voice.mjs --only=Reel07-PruebaSinRiesgo && remotion render src/index.ts Reel07-PruebaSinRiesgo out/07-dia1-sin-riesgo.mp4",
+    "render:08": "node generate-voice.mjs --only=Reel08-En30DiasIgual && remotion render src/index.ts Reel08-En30DiasIgual out/08-urgencia-30-dias.mp4",
     "render:all": "node render-all.mjs",
     "typecheck": "tsc --noEmit"
   },
