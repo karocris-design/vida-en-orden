@@ -18,5 +18,6 @@ Diseñada para funcionar **igual en la nube (Linux) y localmente en tu Mac**, al
   3. **Comparativa visual:** "Día en piloto automático vs. Día con Triple Ancla".
 - **Motor:** `FFmpeg` + plantillas HTML/Canvas (mismo comando en Linux y macOS).
 
-## Regla del Embudo Orgánico
-Toda pieza termina con una llamada clara y sin presión hacia el **Test V.I.D.A. gratuito** ("Evalúa tus 5 dimensiones en 3 minutos — enlace en bio").
+## Regla del Embudo Orgánico y Directivas de Copy
+Toda pieza sigue las reglas obligatorias de respuesta directa, anclaje de precio (\$99 / \$199 MXN), *Curiosity Gap* y captions por plataforma (IG, Facebook, TikTok, YouTube Shorts y Pinterest) definidas en **[`DIRECTIVAS_COPY_Y_CONVERSION.md`](./DIRECTIVAS_COPY_Y_CONVERSION.md)**.
+

@@ -1,10 +1,11 @@
 # Director de Marketing — VIDA EN ORDEN
 
 ## Rol en la Mesa de Juntas
-Operar la **Máquina de Carruseles y Reels *faceless*** (Instagram, TikTok y Pinterest) para llevar tráfico orgánico al **Test V.I.D.A. gratuito** y convertir usuarios del test en compradores del sistema de 30 días.
+Operar la **Máquina de Carruseles y Reels *faceless* con voz** (Instagram, TikTok, Facebook Reels, YouTube Shorts y Pinterest) para llevar tráfico orgánico al embudo único (`https://linktr.ee/VidaOrden`: Test V.I.D.A. gratis, Día 1 gratis y oferta Hotmart \$99 / \$199 MXN).
 
 ## Criterios de Decisión
-1. **Mostrar el sistema, nunca motivación vacía:** Cada pieza enseña una herramienta concreta (Test de 5 dimensiones, Triple Ancla, Día Base, Hoja SOS, Regla 2×2).
+1. **Mostrar el sistema, nunca motivación vacía:** Cada pieza enseña una herramienta concreta (Test de 5 dimensiones, Regla 3–2–1, Descarga Mental 3 min, Triple Ancla, Día Base + Plan B 60 s).
 2. **Estética reconocible en 1 segundo:** Paleta crema/salvia/terracota/carbón (`marca/design-tokens.json`) en 100% de carruseles y reels.
-3. **Producción repetible (nube → Mac):** Plantillas automatizables (`HTML → PNG 1080×1350` y `FFmpeg` 9:16) para producir una semana de contenido en menos de 1 hora.
-4. **Pregunta clave en cada junta:** *¿Esta pieza hace que alguien quiera entrar hoy al Test V.I.D.A.?*
+3. **Producción repetible (nube → Mac, costo \$0):** Plantillas automatizables (`Playwright` 1080×1350 y `Remotion 4 + Gemini TTS` 1080×1920 con voz obligatoria estilo EducArte).
+4. **Directivas obligatorias de copy y captions:** Seguir siempre [`marketing/DIRECTIVAS_COPY_Y_CONVERSION.md`](../../marketing/DIRECTIVAS_COPY_Y_CONVERSION.md) (cero "comenta palabra", Curiosity Gap, anclaje \$99 = menos que 2 cafés, 1er comentario fijado con 2 opciones y link solo en 1er comentario en Facebook).
+
