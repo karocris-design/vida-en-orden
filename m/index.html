@@ -377,6 +377,38 @@
     }
     .yt-meta { font-size: 11px; color: var(--muted); }
 
+  
+    .net-check {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .net-check input {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--ok);
+      cursor: pointer;
+    }
+    .net-check.checked {
+      background: rgba(22, 163, 74, 0.14);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .net-check.checked span {
+      text-decoration: line-through;
+    }
+
   </style>
 </head>
 <body>
@@ -454,6 +486,34 @@
           category: 'Educación'
         }
       ];
+
+
+      const MOT_SOCIAL = {
+        m_11_1: {
+          caption: 'No perdiste la fe de un día para otro. La fuiste cambiando por ruido, prisa y decisiones sin consultar a Dios.\n\nProverbios 3:5-6 no te pide entender todo el mapa, te pide volver a ponerlo a Él al frente hoy.\n\n📌 Guarda este video para volver a escucharlo cuando sientas que el día te jala para todos lados.\n\n#fepractica #disciplina #proverbios #caractercristiano #valordemotivacion',
+          comment: '¿Cuál de las 5 señales te tocó más hoy: vivir con prisa o decidir sin orar primero? 👇'
+        },
+        m_12_1: {
+          caption: 'No te falta tiempo para Dios ni para ordenarte. Lo que pasa es que el celular se queda con tus primeros 15 minutos.\n\nMarcos 1:35: antes del ruido, antes de los pendientes, Jesús buscaba dirección en silencio.\n\n📌 Guárdalo y prueba mañana dedicar tus primeros 15 minutos antes de abrir redes.\n\n#rutinamatutina #fepractica #disciplinadiaria #enfoque #valordemotivacion',
+          comment: 'Si mañana recuperas 15 minutos en silencio antes del celular, ¿a qué hora tendrías que levantarte? A) 5:30–6:00 am · B) 6:30–7:00 am 👇'
+        },
+        m_12_2: {
+          caption: 'No es flojera terminar cansado la semana. Es avanzar sin detenerte 10 minutos a evaluar qué sí te acercó a tu propósito y qué solo te robó energía.\n\nDesliza estas 6 láminas y haz tu cierre de semana con honestidad, disciplina y fe práctica.\n\n📌 Guarda este carrusel para revisarlo cada domingo antes de empezar la semana.\n\n#fepractica #disciplina #evaluatusemana #habitosdiarios #valordemotivacion',
+          comment: 'Al revisar tu semana hoy, ¿qué te pesó más? A) Distracciones pequeñas · B) Decir que sí a cosas que no eran prioridad 👇'
+        },
+        m_13_1: {
+          caption: 'No necesitas menos problemas para tener paz. Necesitas firmeza para no dejar que la ansiedad lleve el volante.\n\nFilipenses 4:6-7: la paz de Dios no llega cuando desaparecen las presiones, llega cuando decides soltarlas en oración y actuar con orden.\n\n📲 Envíale este video a alguien que hoy esté cargando demasiada presión en silencio.\n\n#pazcondios #fepractica #filipenses #fortaleza #valordemotivacion',
+          comment: '¿Qué te ayuda más cuando la presión sube? A) Orar 5 minutos en silencio · B) Escribir tus 3 pasos concretos del día 👇'
+        },
+        m_14_1: {
+          caption: 'No es solo traer sustento a casa. Tu familia necesita tu presencia real, no únicamente las sobras de tu cansancio.\n\nEfesios 6:4: el liderazgo más importante no se demuestra afuera, se construye al cruzar la puerta de tu casa.\n\n📌 Guarda este recordatorio para soltar el teléfono hoy al llegar con los tuyos.\n\n#familia #paternidad #fepractica #liderazgo #valordemotivacion',
+          comment: 'Hoy al llegar a casa, ¿qué vas a regalarle primero a los tuyos? A) 20 min sin celular · B) Una cena o plática sin prisas 👇'
+        },
+        m_15_1: {
+          caption: 'No es un descanso inocente quedarte viendo la pantalla hasta tarde. Es cambiar tu enfoque de mañana por 40 minutos de distracción hoy.\n\n1 Corintios 6:12: todo me es lícito, pero no me dejaré dominar por nada.\n\n📌 Guárdalo y pon hoy una hora fija para dejar el celular fuera de la cama.\n\n#autocontrol #disciplina #dominiopropio #fepractica #valordemotivacion',
+          comment: 'Siendo honestos, ¿qué te cuesta más soltar en la noche? A) Videos cortos sin fin · B) Mensajes y pendientes del trabajo 👇'
+        }
+      };
 
       const MOT_YT = {
         m_11_1: {
@@ -624,9 +684,9 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STATE_KEY);
-          if (raw) return JSON.parse(raw);
+          if (raw) { const p = JSON.parse(raw); p.netDone = p.netDone || {}; return p; }
         } catch (_) {}
-        return { mode: 'hoy', activeDay: 'vie-11', done: {}, openPreview: {} };
+        return { mode: 'hoy', activeDay: 'vie-11', done: {}, netDone: {}, openPreview: {} };
       }
 
       let state = loadState();
@@ -699,6 +759,17 @@
         return { done, total: ids.length, pct: ids.length ? Math.round((done / ids.length) * 100) : 0 };
       }
 
+
+      function renderNetChecklist(taskId, pills) {
+        if (!pills || !pills.length) return '';
+        const items = pills.map((label, idx) => {
+          const key = taskId + '__' + idx;
+          const isOn = Boolean(state.netDone && state.netDone[key]);
+          return `<label class="net-check ${isOn ? 'checked' : ''}"><input type="checkbox" data-net-task="${esc(taskId)}" data-net-total="${pills.length}" data-net-key="${esc(key)}" ${isOn ? 'checked' : ''} /><span>${esc(label)}</span></label>`;
+        }).join('');
+        return `<div class="net-row">${items}</div>`;
+      }
+
       function renderVeoColumn(day) {
         const v = day.veo;
         if (!v) return `<div class="empty">Sin publicación de VIDA EN ORDEN hoy</div>`;
@@ -749,11 +820,7 @@
                   <p class="task-sub">${esc(v.note || '')} Toca cualquier foto para abrir/guardar.</p>
                 </div>
               </div>
-              <div class="net-row">
-                <span class="net-pill">📸 Instagram</span>
-                <span class="net-pill">📘 Facebook</span>
-                <span class="net-pill">📌 Pinterest</span>
-              </div>
+              ${renderNetChecklist(cId, ['📸 Instagram', '📘 Facebook', '📌 Pinterest'])}
               <div class="net-tip">IG: música suave 10–15% + 2 Historias · FB: sin link en el post, link en 1er comentario · Pinterest: link a linktr.ee/VidaOrden</div>
               <div class="slides-strip">${thumbs}</div>
               <div class="btn-group">
@@ -783,12 +850,7 @@
                   <p class="task-sub">Archivo en Mac: <code>${esc(reel.outputFile || reel.id)}</code></p>
                 </div>
               </div>
-              <div class="net-row">
-                <span class="net-pill">📸 IG Reels</span>
-                <span class="net-pill">🎵 TikTok</span>
-                <span class="net-pill">📘 FB Reels</span>
-                <span class="net-pill">▶️ YT Shorts</span>
-              </div>
+              ${renderNetChecklist(rId, ['📸 IG Reels', '🎵 TikTok', '📘 FB Reels', '▶️ YT Shorts'])}
               <div class="net-tip">IG: música 10–15% + Historia · FB: link solo en 1er comentario · TikTok: portada en seg 0 · YT: pega título, desc y etiquetas abajo.</div>
               <div class="btn-group">
                 <button type="button" class="btn btn-primary" data-copy-reel-cap="${v.reelIdx}">📋 Caption IG/TT/FB</button>
@@ -847,6 +909,8 @@ ${esc(yt.tags)}</div>` : ''}
         return list.map(t => {
           const isDone = Boolean(state.done[t.id]);
           const net = getTaskNetworks(t, section);
+          const soc = MOT_SOCIAL[t.id] || null;
+          const socOpen = Boolean(state.openPreview[t.id + '_soc']);
           const yt = MOT_YT[t.id] || null;
           const ytOpen = Boolean(state.openPreview[t.id + '_yt']);
           return `
@@ -858,8 +922,19 @@ ${esc(yt.tags)}</div>` : ''}
                   <p class="task-sub">${esc(t.detail)}</p>
                 </div>
               </div>
-              <div class="net-row">${net.pills.map(p => `<span class="net-pill">${esc(p)}</span>`).join('')}</div>
+              ${renderNetChecklist(t.id, net.pills)}
               <div class="net-tip">${esc(net.tip)}</div>
+              ${soc ? `
+                <div class="btn-group">
+                  <button type="button" class="btn btn-primary" data-copy-mot-cap="${t.id}">📋 Caption IG/FB</button>
+                  <button type="button" class="btn" data-copy-mot-com="${t.id}">💬 1er Comentario</button>
+                  <button type="button" class="btn" data-toggle-prev="${t.id}_soc">${socOpen ? 'Ocultar' : 'Ver caption'}</button>
+                </div>
+                ${socOpen ? `<div class="preview-cap">${esc(soc.caption)}
+
+<b>1er Comentario:</b>
+${esc(soc.comment)}</div>` : ''}
+              ` : ''}
               ${yt ? `
                 <div class="yt-box">
                   <div class="yt-head">
@@ -1090,6 +1165,26 @@ ${esc(yt.tags)}</div>` : ''}
             if (q && q.copy) copyText(q.copy, 'Enlace copiado');
           });
         });
+
+        document.querySelectorAll('[data-net-key]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            state.netDone = state.netDone || {};
+            const key = cb.dataset.netKey;
+            const taskId = cb.dataset.netTask;
+            const total = Number(cb.dataset.netTotal || 0);
+            state.netDone[key] = cb.checked;
+            if (total > 0) {
+              let allOn = true;
+              for (let i = 0; i < total; i++) {
+                if (!state.netDone[taskId + '__' + i]) { allOn = false; break; }
+              }
+              state.done[taskId] = allOn;
+            }
+            saveState();
+            render();
+          });
+        });
+
         document.querySelectorAll('[data-done-id]').forEach(cb => {
           cb.addEventListener('change', () => { state.done[cb.dataset.doneId] = cb.checked; saveState(); render(); });
         });
@@ -1149,6 +1244,20 @@ ${esc(yt.tags)}</div>` : ''}
             if (y) copyText(y.tags, 'Etiquetas YT copiadas (listas para pegar)');
           });
         });
+
+        document.querySelectorAll('[data-copy-mot-cap]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const s = MOT_SOCIAL[btn.dataset.copyMotCap];
+            if (s) copyText(s.caption, 'Caption IG/FB (5 hashtags) copiado');
+          });
+        });
+        document.querySelectorAll('[data-copy-mot-com]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const s = MOT_SOCIAL[btn.dataset.copyMotCom];
+            if (s) copyText(s.comment, '1er comentario fijado copiado');
+          });
+        });
+
         document.querySelectorAll('[data-copy-mot-yt-title]').forEach(btn => {
           btn.addEventListener('click', () => {
             const y = MOT_YT[btn.dataset.copyMotYtTitle];
