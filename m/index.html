@@ -423,6 +423,8 @@
       const REELS_JSON_URL = '../marketing/reels/src/reels.json';
       const STATE_KEY = 'estacion_diaria_state_v2';
       const CACHE_KEY = 'kanban_sheet_cache_v4';
+      const FIREBASE_STATE_URL = 'https://centro-mando-3af39-default-rtdb.firebaseio.com/mando_c2026_k9v4/state.json';
+
 
       const QUICK_LINKS = [
         { label: '📋 Link Test V.I.D.A.', copy: 'https://karocris-design.github.io/vida-en-orden/' },
@@ -693,6 +695,8 @@
       let veoCarrs = [];
       let veoReels = [];
       let veoLoaded = false;
+      let cloudSyncLabel = '☁️ Conectando...';
+      let cloudSaveTimer = null;
 
       // Kanban state
       const COLUMNS = [
@@ -710,6 +714,68 @@
       function saveState() {
         try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {}
       }
+
+      async function loadCloudProgress() {
+        try {
+          const res = await fetch(FIREBASE_STATE_URL + '?_t=' + Date.now(), {
+            method: 'GET',
+            cache: 'no-store'
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remote = await res.json();
+          if (remote && (remote.done || remote.netDone)) {
+            state.done = remote.done || {};
+            state.netDone = remote.netDone || {};
+            saveState();
+            const hora = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+            cloudSyncLabel = '☁️ Sincronizado iPhone ↔ Mac · ' + hora;
+            render();
+          } else {
+            // Primera vez: subir lo que ya marcaste en este dispositivo
+            const hasLocal = Object.keys(state.done || {}).length > 0 || Object.keys(state.netDone || {}).length > 0;
+            if (hasLocal) {
+              await pushCloudProgress();
+            } else {
+              cloudSyncLabel = '☁️ Listo para sincronizar iPhone ↔ Mac';
+              render();
+            }
+          }
+        } catch (err) {
+          cloudSyncLabel = '☁️ Sin conexión (guardado local)';
+          render();
+        }
+      }
+
+      async function pushCloudProgress() {
+        cloudSyncLabel = '☁️ Guardando...';
+        try {
+          const payload = {
+            done: state.done || {},
+            netDone: state.netDone || {},
+            updatedAt: new Date().toISOString()
+          };
+          const res = await fetch(FIREBASE_STATE_URL, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const hora = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+          cloudSyncLabel = '☁️ Sincronizado iPhone ↔ Mac · ' + hora;
+          const metaEl = document.getElementById('sync-meta-line');
+          if (metaEl) metaEl.textContent = cloudSyncLabel;
+        } catch (err) {
+          cloudSyncLabel = '☁️ Error al guardar (revisa Reglas Firebase)';
+          const metaEl = document.getElementById('sync-meta-line');
+          if (metaEl) metaEl.textContent = cloudSyncLabel;
+        }
+      }
+
+      function scheduleCloudSave() {
+        clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = setTimeout(pushCloudProgress, 250);
+      }
+
 
       function esc(s) {
         return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1135,7 +1201,7 @@ ${esc(yt.tags)}</div>` : ''}
           <header>
             <div>
               <h1>Mis Proyectos</h1>
-              <div class="meta">Estación diaria (3 proyectos) + Tablero general</div>
+              <div id="sync-meta-line" class="meta">${esc(cloudSyncLabel)}</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <div class="mode-tabs">
@@ -1152,9 +1218,10 @@ ${esc(yt.tags)}</div>` : ''}
           btn.addEventListener('click', () => { state.mode = btn.dataset.mode; saveState(); render(); });
         });
         document.getElementById('btn-sync-all').addEventListener('click', () => {
+          loadCloudProgress();
           loadVeoData();
           loadSheet();
-          showToast('Actualizando...');
+          showToast('Sincronizando...');
         });
         document.querySelectorAll('[data-pick-day]').forEach(btn => {
           btn.addEventListener('click', () => { state.activeDay = btn.dataset.pickDay; saveState(); render(); });
@@ -1181,12 +1248,18 @@ ${esc(yt.tags)}</div>` : ''}
               state.done[taskId] = allOn;
             }
             saveState();
+            scheduleCloudSave();
             render();
           });
         });
 
         document.querySelectorAll('[data-done-id]').forEach(cb => {
-          cb.addEventListener('change', () => { state.done[cb.dataset.doneId] = cb.checked; saveState(); render(); });
+          cb.addEventListener('change', () => {
+            state.done[cb.dataset.doneId] = cb.checked;
+            saveState();
+            scheduleCloudSave();
+            render();
+          });
         });
         document.querySelectorAll('[data-toggle-prev]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1328,8 +1401,12 @@ ${esc(yt.tags)}</div>` : ''}
       }
 
       render();
+      loadCloudProgress();
       loadVeoData();
       loadSheet();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') loadCloudProgress();
+      });
     })();
   </script>
 </body>
