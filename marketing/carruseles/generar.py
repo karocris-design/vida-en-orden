@@ -353,6 +353,276 @@ def build_comic_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, 
 """
 
 
+def build_grid_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total: int) -> str:
+    def fmt_rich(txt: str) -> str:
+        # **texto** -> terracota acento negrita; ==texto== -> resaltador amarillo
+        s = esc(txt)
+        parts = s.split("**")
+        out = []
+        for i, p in enumerate(parts):
+            out.append(f'<span class="accent-word">{p}</span>' if i % 2 == 1 else p)
+        s = "".join(out)
+        hparts = s.split("==")
+        hout = []
+        for i, p in enumerate(hparts):
+            hout.append(f'<mark class="hl-mark">{p}</mark>' if i % 2 == 1 else p)
+        return "".join(hout).replace("\n", "<br/>")
+
+    eyebrow = slide.get("eyebrow", "")
+    headline = slide.get("headline", "")
+    sub = slide.get("sub", "")
+    bullets = slide.get("bullets", [])
+    closing = slide.get("closing", "")
+    badge = slide.get("badge", "")
+    img_path = slide.get("demoImage", "")
+    img_uri = load_data_uri(img_path) if img_path else ""
+
+    eyebrow_html = f'<div class="grid-eyebrow">{esc(eyebrow)}</div>' if eyebrow else ""
+    sub_html = f'<p class="grid-sub">{fmt_rich(sub)}</p>' if sub else ""
+    bullets_html = (
+        '<ul class="grid-checks">'
+        + "".join(
+            f'<li><span class="chk">✓</span><span>{fmt_rich(b)}</span></li>'
+            for b in bullets
+        )
+        + "</ul>"
+        if bullets
+        else ""
+    )
+    demo_html = (
+        f"""
+        <div class="grid-demo-frame">
+          <div class="grid-demo-notch"></div>
+          <img src="{img_uri}" alt="" />
+        </div>
+        """
+        if img_uri
+        else ""
+    )
+    closing_html = f'<p class="grid-closing">{fmt_rich(closing)}</p>' if closing else ""
+    badge_html = f'<div class="grid-badge">{esc(badge)}</div>' if badge else ""
+    footer_cue = "Guárdalo ↗" if idx == total - 1 else "Desliza →"
+
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    html, body {{
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }}
+    .grid-canvas {{
+      width: 1080px;
+      height: 1350px;
+      background-color: #FAF7F2;
+      background-image:
+        linear-gradient(to right, rgba(74, 93, 78, 0.085) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(74, 93, 78, 0.085) 1.5px, transparent 1.5px);
+      background-size: 44px 44px;
+      padding: 56px 70px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      color: #141412;
+    }}
+    .grid-top {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }}
+    .grid-brand {{
+      font-size: 24px;
+      font-weight: 700;
+      color: #4A5D4E;
+      letter-spacing: 0.02em;
+    }}
+    .grid-counter {{
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: #4A5D4E;
+      padding: 8px 20px;
+      border-radius: 999px;
+    }}
+    .grid-main {{
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      padding: 22px 0;
+    }}
+    .grid-eyebrow {{
+      display: inline-block;
+      align-self: flex-start;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(198, 125, 91, 0.14);
+      color: #9A4A27;
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }}
+    .grid-headline {{
+      font-size: {60 if img_uri else 72}px;
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      color: #141412;
+    }}
+    .accent-word {{
+      color: #C44D28;
+    }}
+    .hl-mark {{
+      background: #F6DF7B;
+      color: #141412;
+      padding: 2px 10px;
+      border-radius: 8px;
+    }}
+    .grid-sub {{
+      font-size: {34 if img_uri else 40}px;
+      font-weight: 600;
+      line-height: 1.28;
+      color: #36332E;
+    }}
+    .grid-checks {{
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 6px;
+    }}
+    .grid-checks li {{
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #141412;
+    }}
+    .chk {{
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #4A5D4E;
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }}
+    .grid-demo-frame {{
+      align-self: center;
+      width: 470px;
+      height: 670px;
+      border-radius: 44px;
+      background: #1C1C19;
+      padding: 14px;
+      box-shadow: 0 26px 60px rgba(20, 20, 18, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-top: 4px;
+    }}
+    .grid-demo-notch {{
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 22px;
+      border-radius: 999px;
+      background: #11110F;
+      z-index: 5;
+    }}
+    .grid-demo-frame img {{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 32px;
+      display: block;
+    }}
+    .grid-closing {{
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #141412;
+      border-left: 8px solid #C44D28;
+      padding-left: 22px;
+      margin-top: 8px;
+    }}
+    .grid-badge {{
+      display: inline-flex;
+      align-self: flex-start;
+      background: #4A5D4E;
+      color: #FFFFFF;
+      padding: 20px 36px;
+      border-radius: 999px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      box-shadow: 0 12px 28px rgba(74, 93, 78, 0.28);
+      margin-top: 6px;
+    }}
+    .grid-footer {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid rgba(74, 93, 78, 0.16);
+      padding-top: 22px;
+    }}
+    .grid-footer-brand {{
+      font-size: 22px;
+      font-weight: 700;
+      color: #4A5D4E;
+      letter-spacing: 0.04em;
+    }}
+    .grid-footer-cue {{
+      font-size: 24px;
+      font-weight: 800;
+      color: #C44D28;
+    }}
+  </style>
+</head>
+<body>
+  <div class="grid-canvas">
+    <header class="grid-top">
+      <span class="grid-brand">@vida.orden · {esc(carousel['pilar'])}</span>
+      <span class="grid-counter">{idx + 1:02d} / {total:02d}</span>
+    </header>
+    <main class="grid-main">
+      {eyebrow_html}
+      <h1 class="grid-headline">{fmt_rich(headline)}</h1>
+      {sub_html}
+      {demo_html}
+      {bullets_html}
+      {closing_html}
+      {badge_html}
+    </main>
+    <footer class="grid-footer">
+      <span class="grid-footer-brand">VIDA EN ORDEN · Menos ruido. Más vida.</span>
+      <span class="grid-footer-cue">{footer_cue}</span>
+    </footer>
+  </div>
+</body>
+</html>
+"""
+
+
 def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total: int) -> str:
     colors = tokens["colors"]
     accent = colors["dimensions"].get(carousel.get("accentDim", "mente"), colors["primary"])
@@ -360,6 +630,8 @@ def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total:
 
     if stype == "comic":
         return build_comic_slide_html(tokens, carousel, slide, idx, total)
+    if stype == "grid":
+        return build_grid_slide_html(tokens, carousel, slide, idx, total)
 
     is_dark_slide = stype in ("cover", "quote", "cta")
     bg_class = "theme-dark" if is_dark_slide else "theme-light"

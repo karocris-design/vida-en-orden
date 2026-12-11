@@ -330,85 +330,6 @@
       z-index: 99;
       box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
-  
-    .net-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
-    }
-    .net-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--fg);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .net-tip {
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--card);
-      border-left: 3px solid var(--accent);
-      padding: 6px 8px;
-      border-radius: 6px;
-    }
-    .yt-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .yt-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--fg);
-    }
-    .yt-meta { font-size: 11px; color: var(--muted); }
-
-  
-    .net-check {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--fg);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.15s ease;
-    }
-    .net-check input {
-      width: 15px;
-      height: 15px;
-      margin: 0;
-      accent-color: var(--ok);
-      cursor: pointer;
-    }
-    .net-check.checked {
-      background: rgba(22, 163, 74, 0.14);
-      border-color: var(--ok);
-      color: var(--ok);
-    }
-    .net-check.checked span {
-      text-decoration: line-through;
-    }
-
   </style>
 </head>
 <body>
@@ -423,8 +344,6 @@
       const REELS_JSON_URL = '../marketing/reels/src/reels.json';
       const STATE_KEY = 'estacion_diaria_state_v2';
       const CACHE_KEY = 'kanban_sheet_cache_v4';
-      const FIREBASE_STATE_URL = 'https://centro-mando-3af39-default-rtdb.firebaseio.com/mando_c2026_k9v4/state.json';
-
 
       const QUICK_LINKS = [
         { label: '📋 Link Test V.I.D.A.', copy: 'https://karocris-design.github.io/vida-en-orden/' },
@@ -437,119 +356,6 @@
       ];
 
       // 9-day publishing calendar (Dec 10 to Dec 18, 2026) — 3 live projects ONLY
-
-      const VEO_REEL_YT = [
-        {
-          title: 'No te falta disciplina: traes 25 pendientes #Shorts',
-          desc: 'Muchas veces llegas agotado a las 4 pm por traer 25 pendientes en la cabeza.\n\n👉 Haz gratis tu Test V.I.D.A. (3 min, sin crear cuenta) y prueba el Día 1 de la App aquí:\nhttps://linktr.ee/VidaOrden\n\n#vidaenorden #ordenmental #habitos',
-          tags: 'vida en orden, orden mental, ruido mental, disciplina, productividad simple, habitos diarios, ansiedad por pendientes, organizacion personal, mexico, shorts',
-          category: 'Educación'
-        },
-        {
-          title: 'No es tu sueldo: son $2,600 en fugas al mes #Shorts',
-          desc: 'Un envío por cansancio, un café y dos vueltas al OXXO pasan de $2,600 MXN al mes sin notarlo. Aprende la Regla 3-2-1 en 10 segundos al día.\n\n👉 Prueba gratis el Día 1 de la App (sin cuenta):\nhttps://linktr.ee/VidaOrden\n\n#finanzaspersonales #ordenfinanciero #vidaenorden',
-          tags: 'finanzas personales mexico, gastos hormiga, ahorro quincena, regla 3 2 1, control de gastos, dinero simple, vida en orden, orden financiero, shorts',
-          category: 'Educación'
-        },
-        {
-          title: 'Vacía tu cabeza en 3 minutos (sin otra agenda) #Shorts',
-          desc: 'No necesitas otra agenda bonita: necesitas sacar el ruido mental en 3 minutos antes de empezar el día.\n\n👉 Prueba gratis la Descarga Mental en el Día 1 de la App (sin crear cuenta):\nhttps://linktr.ee/VidaOrden\n\n#descargamental #claridadmental #vidaenorden',
-          tags: 'descarga mental, claridad mental, estres laboral, organizacion personal, productividad sin estres, salud mental practica, vida en orden, shorts',
-          category: 'Educación'
-        },
-        {
-          title: 'Por qué tu rutina siempre falla el miércoles #Shorts',
-          desc: 'Las rutinas perfectas se rompen al primer imprevisto. Arma un Día Base de 3 piezas + Plan B de 60 segundos.\n\n👉 Haz tu Test V.I.D.A. gratis y prueba el Día 1 aquí:\nhttps://linktr.ee/VidaOrden\n\n#rutinadiaria #habitos #vidaenorden',
-          tags: 'rutina diaria, habitos reales, dia base, productividad realista, como ser constante, organizacion diaria, vida en orden, shorts',
-          category: 'Educación'
-        },
-        {
-          title: '$120 en un envío vs $99 por ordenar tu mes #Shorts',
-          desc: 'Un envío por cansancio se va en 20 minutos. Ordenar tu mente, tu tiempo y tu dinero por 30 días cuesta $99 MXN (pago único, sin mensualidades).\n\n👉 Prueba gratis el Día 1 sin tarjeta:\nhttps://linktr.ee/VidaOrden\n\n#vidaenorden #finanzaspersonales #habitos',
-          tags: 'ordenar mi vida, sistema 30 dias, finanzas personales mexico, gastos hormiga, habitos diarios, productividad simple, vida en orden, shorts',
-          category: 'Educación'
-        },
-        {
-          title: 'Coaching de $800 vs sistema diario de $99 #Shorts',
-          desc: 'No necesitas pagar $800 por una sesión para empezar a ordenar tus días. Empieza en 10 minutos al día con la App + Libro de 30 días (pago único).\n\n👉 Prueba gratis el Día 1 aquí:\nhttps://linktr.ee/VidaOrden\n\n#crecimientopersonal #ordenpersonal #vidaenorden',
-          tags: 'crecimiento personal, desarrollo personal mexico, sistema de habitos, organizacion diaria, productividad, vida en orden, shorts',
-          category: 'Educación'
-        },
-        {
-          title: 'No me creas nada: prueba el Día 1 gratis hoy #Shorts',
-          desc: 'Sin crear cuenta, sin correo y sin tarjeta. Entra hoy al Día 1 de VIDA EN ORDEN y prueba en 3 minutos la Descarga Mental y el control de gastos.\n\n👉 Entra gratis aquí:\nhttps://linktr.ee/VidaOrden\n\n#vidaenorden #habitosdiarios #claridadmental',
-          tags: 'prueba gratis app habitos, orden mental, organizacion personal, test vida, descarga mental, vida en orden, productividad, shorts',
-          category: 'Educación'
-        },
-        {
-          title: 'En 30 días puedes seguir igual o llevar el control #Shorts',
-          desc: 'Si no cambias tu sistema hoy, dentro de 30 días vas a estar igual de saturado. Empieza con 10 minutos al día (pago único $99 MXN).\n\n👉 Prueba el Día 1 gratis aquí:\nhttps://linktr.ee/VidaOrden\n\n#vidaenorden #disciplina #cambioderutina',
-          tags: 'cambio de habitos, sistema 30 dias, disciplina diaria, dejar de procrastinar, orden personal, vida en orden, shorts',
-          category: 'Educación'
-        }
-      ];
-
-
-      const MOT_SOCIAL = {
-        m_11_1: {
-          caption: 'No perdiste la fe de un día para otro. La fuiste cambiando por ruido, prisa y decisiones sin consultar a Dios.\n\nProverbios 3:5-6 no te pide entender todo el mapa, te pide volver a ponerlo a Él al frente hoy.\n\n📌 Guarda este video para volver a escucharlo cuando sientas que el día te jala para todos lados.\n\n#fepractica #disciplina #proverbios #caractercristiano #valordemotivacion',
-          comment: '¿Cuál de las 5 señales te tocó más hoy: vivir con prisa o decidir sin orar primero? 👇'
-        },
-        m_12_1: {
-          caption: 'No te falta tiempo para Dios ni para ordenarte. Lo que pasa es que el celular se queda con tus primeros 15 minutos.\n\nMarcos 1:35: antes del ruido, antes de los pendientes, Jesús buscaba dirección en silencio.\n\n📌 Guárdalo y prueba mañana dedicar tus primeros 15 minutos antes de abrir redes.\n\n#rutinamatutina #fepractica #disciplinadiaria #enfoque #valordemotivacion',
-          comment: 'Si mañana recuperas 15 minutos en silencio antes del celular, ¿a qué hora tendrías que levantarte? A) 5:30–6:00 am · B) 6:30–7:00 am 👇'
-        },
-        m_12_2: {
-          caption: 'No es flojera terminar cansado la semana. Es avanzar sin detenerte 10 minutos a evaluar qué sí te acercó a tu propósito y qué solo te robó energía.\n\nDesliza estas 6 láminas y haz tu cierre de semana con honestidad, disciplina y fe práctica.\n\n📌 Guarda este carrusel para revisarlo cada domingo antes de empezar la semana.\n\n#fepractica #disciplina #evaluatusemana #habitosdiarios #valordemotivacion',
-          comment: 'Al revisar tu semana hoy, ¿qué te pesó más? A) Distracciones pequeñas · B) Decir que sí a cosas que no eran prioridad 👇'
-        },
-        m_13_1: {
-          caption: 'No necesitas menos problemas para tener paz. Necesitas firmeza para no dejar que la ansiedad lleve el volante.\n\nFilipenses 4:6-7: la paz de Dios no llega cuando desaparecen las presiones, llega cuando decides soltarlas en oración y actuar con orden.\n\n📲 Envíale este video a alguien que hoy esté cargando demasiada presión en silencio.\n\n#pazcondios #fepractica #filipenses #fortaleza #valordemotivacion',
-          comment: '¿Qué te ayuda más cuando la presión sube? A) Orar 5 minutos en silencio · B) Escribir tus 3 pasos concretos del día 👇'
-        },
-        m_14_1: {
-          caption: 'No es solo traer sustento a casa. Tu familia necesita tu presencia real, no únicamente las sobras de tu cansancio.\n\nEfesios 6:4: el liderazgo más importante no se demuestra afuera, se construye al cruzar la puerta de tu casa.\n\n📌 Guarda este recordatorio para soltar el teléfono hoy al llegar con los tuyos.\n\n#familia #paternidad #fepractica #liderazgo #valordemotivacion',
-          comment: 'Hoy al llegar a casa, ¿qué vas a regalarle primero a los tuyos? A) 20 min sin celular · B) Una cena o plática sin prisas 👇'
-        },
-        m_15_1: {
-          caption: 'No es un descanso inocente quedarte viendo la pantalla hasta tarde. Es cambiar tu enfoque de mañana por 40 minutos de distracción hoy.\n\n1 Corintios 6:12: todo me es lícito, pero no me dejaré dominar por nada.\n\n📌 Guárdalo y pon hoy una hora fija para dejar el celular fuera de la cama.\n\n#autocontrol #disciplina #dominiopropio #fepractica #valordemotivacion',
-          comment: 'Siendo honestos, ¿qué te cuesta más soltar en la noche? A) Videos cortos sin fin · B) Mensajes y pendientes del trabajo 👇'
-        }
-      };
-
-      const MOT_YT = {
-        m_11_1: {
-          title: '5 señales de que perdiste el rumbo sin notarlo #Shorts',
-          desc: 'Proverbios 3:5-6 · Fe práctica y disciplina para recuperar dirección hoy.\n\nGuarda este video para volver a escucharlo cuando el ruido te distraiga.\n\n#fepractica #disciplina #valordemotivacion',
-          tags: 'fe practica, disciplina cristiana, proverbios 3 5, motivacion hombres, proposito de vida, caracter cristiano, reflexion diaria, valor de motivacion, shorts',
-          category: 'Personas y blogs'
-        },
-        m_12_1: {
-          title: 'La rutina de 15 min antes del ruido del día #Shorts',
-          desc: 'Marcos 1:35 · Antes de abrir el celular, ordena tu corazón y tu enfoque.\n\nGuarda este video para aplicarlo mañana a primera hora.\n\n#rutinamatutina #fepractica #valordemotivacion',
-          tags: 'rutina de manana, marcos 1 35, disciplina diaria, fe y enfoque, habitos de hombres, devocional corto, valor de motivacion, shorts',
-          category: 'Personas y blogs'
-        },
-        m_13_1: {
-          title: 'No necesitas menos problemas, necesitas firmeza #Shorts',
-          desc: 'Filipenses 4:6-7 · La paz no llega cuando todo se calma, sino cuando entregas el control.\n\nEnvíaselo a alguien que hoy necesite este recordatorio.\n\n#pazconDios #fepractica #valordemotivacion',
-          tags: 'filipenses 4 6, paz interior, fe en tiempos dificiles, fortaleza espiritual, motivacion cristiana, reflexion corta, valor de motivacion, shorts',
-          category: 'Personas y blogs'
-        },
-        m_14_1: {
-          title: 'Tu casa necesita tu presencia, no solo tu cansancio #Shorts',
-          desc: 'Efesios 6:4 · Estar presente en casa vale más que cualquier distracción.\n\nGuarda este video para recordarlo al cruzar la puerta hoy.\n\n#familia #paternidad #valordemotivacion',
-          tags: 'efesios 6 4, padres presentes, familia cristiana, liderazgo en el hogar, disciplina y familia, reflexion para hombres, valor de motivacion, shorts',
-          category: 'Personas y blogs'
-        },
-        m_15_1: {
-          title: 'La pantalla de noche te roba la fuerza de mañana #Shorts',
-          desc: '1 Corintios 6:12 · Todo me es lícito, pero no me dejaré dominar por nada.\n\nGuarda este video y apaga la pantalla 30 minutos antes hoy.\n\n#disciplina #autocontrol #valordemotivacion',
-          tags: '1 corintios 6 12, dominio propio, dejar el celular de noche, disciplina personal, habitos nocturnos, fe practica, valor de motivacion, shorts',
-          category: 'Personas y blogs'
-        }
-      };
-
       const SCHEDULE = [
         {
           id: 'vie-11', short: 'Vie 11', label: 'Viernes 11 Dic · Mañana',
@@ -686,17 +492,15 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STATE_KEY);
-          if (raw) { const p = JSON.parse(raw); p.netDone = p.netDone || {}; return p; }
+          if (raw) return JSON.parse(raw);
         } catch (_) {}
-        return { mode: 'hoy', activeDay: 'vie-11', done: {}, netDone: {}, openPreview: {} };
+        return { mode: 'hoy', activeDay: 'vie-11', done: {}, openPreview: {} };
       }
 
       let state = loadState();
       let veoCarrs = [];
       let veoReels = [];
       let veoLoaded = false;
-      let cloudSyncLabel = '☁️ Conectando...';
-      let cloudSaveTimer = null;
 
       // Kanban state
       const COLUMNS = [
@@ -714,68 +518,6 @@
       function saveState() {
         try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {}
       }
-
-      async function loadCloudProgress() {
-        try {
-          const res = await fetch(FIREBASE_STATE_URL + '?_t=' + Date.now(), {
-            method: 'GET',
-            cache: 'no-store'
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const remote = await res.json();
-          if (remote && (remote.done || remote.netDone)) {
-            state.done = remote.done || {};
-            state.netDone = remote.netDone || {};
-            saveState();
-            const hora = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-            cloudSyncLabel = '☁️ Sincronizado iPhone ↔ Mac · ' + hora;
-            render();
-          } else {
-            // Primera vez: subir lo que ya marcaste en este dispositivo
-            const hasLocal = Object.keys(state.done || {}).length > 0 || Object.keys(state.netDone || {}).length > 0;
-            if (hasLocal) {
-              await pushCloudProgress();
-            } else {
-              cloudSyncLabel = '☁️ Listo para sincronizar iPhone ↔ Mac';
-              render();
-            }
-          }
-        } catch (err) {
-          cloudSyncLabel = '☁️ Sin conexión (guardado local)';
-          render();
-        }
-      }
-
-      async function pushCloudProgress() {
-        cloudSyncLabel = '☁️ Guardando...';
-        try {
-          const payload = {
-            done: state.done || {},
-            netDone: state.netDone || {},
-            updatedAt: new Date().toISOString()
-          };
-          const res = await fetch(FIREBASE_STATE_URL, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const hora = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-          cloudSyncLabel = '☁️ Sincronizado iPhone ↔ Mac · ' + hora;
-          const metaEl = document.getElementById('sync-meta-line');
-          if (metaEl) metaEl.textContent = cloudSyncLabel;
-        } catch (err) {
-          cloudSyncLabel = '☁️ Error al guardar (revisa Reglas Firebase)';
-          const metaEl = document.getElementById('sync-meta-line');
-          if (metaEl) metaEl.textContent = cloudSyncLabel;
-        }
-      }
-
-      function scheduleCloudSave() {
-        clearTimeout(cloudSaveTimer);
-        cloudSaveTimer = setTimeout(pushCloudProgress, 250);
-      }
-
 
       function esc(s) {
         return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -823,17 +565,6 @@
         const ids = getDayTaskIds(day);
         const done = ids.filter(id => Boolean(state.done[id])).length;
         return { done, total: ids.length, pct: ids.length ? Math.round((done / ids.length) * 100) : 0 };
-      }
-
-
-      function renderNetChecklist(taskId, pills) {
-        if (!pills || !pills.length) return '';
-        const items = pills.map((label, idx) => {
-          const key = taskId + '__' + idx;
-          const isOn = Boolean(state.netDone && state.netDone[key]);
-          return `<label class="net-check ${isOn ? 'checked' : ''}"><input type="checkbox" data-net-task="${esc(taskId)}" data-net-total="${pills.length}" data-net-key="${esc(key)}" ${isOn ? 'checked' : ''} /><span>${esc(label)}</span></label>`;
-        }).join('');
-        return `<div class="net-row">${items}</div>`;
       }
 
       function renderVeoColumn(day) {
@@ -886,11 +617,9 @@
                   <p class="task-sub">${esc(v.note || '')} Toca cualquier foto para abrir/guardar.</p>
                 </div>
               </div>
-              ${renderNetChecklist(cId, ['📸 Instagram', '📘 Facebook', '📌 Pinterest'])}
-              <div class="net-tip">IG: música suave 10–15% + 2 Historias · FB: sin link en el post, link en 1er comentario · Pinterest: link a linktr.ee/VidaOrden</div>
               <div class="slides-strip">${thumbs}</div>
               <div class="btn-group">
-                <button type="button" class="btn btn-primary" data-copy-carr-ig="${v.carrIdx}">📋 Caption IG/FB</button>
+                <button type="button" class="btn btn-primary" data-copy-carr-ig="${v.carrIdx}">📋 Caption IG</button>
                 <button type="button" class="btn" data-copy-carr-com="${v.carrIdx}">💬 1er Comentario</button>
                 <button type="button" class="btn" data-copy-carr-pin="${v.carrIdx}">📌 Pinterest</button>
                 <button type="button" class="btn" data-toggle-prev="${cId}">${cPrevOpen ? 'Ocultar' : 'Ver texto'}</button>
@@ -905,46 +634,21 @@
         let reelHtml = '';
         if (reel) {
           const hook = ((reel.hookTop || '') + ' ' + (reel.hookTurn || '')).trim();
-          const yt = VEO_REEL_YT[v.reelIdx] || null;
-          const ytOpen = Boolean(state.openPreview[rId + '_yt']);
           reelHtml = `
             <div class="task-box ${rDone ? 'done' : ''}">
               <div class="task-row">
                 <input type="checkbox" data-done-id="${rId}" ${rDone ? 'checked' : ''} />
                 <div style="min-width:0;flex:1">
                   <p class="task-title">🎬 Reel #0${v.reelIdx + 1}: ${esc(hook || reel.id)}</p>
-                  <p class="task-sub">Archivo en Mac: <code>${esc(reel.outputFile || reel.id)}</code></p>
+                  <p class="task-sub">Archivo: <code>${esc(reel.outputFile || reel.id)}</code> · Sube a IG, TikTok, FB y YT Shorts.</p>
                 </div>
               </div>
-              ${renderNetChecklist(rId, ['📸 IG Reels', '🎵 TikTok', '📘 FB Reels', '▶️ YT Shorts'])}
-              <div class="net-tip">IG: música 10–15% + Historia · FB: link solo en 1er comentario · TikTok: portada en seg 0 · YT: pega título, desc y etiquetas abajo.</div>
               <div class="btn-group">
-                <button type="button" class="btn btn-primary" data-copy-reel-cap="${v.reelIdx}">📋 Caption IG/TT/FB</button>
+                <button type="button" class="btn btn-primary" data-copy-reel-cap="${v.reelIdx}">📋 Caption Reel</button>
                 <button type="button" class="btn" data-copy-reel-com="${v.reelIdx}">💬 1er Comentario</button>
-                <button type="button" class="btn" data-toggle-prev="${rId}">${rPrevOpen ? 'Ocultar' : 'Ver caption'}</button>
+                <button type="button" class="btn" data-toggle-prev="${rId}">${rPrevOpen ? 'Ocultar' : 'Ver texto'}</button>
               </div>
               ${rPrevOpen ? `<div class="preview-cap">${esc(reel.caption || '')}</div>` : ''}
-              ${yt ? `
-                <div class="yt-box">
-                  <div class="yt-head">
-                    <span>▶️ Parámetros YouTube Shorts</span>
-                    <span class="yt-meta">Cat: ${esc(yt.category)}</span>
-                  </div>
-                  <div class="btn-group">
-                    <button type="button" class="btn btn-primary" data-copy-veo-yt-title="${v.reelIdx}">▶️ Título YT</button>
-                    <button type="button" class="btn" data-copy-veo-yt-desc="${v.reelIdx}">📝 Desc YT</button>
-                    <button type="button" class="btn" data-copy-veo-yt-tags="${v.reelIdx}">🏷️ Etiquetas YT</button>
-                    <button type="button" class="btn" data-toggle-prev="${rId}_yt">${ytOpen ? 'Ocultar' : 'Ver YT'}</button>
-                  </div>
-                  ${ytOpen ? `<div class="preview-cap"><b>Título:</b> ${esc(yt.title)}
-
-<b>Descripción:</b>
-${esc(yt.desc)}
-
-<b>Etiquetas:</b>
-${esc(yt.tags)}</div>` : ''}
-                </div>
-              ` : ''}
             </div>
           `;
         } else if (v.reelIdx >= 0) {
@@ -954,31 +658,10 @@ ${esc(yt.tags)}</div>` : ''}
         return carrHtml + reelHtml;
       }
 
-      function getTaskNetworks(t, section) {
-        if (section === 'educarte') {
-          if (t.id.includes('_2') || String(t.title).toLowerCase().includes('short')) {
-            return { pills: ['▶️ YT Shorts'], tip: 'Enlázalo como "Video relacionado" al video largo en YouTube Studio.' };
-          }
-          return { pills: ['▶️ YouTube'], tip: 'Desde YouTube Studio (@Educ_Arte25).' };
-        }
-        if (String(t.title).toLowerCase().includes('carrusel')) {
-          return { pills: ['📸 Instagram', '📘 Facebook'], tip: 'IG: música suave en tendencia + compartir en Historias hoy mismo.' };
-        }
-        if (String(t.title).toLowerCase().includes('corte') || String(t.title).toLowerCase().includes('producir')) {
-          return { pills: ['📊 Métricas / Mac'], tip: 'Revisión interna antes de producir el siguiente lote.' };
-        }
-        return { pills: ['📸 IG Reels', '📘 FB Reels', '▶️ YT Shorts'], tip: 'IG: 5 hashtags + Historia · FB: subir .srt + 1er comentario fijado · YT: pega título, desc y etiquetas abajo.' };
-      }
-
-      function renderSimpleTasks(list, emptyMsg, section) {
+      function renderSimpleTasks(list, emptyMsg) {
         if (!list || !list.length) return `<div class="empty">${esc(emptyMsg)}</div>`;
         return list.map(t => {
           const isDone = Boolean(state.done[t.id]);
-          const net = getTaskNetworks(t, section);
-          const soc = MOT_SOCIAL[t.id] || null;
-          const socOpen = Boolean(state.openPreview[t.id + '_soc']);
-          const yt = MOT_YT[t.id] || null;
-          const ytOpen = Boolean(state.openPreview[t.id + '_yt']);
           return `
             <div class="task-box ${isDone ? 'done' : ''}">
               <div class="task-row">
@@ -988,40 +671,6 @@ ${esc(yt.tags)}</div>` : ''}
                   <p class="task-sub">${esc(t.detail)}</p>
                 </div>
               </div>
-              ${renderNetChecklist(t.id, net.pills)}
-              <div class="net-tip">${esc(net.tip)}</div>
-              ${soc ? `
-                <div class="btn-group">
-                  <button type="button" class="btn btn-primary" data-copy-mot-cap="${t.id}">📋 Caption IG/FB</button>
-                  <button type="button" class="btn" data-copy-mot-com="${t.id}">💬 1er Comentario</button>
-                  <button type="button" class="btn" data-toggle-prev="${t.id}_soc">${socOpen ? 'Ocultar' : 'Ver caption'}</button>
-                </div>
-                ${socOpen ? `<div class="preview-cap">${esc(soc.caption)}
-
-<b>1er Comentario:</b>
-${esc(soc.comment)}</div>` : ''}
-              ` : ''}
-              ${yt ? `
-                <div class="yt-box">
-                  <div class="yt-head">
-                    <span>▶️ Parámetros YouTube Shorts</span>
-                    <span class="yt-meta">Cat: ${esc(yt.category)}</span>
-                  </div>
-                  <div class="btn-group">
-                    <button type="button" class="btn btn-primary" data-copy-mot-yt-title="${t.id}">▶️ Título YT</button>
-                    <button type="button" class="btn" data-copy-mot-yt-desc="${t.id}">📝 Desc YT</button>
-                    <button type="button" class="btn" data-copy-mot-yt-tags="${t.id}">🏷️ Etiquetas YT</button>
-                    <button type="button" class="btn" data-toggle-prev="${t.id}_yt">${ytOpen ? 'Ocultar' : 'Ver YT'}</button>
-                  </div>
-                  ${ytOpen ? `<div class="preview-cap"><b>Título:</b> ${esc(yt.title)}
-
-<b>Descripción:</b>
-${esc(yt.desc)}
-
-<b>Etiquetas:</b>
-${esc(yt.tags)}</div>` : ''}
-                </div>
-              ` : ''}
               ${t.url ? `<div class="btn-group"><a href="${t.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${esc(t.urlLabel || 'Abrir ↗')}</a></div>` : ''}
             </div>
           `;
@@ -1076,7 +725,7 @@ ${esc(yt.tags)}</div>` : ''}
                 <h3 class="proj-title"><span class="dot" style="background:var(--c4)"></span>Motivación</h3>
                 <span class="badge">iCloud + Mac</span>
               </div>
-              ${renderSimpleTasks(day.motivacion, 'Libre hoy en Motivación 🙌', 'motivacion')}
+              ${renderSimpleTasks(day.motivacion, 'Libre hoy en Motivación 🙌')}
             </article>
 
             <article class="proj-card">
@@ -1084,7 +733,7 @@ ${esc(yt.tags)}</div>` : ''}
                 <h3 class="proj-title"><span class="dot" style="background:var(--c2)"></span>EducArte</h3>
                 <span class="badge">YouTube</span>
               </div>
-              ${renderSimpleTasks(day.educarte, 'Libre hoy en EducArte 🙌', 'educarte')}
+              ${renderSimpleTasks(day.educarte, 'Libre hoy en EducArte 🙌')}
             </article>
           </section>
         `;
@@ -1201,7 +850,7 @@ ${esc(yt.tags)}</div>` : ''}
           <header>
             <div>
               <h1>Mis Proyectos</h1>
-              <div id="sync-meta-line" class="meta">${esc(cloudSyncLabel)}</div>
+              <div class="meta">Estación diaria (3 proyectos) + Tablero general</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <div class="mode-tabs">
@@ -1218,10 +867,9 @@ ${esc(yt.tags)}</div>` : ''}
           btn.addEventListener('click', () => { state.mode = btn.dataset.mode; saveState(); render(); });
         });
         document.getElementById('btn-sync-all').addEventListener('click', () => {
-          loadCloudProgress();
           loadVeoData();
           loadSheet();
-          showToast('Sincronizando...');
+          showToast('Actualizando...');
         });
         document.querySelectorAll('[data-pick-day]').forEach(btn => {
           btn.addEventListener('click', () => { state.activeDay = btn.dataset.pickDay; saveState(); render(); });
@@ -1232,34 +880,8 @@ ${esc(yt.tags)}</div>` : ''}
             if (q && q.copy) copyText(q.copy, 'Enlace copiado');
           });
         });
-
-        document.querySelectorAll('[data-net-key]').forEach(cb => {
-          cb.addEventListener('change', () => {
-            state.netDone = state.netDone || {};
-            const key = cb.dataset.netKey;
-            const taskId = cb.dataset.netTask;
-            const total = Number(cb.dataset.netTotal || 0);
-            state.netDone[key] = cb.checked;
-            if (total > 0) {
-              let allOn = true;
-              for (let i = 0; i < total; i++) {
-                if (!state.netDone[taskId + '__' + i]) { allOn = false; break; }
-              }
-              state.done[taskId] = allOn;
-            }
-            saveState();
-            scheduleCloudSave();
-            render();
-          });
-        });
-
         document.querySelectorAll('[data-done-id]').forEach(cb => {
-          cb.addEventListener('change', () => {
-            state.done[cb.dataset.doneId] = cb.checked;
-            saveState();
-            scheduleCloudSave();
-            render();
-          });
+          cb.addEventListener('change', () => { state.done[cb.dataset.doneId] = cb.checked; saveState(); render(); });
         });
         document.querySelectorAll('[data-toggle-prev]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1298,58 +920,6 @@ ${esc(yt.tags)}</div>` : ''}
             if (r) copyText(r.caption || '', 'Caption de Reel copiado');
           });
         });
-
-        document.querySelectorAll('[data-copy-veo-yt-title]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const y = VEO_REEL_YT[Number(btn.dataset.copyVeoYtTitle)];
-            if (y) copyText(y.title, 'Título YT Shorts copiado');
-          });
-        });
-        document.querySelectorAll('[data-copy-veo-yt-desc]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const y = VEO_REEL_YT[Number(btn.dataset.copyVeoYtDesc)];
-            if (y) copyText(y.desc, 'Descripción YT Shorts copiada');
-          });
-        });
-        document.querySelectorAll('[data-copy-veo-yt-tags]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const y = VEO_REEL_YT[Number(btn.dataset.copyVeoYtTags)];
-            if (y) copyText(y.tags, 'Etiquetas YT copiadas (listas para pegar)');
-          });
-        });
-
-        document.querySelectorAll('[data-copy-mot-cap]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const s = MOT_SOCIAL[btn.dataset.copyMotCap];
-            if (s) copyText(s.caption, 'Caption IG/FB (5 hashtags) copiado');
-          });
-        });
-        document.querySelectorAll('[data-copy-mot-com]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const s = MOT_SOCIAL[btn.dataset.copyMotCom];
-            if (s) copyText(s.comment, '1er comentario fijado copiado');
-          });
-        });
-
-        document.querySelectorAll('[data-copy-mot-yt-title]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const y = MOT_YT[btn.dataset.copyMotYtTitle];
-            if (y) copyText(y.title, 'Título YT Shorts copiado');
-          });
-        });
-        document.querySelectorAll('[data-copy-mot-yt-desc]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const y = MOT_YT[btn.dataset.copyMotYtDesc];
-            if (y) copyText(y.desc, 'Descripción YT Shorts copiada');
-          });
-        });
-        document.querySelectorAll('[data-copy-mot-yt-tags]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const y = MOT_YT[btn.dataset.copyMotYtTags];
-            if (y) copyText(y.tags, 'Etiquetas YT copiadas (listas para pegar)');
-          });
-        });
-
         document.querySelectorAll('[data-copy-reel-com]').forEach(btn => {
           btn.addEventListener('click', () => {
             const r = veoReels[Number(btn.dataset.copyReelCom)];
@@ -1401,12 +971,8 @@ ${esc(yt.tags)}</div>` : ''}
       }
 
       render();
-      loadCloudProgress();
       loadVeoData();
       loadSheet();
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') loadCloudProgress();
-      });
     })();
   </script>
 </body>
