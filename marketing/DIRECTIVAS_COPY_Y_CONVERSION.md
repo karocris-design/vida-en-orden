@@ -46,3 +46,25 @@ Manual oficial de respuesta directa, conversión y redacción de captions para *
 
 ## 4. Modo de Trabajo Diario
 - **Paso a paso, una plataforma a la vez:** Al ejecutar un día de publicación, entregar **una sola plataforma a la vez** con textos 100% listos para copiar y pegar, y esperar confirmación (*"listo"*) antes de pasar a la siguiente.
+
+---
+
+## 5. Estrategia de Compra en Minutos (3 Momentos Psicológicos)
+En *low-ticket* (\$99 / \$199 MXN), la compra ocurre en minutos cuando el perfil y el contenido cubren los **3 momentos psicológicos** sin fricción:
+
+1. **Momento del DESEO (*"Lo quiero"*):** mostrar resultado, estilo de vida de calma y el problema exacto que resuelve (Reels con voz + Carruseles Cómic de **Clara y Mateo**).
+2. **Momento de la DUDA (*"¿Será bueno y confiable?"*):** mostrar la App y el PDF **por dentro en vivo** + **capturas reales de WhatsApp con frase clave resaltada en amarillo** + Garantía Hotmart de 7 días.
+3. **Momento de la DECISIÓN (*"Ok, lo compro"*):** cero fricción — **Precio claro** (\$99 / \$199 MXN), **Link a 1 clic** (`linktr.ee/VidaOrden`), **Pago rápido** (Tarjeta, OXXO, PayPal) y **Entrega inmediata en 60 segundos** + **Order Bump** en Hotmart.
+
+### Regla de Perfil (3 Posts Fijados + 3 Historias Destacadas)
+- **Post Fijado #1 (DESEO):** Carrusel Cómic #09 (Clara y Mateo) o Carrusel #01 (Día Base).
+- **Post Fijado #2 (DUDA):** Carrusel #10 (`10-fijado-por-dentro` — pantallas reales de la App antes de pagar \$1).
+- **Post Fijado #3 (DECISIÓN):** Carrusel #11 (`11-fijado-precio-entrega` — \$99 vs \$199, OXXO/Tarjeta/PayPal, acceso en 60 s).
+- **3 Historias Destacadas:** `Empieza aquí` · `Por dentro` · `Precio y Pago` (y `Opiniones` en cuanto lleguen las primeras 5 capturas de WhatsApp).
+
+### Mezcla de Contenido 4-3-2-1 (por cada 10 piezas)
+- **4 piezas de DESEO** (Reels con voz + Cómic `type: "comic"` con Clara y Mateo).
+- **3 piezas de DUDA / PRUEBA** (Cuaderno Cuadriculado `type: "grid"` + pantallas por dentro + capturas con resaltador amarillo).
+- **2 piezas de DECISIÓN / OFERTA DIRECTA** (precio claro, anclaje \$99 vs \$199, entrega inmediata).
+- **1 pieza de INTERACCIÓN** (encuestas en Historias / Comunidad YT / preguntas de 2 opciones).
+
