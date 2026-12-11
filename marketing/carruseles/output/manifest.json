@@ -151,6 +151,25 @@
         "output/08-urgencia-30-dias/slide-05.png",
         "output/08-urgencia-30-dias/slide-06.png"
       ]
+    },
+    {
+      "id": "09-comic-fugas-quincena",
+      "numero": "09",
+      "pilar": "Cómic · Clara y Mateo · Dinero",
+      "titulo": "Cómic #01 (Clara y Mateo): ¿Otra vez sin quincena el día 12?",
+      "captionIG": "No es tu sueldo: son $2,600 MXN al mes en fugas invisibles (un café, dos envíos por cansancio y vueltas chicas al súper).\n\nSeguir en piloto automático te cuesta $2,600 al mes y estrés cada cierre de quincena. Ordenarlo hoy con la Regla 3-2-1 de VIDA EN ORDEN te cuesta $99 MXN — menos que dos cafés — pago único de por vida, sin mensualidades.\n\n📌 Guárdalo y prueba hoy mismo el Día 1 gratis o el Test V.I.D.A. de 3 minutos (sin crear cuenta ni tarjeta) en el enlace de @vida.orden (linktr.ee/VidaOrden).\n\n#vidaenorden #finanzaspersonales #quincena #regla321 #gastosconscientes #ahorroreal #menosruidomasvida",
+      "primerComentarioIG": "Con sinceridad: ¿qué fuga chica se te escapa más cada semana, envíos de comida por cansancio o cafés/antojos de paso? 👇 Prueba gratis el Día 1 y la Regla 3-2-1 (sin crear cuenta) en https://linktr.ee/VidaOrden",
+      "pinterestTitle": "¿Otra vez sin quincena el día 12? Frena $2,600 MXN/mes en fugas con la Regla 3-2-1",
+      "pinterestDesc": "Cómic de Clara y Mateo: descubre cómo detectar fugas invisibles de dinero en 10 segundos al día con VIDA EN ORDEN. Prueba gratis el Día 1 sin cuenta.",
+      "hashtags": "#vidaenorden #finanzaspersonales #quincena #regla321 #gastosconscientes #ahorroreal #menosruidomasvida",
+      "slides": [
+        "output/09-comic-fugas-quincena/slide-01.png",
+        "output/09-comic-fugas-quincena/slide-02.png",
+        "output/09-comic-fugas-quincena/slide-03.png",
+        "output/09-comic-fugas-quincena/slide-04.png",
+        "output/09-comic-fugas-quincena/slide-05.png",
+        "output/09-comic-fugas-quincena/slide-06.png"
+      ]
     }
   ]
 }

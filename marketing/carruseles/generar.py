@@ -177,10 +177,189 @@ def render_body(slide: dict, carousel: dict, accent: str) -> str:
     raise ValueError(f"Tipo de slide no soportado: {stype}")
 
 
+def build_comic_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total: int) -> str:
+    img_uri = load_data_uri(slide.get("image", ""))
+    left_text = slide.get("leftText", "")
+    right_text = slide.get("rightText", "")
+    highlight_cta = slide.get("highlightCta", "")
+    left_size = slide.get("leftSize", 44)
+    right_size = slide.get("rightSize", 42)
+    left_top = slide.get("leftTop", 155)
+    right_top = slide.get("rightTop", 230)
+
+    def fmt_lines(txt: str) -> str:
+        # Permite resaltar frases con **texto** en negrita
+        parts = esc(txt).split("**")
+        out = []
+        for i, p in enumerate(parts):
+            out.append(f"<strong>{p}</strong>" if i % 2 == 1 else p)
+        return "".join(out).replace("\n", "<br/>")
+
+    cta_html = (
+        f'<div class="comic-cta-highlight">{fmt_lines(highlight_cta)}</div>'
+        if highlight_cta
+        else ""
+    )
+
+    left_block = f"""
+      <div class="speech left" style="top: {left_top}px; font-size: {left_size}px;">
+        <div class="speech-text">{fmt_lines(left_text)}</div>
+        {cta_html}
+        <svg class="tail tail-left" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 6 C14 48, 34 82, 74 92" stroke="#1F1F1C" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    """ if left_text else ""
+
+    right_block = f"""
+      <div class="speech right" style="top: {right_top}px; font-size: {right_size}px;">
+        <div class="speech-text">{fmt_lines(right_text)}</div>
+        <svg class="tail tail-right" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M68 6 C76 48, 56 82, 16 92" stroke="#1F1F1C" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    """ if right_text else ""
+
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    html, body {{
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #FAF7F2;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }}
+    .comic-canvas {{
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      background: #FAF7F2;
+      overflow: hidden;
+    }}
+    .comic-art {{
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 42px;
+      width: 1080px;
+      height: 1308px;
+      object-fit: cover;
+      object-position: center bottom;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }}
+    .comic-top {{
+      position: absolute;
+      top: 44px;
+      left: 60px;
+      right: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }}
+    .comic-handle {{
+      font-size: 24px;
+      font-weight: 700;
+      color: #4A5D4E;
+      letter-spacing: 0.02em;
+    }}
+    .comic-num {{
+      font-size: 24px;
+      font-weight: 700;
+      color: #4A5D4E;
+    }}
+    .speech {{
+      position: absolute;
+      z-index: 10;
+      color: #141412;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      text-align: center;
+    }}
+    .speech strong {{
+      font-weight: 800;
+      color: #141412;
+    }}
+    .speech.left {{
+      left: 48px;
+      width: 500px;
+    }}
+    .speech.right {{
+      right: 48px;
+      width: 455px;
+    }}
+    .comic-cta-highlight {{
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 24px;
+      border-radius: 14px;
+      background: #F4D9B6;
+      color: #141412;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.2;
+      box-shadow: 0 4px 0 rgba(198, 125, 91, 0.35);
+    }}
+    .tail {{
+      display: block;
+      width: 72px;
+      height: 78px;
+      margin-top: 10px;
+    }}
+    .tail-left {{
+      margin-left: 145px;
+    }}
+    .tail-right {{
+      margin-left: auto;
+      margin-right: 120px;
+    }}
+    .comic-footer {{
+      position: absolute;
+      bottom: 26px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 600;
+      color: #4A5D4E;
+      letter-spacing: 0.03em;
+      z-index: 10;
+    }}
+  </style>
+</head>
+<body>
+  <div class="comic-canvas">
+    <img class="comic-art" src="{img_uri}" alt="" />
+    <header class="comic-top">
+      <span class="comic-handle">@vida.orden</span>
+      <span class="comic-num">({idx + 1:02d})</span>
+    </header>
+    {left_block}
+    {right_block}
+    <footer class="comic-footer">VIDA EN ORDEN · Menos ruido. Más vida.</footer>
+  </div>
+</body>
+</html>
+"""
+
+
 def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total: int) -> str:
     colors = tokens["colors"]
     accent = colors["dimensions"].get(carousel.get("accentDim", "mente"), colors["primary"])
     stype = slide["type"]
+
+    if stype == "comic":
+        return build_comic_slide_html(tokens, carousel, slide, idx, total)
 
     is_dark_slide = stype in ("cover", "quote", "cta")
     bg_class = "theme-dark" if is_dark_slide else "theme-light"
