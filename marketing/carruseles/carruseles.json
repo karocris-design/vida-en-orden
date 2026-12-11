@@ -672,6 +672,83 @@
       "primerComentarioIG": "Con sinceridad: ¿cuántas semanas llevas diciendo \"el lunes me organizo\"? 👇 Hoy puedes probar gratis el Test de 3 min o empezar tus 30 días por $99 MXN: linktr.ee/VidaOrden",
       "pinterestTitle": "Si no cambias tu sistema hoy, en 30 días seguirás igual de saturado",
       "pinterestDesc": "Deja de esperar la semana perfecta. Empieza hoy un sistema de 10 minutos al día con Plan B de 60 segundos por $99 MXN (pago único)."
+    },
+    {
+      "id": "09-comic-fugas-quincena",
+      "numero": "09",
+      "pilar": "Cómic · Clara y Mateo · Dinero",
+      "accentDim": "dinero",
+      "coverImage": "assets/comic-09/slide-01.jpg",
+      "conceptImage": "assets/bg-pausa-warm.jpg",
+      "titulo": "Cómic #01 (Clara y Mateo): ¿Otra vez sin quincena el día 12?",
+      "captionIG": "No es tu sueldo: son $2,600 MXN al mes en fugas invisibles (un café, dos envíos por cansancio y vueltas chicas al súper).\n\nSeguir en piloto automático te cuesta $2,600 al mes y estrés cada cierre de quincena. Ordenarlo hoy con la Regla 3-2-1 de VIDA EN ORDEN te cuesta $99 MXN — menos que dos cafés — pago único de por vida, sin mensualidades.\n\n📌 Guárdalo y prueba hoy mismo el Día 1 gratis o el Test V.I.D.A. de 3 minutos (sin crear cuenta ni tarjeta) en el enlace de @vida.orden (linktr.ee/VidaOrden).\n\n#vidaenorden #finanzaspersonales #quincena #regla321 #gastosconscientes #ahorroreal #menosruidomasvida",
+      "hashtags": "#vidaenorden #finanzaspersonales #quincena #regla321 #gastosconscientes #ahorroreal #menosruidomasvida",
+      "slides": [
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-01.jpg",
+          "leftText": "¿Otra vez llegaste sin dinero al día 12?",
+          "rightText": "Sí… y eso que este mes no compré nada caro.",
+          "leftTop": 150,
+          "rightTop": 215,
+          "leftSize": 46,
+          "rightSize": 42
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-02.jpg",
+          "leftText": "¿Y en qué se te fue la quincena?",
+          "rightText": "Puros gastos chicos: cafés, un par de envíos por cansancio…",
+          "leftTop": 165,
+          "rightTop": 190,
+          "leftSize": 45,
+          "rightSize": 40
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-03.jpg",
+          "leftText": "Ahí está el problema: esas “cosas chicas” suman **$2,600 al mes**.",
+          "rightText": "¿$2,600?! ¿Y cómo freno eso sin un Excel eterno?",
+          "leftTop": 140,
+          "rightTop": 210,
+          "leftSize": 42,
+          "rightSize": 40
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-04.jpg",
+          "leftText": "Con la **Regla 3–2–1**: anotas 1 gasto en 10 seg y eliges **Necesario (3)**, **Útil (2)** o **Impulso (1)**.",
+          "rightText": "¿Solo 10 segundos al día? ¿Dónde la consigo?",
+          "leftTop": 125,
+          "rightTop": 210,
+          "leftSize": 39,
+          "rightSize": 40
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-05.jpg",
+          "leftText": "En **VIDA EN ORDEN**. Pruebas el Día 1 gratis sin cuenta, y los 30 días cuestan **$99 MXN** (menos que dos cafés, pago único).",
+          "rightText": "¿Sin tarjeta ni mensualidades?",
+          "leftTop": 115,
+          "rightTop": 235,
+          "leftSize": 37,
+          "rightSize": 42
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-06.jpg",
+          "leftText": "¡Cero riesgo! Entra al enlace de **@vida.orden** y haz tu Test gratis o tu Día 1 hoy.",
+          "highlightCta": "linktr.ee/VidaOrden · $99 pago único",
+          "rightText": "¡Entrando ahorita mismo!",
+          "leftTop": 115,
+          "rightTop": 255,
+          "leftSize": 38,
+          "rightSize": 44
+        }
+      ],
+      "primerComentarioIG": "Con sinceridad: ¿qué fuga chica se te escapa más cada semana, envíos de comida por cansancio o cafés/antojos de paso? 👇 Prueba gratis el Día 1 y la Regla 3-2-1 (sin crear cuenta) en https://linktr.ee/VidaOrden",
+      "pinterestTitle": "¿Otra vez sin quincena el día 12? Frena $2,600 MXN/mes en fugas con la Regla 3-2-1",
+      "pinterestDesc": "Cómic de Clara y Mateo: descubre cómo detectar fugas invisibles de dinero en 10 segundos al día con VIDA EN ORDEN. Prueba gratis el Día 1 sin cuenta."
     }
   ]
 }
