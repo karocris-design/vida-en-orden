@@ -17,6 +17,10 @@
     "render:06": "node generate-voice.mjs --only=Reel06-TerapiaVsSistema && remotion render src/index.ts Reel06-TerapiaVsSistema out/06-800-vs-99.mp4",
     "render:07": "node generate-voice.mjs --only=Reel07-PruebaSinRiesgo && remotion render src/index.ts Reel07-PruebaSinRiesgo out/07-dia1-sin-riesgo.mp4",
     "render:08": "node generate-voice.mjs --only=Reel08-En30DiasIgual && remotion render src/index.ts Reel08-En30DiasIgual out/08-urgencia-30-dias.mp4",
+    "render:09": "node generate-voice.mjs --only=Reel09-Entrega60Segundos && remotion render src/index.ts Reel09-Entrega60Segundos out/09-compra-en-60-seg.mp4",
+    "render:10": "node generate-voice.mjs --only=Reel10-OxxoYTarjeta && remotion render src/index.ts Reel10-OxxoYTarjeta out/10-por-dentro-sin-humo.mp4",
+    "render:11": "node generate-voice.mjs --only=Reel11-QuincenaApretada && remotion render src/index.ts Reel11-QuincenaApretada out/11-quincena-dia-12.mp4",
+    "render:12": "node generate-voice.mjs --only=Reel12-Plan99vs199 && remotion render src/index.ts Reel12-Plan99vs199 out/12-99-vs-199-completo.mp4",
     "render:all": "node render-all.mjs",
     "typecheck": "tsc --noEmit"
   },

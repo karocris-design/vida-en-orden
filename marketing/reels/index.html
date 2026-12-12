@@ -313,8 +313,9 @@
 
     <div class="filters">
       <button class="filter-btn active" data-filter="all">Todos (<span id="count-all">0</span>)</button>
-      <button class="filter-btn" data-filter="lote1">Lote 1 · Diagnóstico (01–04)</button>
-      <button class="filter-btn" data-filter="lote2">Lote 2 · Venta Directa (05–08)</button>
+      <button class="filter-btn" data-filter="lote1">Lote 1 (01–04)</button>
+      <button class="filter-btn" data-filter="lote2">Lote 2 · Venta (05–08)</button>
+      <button class="filter-btn" data-filter="lote3">Lote 3 · Venta Directa (09–12)</button>
     </div>
 
     <div id="list">Cargando Reels…</div>
@@ -367,13 +368,16 @@
     function render() {
       const items = allReels.filter((r, idx) => {
         if (currentFilter === 'lote1') return idx < 4;
-        if (currentFilter === 'lote2') return idx >= 4;
+        if (currentFilter === 'lote2') return idx >= 4 && idx < 8;
+        if (currentFilter === 'lote3') return idx >= 8;
         return true;
       });
 
       listEl.innerHTML = items.map((reel) => {
         const num = allReels.indexOf(reel) + 1;
-        const isLote2 = num >= 5;
+        const numPad = String(num).padStart(2, '0');
+        const isSales = num >= 5;
+        const loteLabel = num >= 9 ? 'Lote 3 · Cierre' : (num >= 5 ? 'Lote 2 · Venta' : 'Lote 1 · Test');
         const idx = allReels.indexOf(reel);
         return `
           <article class="card">
@@ -381,7 +385,7 @@
               <img class="thumb" src="./public/${escapeHtml(reel.demoImage)}" alt="${escapeHtml(reel.demoLabel)}" loading="lazy" />
               <div style="flex:1; min-width:0;">
                 <div class="meta-row">
-                  <span class="badge ${isLote2 ? 'sales' : ''}">${isLote2 ? 'Lote 2 · Venta' : 'Lote 1 · Test'} #0${num}</span>
+                  <span class="badge ${isSales ? 'sales' : ''}">${loteLabel} #${numPad}</span>
                   <span class="file-tag">${escapeHtml(reel.outputFile)}</span>
                 </div>
                 <h2 class="hook-title">${escapeHtml(reel.hookTop)} ${escapeHtml(reel.hookTurn)}</h2>
