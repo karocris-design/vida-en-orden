@@ -409,6 +409,80 @@
       text-decoration: line-through;
     }
 
+  
+    .after-box {
+      background: rgba(15, 118, 110, 0.07);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .after-box {
+        background: rgba(45, 212, 191, 0.08);
+        border-color: rgba(45, 212, 191, 0.28);
+      }
+    }
+    .after-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--c1);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .after-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .after-step.done { opacity: 0.55; }
+    .after-step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .after-step-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--ok);
+      flex-shrink: 0;
+    }
+    .after-step-title { font-size: 13px; font-weight: 700; margin: 0; }
+    .after-step.done .after-step-title { text-decoration: line-through; color: var(--muted); }
+    .after-quote {
+      font-size: 12px;
+      color: var(--fg);
+      background: var(--card-inner);
+      border-radius: 8px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+    }
+    .story-mini {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .story-mini img {
+      width: 44px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -550,6 +624,75 @@
         }
       };
 
+
+      const VEO_AFTER = {
+        'vie-11': {
+          h1Text: 'Nuevo post arriba 👆\nSi hoy sientes la cabeza llena de pendientes, mira esto en 20 segundos.',
+          h2Img: '../marketing/historias/output/04-app-descarga-mental.png',
+          h2Poll: 'Pregunta de encuesta:\n¿Cómo llegas hoy a las 4 de la tarde?\nOpción 1: Cabeza saturada 😵‍💫\nOpción 2: Con claridad y calma 🌿',
+          h2Sticker: 'Agrega sticker de Enlace → https://linktr.ee/VidaOrden (texto: "Prueba gratis Día 1")'
+        },
+        'sab-12': {
+          h1Text: 'Nuevo arriba 👆\nNo te falta fuerza de voluntad, te falta un Día Base sencillo.',
+          h2Img: '../marketing/historias/output/03-test-gratis-radar.png',
+          h2Poll: 'Pregunta de encuesta:\n¿Qué se te desordena primero en la semana?\nOpción 1: Mis horarios y tiempo ⏰\nOpción 2: Mi mente y pendientes 🧠',
+          h2Sticker: 'Agrega sticker de Enlace → https://linktr.ee/VidaOrden (texto: "Haz tu Test gratis")'
+        },
+        'dom-13': {
+          h1Text: 'Nuevo video arriba 👆\nA veces un envío de $120 se va en 20 min... mira esta alternativa.',
+          h2Img: '../marketing/historias/output/05-app-dinero-321.png',
+          h2Poll: 'Pregunta de encuesta:\n¿Sabes exactamente cuánto se te va en gastos hormiga al mes?\nOpción 1: Ni idea, mejor ni veo 😅\nOpción 2: Sí lo tengo medido ✅',
+          h2Sticker: 'Agrega sticker de Enlace → https://linktr.ee/VidaOrden (texto: "Ver App $99")'
+        },
+        'lun-14': {
+          h1Text: 'Arrancando la semana sin ruido 👆\nToca el post para verlo completo.',
+          h2Img: '../marketing/historias/output/01-empieza-aqui-pantalla-1.png',
+          h2Poll: 'Pregunta de encuesta:\n¿Cuál área quieres ordenar esta semana?\nOpción 1: Mente y enfoque 🧠\nOpción 2: Dinero y quincena 💸',
+          h2Sticker: 'Agrega sticker de Enlace → https://linktr.ee/VidaOrden (texto: "Empieza gratis hoy")'
+        },
+        'mar-15': {
+          h1Text: 'Nuevo arriba 👆\nNo necesitas pagar $800 para empezar a ordenar tus días.',
+          h2Img: '../marketing/historias/output/02-empieza-aqui-pantalla-2.png',
+          h2Poll: 'Pregunta de encuesta:\n¿Te gustaría probar el Día 1 gratis sin crear cuenta?\nOpción 1: Sí, pásame el link 👇\nOpción 2: Ya hice el Test ✅',
+          h2Sticker: 'Agrega sticker de Enlace → https://linktr.ee/VidaOrden (texto: "Abrir Día 1 gratis")'
+        },
+        'mie-16': {
+          h1Text: 'No me creas nada, pruébalo gratis hoy 👆 (3 minutos, sin cuenta).',
+          h2Img: '../marketing/historias/output/03-test-gratis-radar.png',
+          h2Poll: 'Pregunta de encuesta:\n¿Tienes 10 minutos al día para ordenar tu semana?\nOpción 1: Sí, 10 min sí puedo 💪\nOpción 2: Me cuesta empezar 😅',
+          h2Sticker: 'Agrega sticker de Enlace → https://linktr.ee/VidaOrden (texto: "Probar Día 1 gratis")'
+        },
+        'jue-17': {
+          h1Text: 'Último post de la serie arriba 👆\nEn 30 días puedes estar igual... o llevar el volante.',
+          h2Img: '../marketing/historias/output/04-app-descarga-mental.png',
+          h2Poll: 'Pregunta de encuesta:\n¿Arrancamos tus 30 días en orden hoy?\nOpción 1: Voy con el Día 1 gratis 🌿\nOpción 2: Quiero el sistema completo ✅',
+          h2Sticker: 'Agrega sticker de Enlace → https://linktr.ee/VidaOrden (texto: "Entrar a VIDA EN ORDEN")'
+        }
+      };
+
+      const MOT_AFTER = {
+        'vie-11': {
+          h1Text: 'Nuevo estilo arriba 👆\n25 segundos para volver a tomar rumbo hoy.',
+          h2Poll: 'Fondo oscuro + sticker Encuesta:\n¿Qué te distrae más hoy de tu propósito?\nOpción 1: La prisa del día ⏰\nOpción 2: El celular y el ruido 📱'
+        },
+        'sab-12': {
+          h1Text: 'Video nuevo arriba 👆\n15 minutos en silencio antes del ruido cambian todo el día.',
+          h2Poll: 'Fondo oscuro + sticker Encuesta:\n¿Qué es lo primero que abres al despertar?\nOpción 1: El celular 😅\nOpción 2: Oración / silencio 🙏'
+        },
+        'dom-13': {
+          h1Text: 'Mensaje corto para hoy domingo 👆\nCompártelo con quien lo necesite.',
+          h2Poll: 'Fondo oscuro + sticker Encuesta:\n¿Cómo cierras tu semana hoy?\nOpción 1: En paz y agradecido 🙏\nOpción 2: Cansado pero firme 💪'
+        },
+        'lun-14': {
+          h1Text: 'Recordatorio fuerte para hoy lunes 👆\nMíralo en 20 segundos.',
+          h2Poll: 'Fondo oscuro + sticker Encuesta:\nAl llegar a casa hoy, ¿qué eliges primero?\nOpción 1: Soltar el celular 20 min 🏠\nOpción 2: Me cuesta desconectar 😅'
+        },
+        'mar-15': {
+          h1Text: 'Último video de esta tanda arriba 👆\nGuárdalo para esta noche.',
+          h2Poll: 'Fondo oscuro + sticker Encuesta:\n¿Logras dejar el celular 30 min antes de dormir?\nOpción 1: Sí, ya lo aplico ✅\nOpción 2: Es mi reto de hoy 💪'
+        }
+      };
+
       const SCHEDULE = [
         {
           id: 'vie-11', short: 'Vie 11', label: 'Viernes 11 Dic · Mañana',
@@ -688,7 +831,9 @@
           const raw = localStorage.getItem(STATE_KEY);
           if (raw) { const p = JSON.parse(raw); p.netDone = p.netDone || {}; return p; }
         } catch (_) {}
-        return { mode: 'hoy', activeDay: 'vie-11', done: {}, netDone: {}, openPreview: {} };
+        const dMap = { 11:'vie-11', 12:'sab-12', 13:'dom-13', 14:'lun-14', 15:'mar-15', 16:'mie-16', 17:'jue-17' };
+        const todayId = dMap[new Date().getDate()] || 'dom-13';
+        return { mode: 'hoy', activeDay: todayId, done: {}, netDone: {}, openPreview: {} };
       }
 
       let state = loadState();
@@ -836,6 +981,71 @@
         return `<div class="net-row">${items}</div>`;
       }
 
+
+      function renderAfterBox(prefix, dayId, cfg) {
+        if (!cfg) return '';
+        const k1 = prefix + '_after_com_' + dayId;
+        const k2 = prefix + '_after_h1_' + dayId;
+        const k3 = prefix + '_after_h2_' + dayId;
+        const d1 = Boolean(state.done[k1]);
+        const d2 = Boolean(state.done[k2]);
+        const d3 = Boolean(state.done[k3]);
+        const doneCount = (d1 ? 1 : 0) + (d2 ? 1 : 0) + (d3 ? 1 : 0);
+
+        return `
+          <div class="after-box">
+            <div class="after-head">
+              <span>👉 Qué hacer justo después (2 min)</span>
+              <span>${doneCount}/3</span>
+            </div>
+
+            <div class="after-step ${d1 ? 'done' : ''}">
+              <div class="after-step-row">
+                <input type="checkbox" data-done-id="${k1}" ${d1 ? 'checked' : ''} />
+                <div>
+                  <p class="after-step-title">Paso 1 (30 seg): Fijar el 1er comentario</p>
+                  <p class="task-sub">Pega el comentario con el botón de arriba y mantenlo presionado → <b>Fijar</b>.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="after-step ${d2 ? 'done' : ''}">
+              <div class="after-step-row">
+                <input type="checkbox" data-done-id="${k2}" ${d2 ? 'checked' : ''} />
+                <div style="flex:1;min-width:0">
+                  <p class="after-step-title">Paso 2 (30 seg): Historia 1 — Compartir lo que subiste</p>
+                  <p class="task-sub">Toca el <b>avión ✈️</b> de tu post/reel → <b>Agregar a tu historia</b> y pega esta frase:</p>
+                </div>
+              </div>
+              <div class="after-quote">${esc(cfg.h1Text)}</div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" data-copy-raw="${esc(cfg.h1Text)}" data-copy-msg="Frase de Historia 1 copiada">📋 Copiar frase Historia 1</button>
+              </div>
+            </div>
+
+            <div class="after-step ${d3 ? 'done' : ''}">
+              <div class="after-step-row">
+                <input type="checkbox" data-done-id="${k3}" ${d3 ? 'checked' : ''} />
+                <div style="flex:1;min-width:0">
+                  <p class="after-step-title">Paso 3 (1 min): Historia 2 — Encuesta rápida</p>
+                  <p class="task-sub">${cfg.h2Sticker ? esc(cfg.h2Sticker) : 'Abre Historias → fondo liso oscuro → sticker Encuesta:'}</p>
+                </div>
+              </div>
+              ${cfg.h2Img ? `
+                <div class="story-mini">
+                  <a href="${cfg.h2Img}" target="_blank" rel="noopener noreferrer"><img src="${cfg.h2Img}" alt="Fondo Historia" loading="lazy" /></a>
+                  <div class="after-quote" style="flex:1">${esc(cfg.h2Poll)}</div>
+                </div>
+              ` : `<div class="after-quote">${esc(cfg.h2Poll)}</div>`}
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" data-copy-raw="${esc(cfg.h2Poll)}" data-copy-msg="Texto de Encuesta copiado">📋 Copiar Encuesta</button>
+                ${cfg.h2Img ? `<a href="${cfg.h2Img}" target="_blank" rel="noopener noreferrer" class="btn">🖼️ Abrir imagen ↗</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       function renderVeoColumn(day) {
         const v = day.veo;
         if (!v) return `<div class="empty">Sin publicación de VIDA EN ORDEN hoy</div>`;
@@ -951,7 +1161,7 @@ ${esc(yt.tags)}</div>` : ''}
           reelHtml = `<div class="task-box"><p class="task-sub">${veoLoaded ? 'Reel no encontrado.' : 'Cargando captions de Reels...'}</p></div>`;
         }
 
-        return carrHtml + reelHtml;
+        return carrHtml + reelHtml + renderAfterBox('veo', day.id, VEO_AFTER[day.id]);
       }
 
       function getTaskNetworks(t, section) {
@@ -1076,7 +1286,7 @@ ${esc(yt.tags)}</div>` : ''}
                 <h3 class="proj-title"><span class="dot" style="background:var(--c4)"></span>Motivación</h3>
                 <span class="badge">iCloud + Mac</span>
               </div>
-              ${renderSimpleTasks(day.motivacion, 'Libre hoy en Motivación 🙌', 'motivacion')}
+              ${renderSimpleTasks(day.motivacion, 'Libre hoy en Motivación 🙌', 'motivacion')}${renderAfterBox('mot', day.id, MOT_AFTER[day.id])}
             </article>
 
             <article class="proj-card">
@@ -1226,6 +1436,13 @@ ${esc(yt.tags)}</div>` : ''}
         document.querySelectorAll('[data-pick-day]').forEach(btn => {
           btn.addEventListener('click', () => { state.activeDay = btn.dataset.pickDay; saveState(); render(); });
         });
+
+        document.querySelectorAll('[data-copy-raw]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            copyText(btn.dataset.copyRaw || '', btn.dataset.copyMsg || 'Copiado');
+          });
+        });
+
         document.querySelectorAll('[data-quick-copy]').forEach(btn => {
           btn.addEventListener('click', () => {
             const q = QUICK_LINKS[Number(btn.dataset.quickCopy)];
