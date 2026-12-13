@@ -68,3 +68,13 @@ En *low-ticket* (\$99 / \$199 MXN), la compra ocurre en minutos cuando el perfil
 - **2 piezas de DECISIÓN / OFERTA DIRECTA** (precio claro, anclaje \$99 vs \$199, entrega inmediata).
 - **1 pieza de INTERACCIÓN** (encuestas en Historias / Comunidad YT / preguntas de 2 opciones).
 
+---
+
+## 6. Reglas de Algoritmo para Tráfico Frío (Venta Sin Comunidad)
+1. **Disparador de envío por DM (Reels y Carruseles):** los envíos por DM son la señal #1 para llegar a **no seguidores** (tráfico frío). Además de *"Guárdalo"*, incluir siempre una razón concreta para reenviar (*"Mándaselo a quien siempre llega sin quincena el día 12"* / *"Envíaselo a tu pareja antes del lunes"*).
+2. **Secuencia de 2 Historias (nunca repetidas):** repetir la misma Historia baja el alcance. Usar siempre **2 marcos distintos**:
+   - **Historia 1 (apertura de 1 toque):** Encuesta corta de 2 botones (*"¿Qué te pesa más hoy?"* → `[Ruido mental]` / `[Fugas de dinero]`) para activar interacción de sticker.
+   - **Historia 2 (cierre):** Demo/oferta con **sticker de enlace** directo a `https://linktr.ee/VidaOrden` (\$99 / \$199 MXN).
+3. **Roles de formato en cuenta sin comunidad:** **Reels diarios** = motor #1 de alcance a desconocidos nuevos; **Carruseles** = envíos por DM + guardados + 3 Posts Fijados de cierre en el perfil.
+
+
