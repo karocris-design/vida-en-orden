@@ -77,4 +77,22 @@ En *low-ticket* (\$99 / \$199 MXN), la compra ocurre en minutos cuando el perfil
    - **Historia 2 (cierre):** Demo/oferta con **sticker de enlace** directo a `https://linktr.ee/VidaOrden` (\$99 / \$199 MXN).
 3. **Roles de formato en cuenta sin comunidad:** **Reels diarios** = motor #1 de alcance a desconocidos nuevos; **Carruseles** = envíos por DM + guardados + 3 Posts Fijados de cierre en el perfil.
 
+---
+
+## 7. Guion de Cierre en DM / WhatsApp (Método Yale — Michael Pantalon)
+Cuando alguien pregunte *"¿info?"*, *"¿precio?"* o *"¿de qué trata?"*, **nunca sueltes un bloque largo de texto**. Usa estos 3 mensajes cortos para que la persona se venda a sí misma:
+
+1. **Mensaje 1 (Pide sus razones + Escala 1–10):**
+   > *"¡Con gusto! Antes de pasarte el enlace: ¿qué te urge ordenar primero hoy — tu mente saturada o tus fugas de quincena? Y del 1 al 10, ¿qué tan listo estás para resolverlo esta semana?"*
+2. **Mensaje 2 (Pregunta clave — SIEMPRE "¿por qué no más bajo?", NUNCA "¿por qué no más alto?"):**
+   > *(Si dice "7"):* *"Buenísimo, ¿y por qué elegiste un 7 y no un 3?"*
+3. **Mensaje 3 (Devuelve sus palabras + el paso más pequeño):**
+   > *"Entonces, por lo que me dices, quieres **[repites su frase exacta]**. El paso más pequeño hoy sin riesgo es hacer el Test V.I.D.A. gratis de 3 min (sin cuenta) o activar directo los 30 días por \$99 MXN pago único (Tarjeta/OXXO, acceso en 60 s y Garantía 7 días Hotmart): https://linktr.ee/VidaOrden"*
+
+### Variante de 3 Historias (Método Yale)
+- **Historia 1 (Escala 1–10):** Sticker deslizador (*"Del 1 al 10, ¿qué tan listo estás para dejar de llegar sin quincena el día 12?"*).
+- **Historia 2 (Imaginar el después):** *"Imagina abrir tu banco el día 14 sin nudo en el estómago y dormir sin 25 pendientes. ¿Qué cambiaría en tu semana?"*
+- **Historia 3 (El paso más pequeño):** *"No cambies tu vida entera hoy. Da el paso más pequeño: 3 min gratis o activa tus 30 días por \$99 MXN pago único"* + Sticker `linktr.ee/VidaOrden`.
+
+
 
