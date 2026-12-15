@@ -6,6 +6,7 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "capture": "python3 capture-demos.py",
+    "sfx": "node generate-sfx.mjs",
     "voice": "node generate-voice.mjs",
     "voice:force": "node generate-voice.mjs --force",
     "voice:test": "node generate-voice.mjs --test-voz",
