@@ -1074,6 +1074,15 @@
   if (btnBuyEsencial) btnBuyEsencial.addEventListener('click', () => handleCheckoutClick('esencial'));
   if (btnBuyCompleta) btnBuyCompleta.addEventListener('click', () => handleCheckoutClick('completa'));
 
+  document.querySelectorAll('[data-buy-tier]').forEach((btn) => {
+    btn.addEventListener('click', () => handleCheckoutClick(btn.getAttribute('data-buy-tier')));
+  });
+  document.querySelectorAll('[data-start-test]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (els.btnStartTest) els.btnStartTest.click();
+    });
+  });
+
   // Mostrar formulario de pruebas familiares solo si viene ?beta=1 o ?prueba=1
   try {
     const params = new URLSearchParams(window.location.search);

@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="../../m/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <div id="inapp-safari-banner" hidden style="background:#FFF4E5; color:#663C00; border-bottom:1px solid #F0D5A8; padding:10px 14px; font-size:0.84rem; text-align:center; line-height:1.4;">
@@ -21,82 +21,191 @@
   </div>
   <div class="page-shell">
     <header class="top-bar" aria-label="Encabezado de marca">
-      <button type="button" id="brand-home-btn" class="brand-mark" aria-label="Volver al inicio del Test V.I.D.A.">
+      <button type="button" id="brand-home-btn" class="brand-mark" aria-label="Volver al inicio de VIDA EN ORDEN">
         <span class="brand-name">VIDA EN ORDEN</span>
         <span class="brand-slogan">Menos ruido. Más vida.</span>
       </button>
-      <div id="header-progress-pill" class="header-step" hidden>
-        <span id="header-step-text">1 / 20</span>
+      <div class="top-bar-right">
+        <a href="#planes-landing" class="header-cta-pill">Planes $99 / $199 ↓</a>
+        <div id="header-progress-pill" class="header-step" hidden>
+          <span id="header-step-text">1 / 20</span>
+        </div>
       </div>
     </header>
 
     <main id="app-main" class="main-container">
-      <!-- VISTA 1: PORTADA -->
+      <!-- VISTA 1: PORTADA DE CONVERSIÓN DIRECTA -->
       <section id="view-intro" class="view view-intro" aria-labelledby="intro-title">
-        <div class="editorial-rule" aria-hidden="true"></div>
-        <p class="eyebrow">Test inicial · Método V.I.D.A.</p>
-        <h1 id="intro-title" class="hero-title">¿Dónde está el ruido en tu día hoy?</h1>
-        <p class="hero-lead">
-          Responde 20 preguntas rápidas en 3 minutos para ver cómo llegan hoy cinco áreas clave de tu semana.
-        </p>
+        <div class="hero-card">
+          <p class="eyebrow-pill">SISTEMA DIARIO DE 10 MIN · PAGO ÚNICO SIN SUSCRIPCIONES</p>
+          <h1 id="intro-title" class="hero-title">
+            Deja de acostarte con <span class="text-accent">25 pendientes</span> y de quedarte sin quincena el día 12.
+          </h1>
+          <p class="hero-lead">
+            Ordena tu <strong>mente, tu tiempo y tu dinero</strong> en 10 minutos al día desde tu celular — con un <strong>Plan B de 60 segundos</strong> para los días en que llegas fundido.
+          </p>
 
-        <blockquote class="quiet-quote">
-          “Responde según cómo estuvo tu última semana. Al final recibes tu gráfica y un tip de 5 minutos para hoy.”
-        </blockquote>
+          <div class="intro-actions">
+            <a href="#planes-landing" class="btn btn-accent btn-lg" style="text-decoration:none;">
+              Activar ahora ($99 / $199 MXN) ↓
+            </a>
+            <button type="button" id="btn-start-test" class="btn btn-primary btn-lg">
+              Hacer Test V.I.D.A. gratis (3 min) →
+            </button>
+            <button type="button" id="btn-resume-test" class="btn btn-secondary" hidden>
+              Continuar donde me quedé
+            </button>
+            <button type="button" id="btn-view-saved-result" class="btn btn-ghost" hidden>
+              Ver mi resultado guardado
+            </button>
+          </div>
 
-        <div class="dimensions-strip" aria-label="Las cinco dimensiones evaluadas">
-          <div class="dim-item">
-            <span class="dim-dot" style="background: var(--dim-mente);"></span>
-            <div>
-              <strong>Mente</strong>
-              <span>Ruido mental y claridad</span>
-            </div>
-          </div>
-          <div class="dim-item">
-            <span class="dim-dot" style="background: var(--dim-tiempo);"></span>
-            <div>
-              <strong>Tiempo</strong>
-              <span>Orden y ritmo diario</span>
-            </div>
-          </div>
-          <div class="dim-item">
-            <span class="dim-dot" style="background: var(--dim-energia);"></span>
-            <div>
-              <strong>Energía</strong>
-              <span>Descanso y cuidado</span>
-            </div>
-          </div>
-          <div class="dim-item">
-            <span class="dim-dot" style="background: var(--dim-dinero);"></span>
-            <div>
-              <strong>Dinero</strong>
-              <span>Calma y claridad en gastos</span>
-            </div>
-          </div>
-          <div class="dim-item">
-            <span class="dim-dot" style="background: var(--dim-habitos);"></span>
-            <div>
-              <strong>Hábitos</strong>
-              <span>Pequeñas acciones estables</span>
-            </div>
+          <div class="trust-strip" aria-label="Garantías de compra sin riesgo">
+            <span>✓ Pago único (0 mensualidades)</span>
+            <span>✓ Tarjeta, OXXO o PayPal</span>
+            <span>✓ Acceso inmediato en 60 s</span>
+            <span>✓ Garantía 7 días Hotmart</span>
           </div>
         </div>
 
-        <div class="intro-actions">
-          <button type="button" id="btn-start-test" class="btn btn-primary btn-lg">
-            Comenzar mi Test V.I.D.A.
-          </button>
-          <button type="button" id="btn-resume-test" class="btn btn-secondary" hidden>
-            Continuar donde me quedé
-          </button>
-          <button type="button" id="btn-view-saved-result" class="btn btn-ghost" hidden>
-            Ver mi resultado guardado
-          </button>
-        </div>
+        <!-- PLANES Y PRECIOS ARRIBA (MOMENTO DE LA DECISIÓN SIN SCROLL ETERNO) -->
+        <section id="planes-landing" class="pricing-hero-section" aria-labelledby="planes-title">
+          <div class="pricing-header">
+            <p class="eyebrow">Elige cómo empezar hoy · Sin letras chiquitas</p>
+            <h2 id="planes-title" class="pricing-title">
+              Seguir igual te cuesta <span class="text-accent">$2,600+/mes</span> en fugas y estrés. Ordenarlo hoy cuesta menos que dos cafés.
+            </h2>
+          </div>
 
-        <p class="privacy-note">
-          20 preguntas breves · Sin crear cuenta · Tu resultado se guarda en tu celular (registramos datos anónimos para mejorar el Test).
-        </p>
+          <div class="pricing-grid">
+            <article class="plan-card">
+              <div class="plan-top">
+                <span class="plan-kicker">Entrada rápida</span>
+                <h3 class="plan-name">Plan Esencial</h3>
+                <div class="plan-price-row">
+                  <strong class="plan-price">$99</strong>
+                  <span class="plan-currency">MXN · pago único</span>
+                </div>
+                <p class="plan-anchor">Menos que dos cafés o un envío por cansancio.</p>
+              </div>
+              <ul class="plan-list">
+                <li><strong>App Semana 1 (Días 1–7)</strong> directo en tu celular</li>
+                <li><strong>Descarga Mental 3 min</strong> con temporizador real</li>
+                <li><strong>Botón SOS 4-2-6</strong> para bajar el ruido al instante</li>
+                <li><strong>Cuaderno PDF</strong> (digital e imprimible)</li>
+              </ul>
+              <button type="button" data-buy-tier="esencial" class="btn btn-secondary btn-lg plan-btn">
+                Activar Esencial — $99 MXN →
+              </button>
+              <p class="plan-micro">Pago único · Sin suscripciones · Garantía 7 días</p>
+            </article>
+
+            <article class="plan-card plan-card-featured">
+              <div class="plan-ribbon">★ MÁS ELEGIDA · SOLO +$100 MXN</div>
+              <div class="plan-top">
+                <span class="plan-kicker">Ecosistema completo (30 días)</span>
+                <h3 class="plan-name">Plan Completo</h3>
+                <div class="plan-price-row">
+                  <strong class="plan-price">$199</strong>
+                  <span class="plan-currency">MXN · pago único</span>
+                </div>
+                <p class="plan-anchor">Menos de $7 pesos al día. Tuyo para siempre.</p>
+              </div>
+              <ul class="plan-list">
+                <li><strong>App completa de 30 Días</strong> (retos de 10 min + Plan B 60 s)</li>
+                <li><strong>Regla 3-2-1 del Dinero</strong> para frenar fugas en 10 seg</li>
+                <li><strong>Día Base + Triple Ancla + Hoja SOS</strong> y gráfica Día 1 vs. 30</li>
+                <li><strong>Cuaderno PDF (65 págs.) + Bono Diario 30 hojas</strong> imprimible</li>
+              </ul>
+              <button type="button" data-buy-tier="completa" class="btn btn-accent btn-lg plan-btn">
+                Activar Completo — $199 MXN →
+              </button>
+              <p class="plan-micro">Tarjeta, OXXO o PayPal · Acceso en 60 seg · Garantía 7 días</p>
+            </article>
+          </div>
+
+          <div class="free-try-bar">
+            <div>
+              <strong>¿Prefieres probarlo gratis antes de pagar $1?</strong>
+              <span>Entra sin crear cuenta ni dejar tarjeta y comprueba la diferencia en 10 minutos.</span>
+            </div>
+            <div class="free-try-btns">
+              <button type="button" data-start-test class="btn btn-primary">
+                Test V.I.D.A. gratis (3 min)
+              </button>
+              <a href="./sistema/index.html" class="btn btn-secondary" style="text-decoration:none;">
+                Abrir Día 1 gratis →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- MATA-DUDA: VÉALO POR DENTRO ANTES DE COMPRAR -->
+        <section class="inside-proof-section" aria-label="Vista previa real de VIDA EN ORDEN por dentro">
+          <div class="inside-head">
+            <p class="eyebrow">Sin humo · Míralo por dentro</p>
+            <h2 class="inside-title">No es otro PDF aburrido: son herramientas reales en tu celular + cuaderno imprimible</h2>
+          </div>
+          <div class="pdf-preview-grid">
+            <button type="button" class="pdf-thumb" data-src="./assets/pdf-preview/preview-01-portada.jpg" data-caption="Cuaderno de Trabajo Principal (65 págs. · Digital e Impresión)">
+              <img src="./assets/pdf-preview/preview-01-portada.jpg" alt="Portada del Cuaderno de Trabajo VIDA EN ORDEN" loading="lazy" />
+              <span>Cuaderno Principal (65 págs.)</span>
+            </button>
+            <button type="button" class="pdf-thumb" data-src="./assets/pdf-preview/preview-02-dia1-planb.jpg" data-caption="Ejemplo real en pesos MXN + Plan B de 60 segundos">
+              <img src="./assets/pdf-preview/preview-02-dia1-planb.jpg" alt="Página de Día 1 con ejemplo real en pesos y Plan B" loading="lazy" />
+              <span>Ejemplos en pesos + Plan B</span>
+            </button>
+            <button type="button" class="pdf-thumb" data-src="./assets/pdf-preview/preview-03-diario-bono.jpg" data-caption="Bono Cuaderno Diario Imprimible (30 hojas con Regla 3-2-1)">
+              <img src="./assets/pdf-preview/preview-03-diario-bono.jpg" alt="Hoja del Bono Cuaderno Diario Imprimible de 30 Días" loading="lazy" />
+              <span>Bono Diario (30 hojas)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- LAS 5 ÁREAS QUE ORDENA EL MÉTODO -->
+        <section class="dims-section" aria-label="Las cinco áreas que ordenas con VIDA EN ORDEN">
+          <p class="eyebrow">Qué evalúa el Test gratis y qué ordena el sistema</p>
+          <div class="dimensions-strip">
+            <div class="dim-item">
+              <span class="dim-dot" style="background: var(--dim-mente);"></span>
+              <div>
+                <strong>Mente</strong>
+                <span>Vacía los 25 pendientes en 3 min</span>
+              </div>
+            </div>
+            <div class="dim-item">
+              <span class="dim-dot" style="background: var(--dim-tiempo);"></span>
+              <div>
+                <strong>Tiempo</strong>
+                <span>Día Base real de 10 min/día</span>
+              </div>
+            </div>
+            <div class="dim-item">
+              <span class="dim-dot" style="background: var(--dim-energia);"></span>
+              <div>
+                <strong>Energía</strong>
+                <span>Plan B de 60 s si llegas fundido</span>
+              </div>
+            </div>
+            <div class="dim-item">
+              <span class="dim-dot" style="background: var(--dim-dinero);"></span>
+              <div>
+                <strong>Dinero</strong>
+                <span>Regla 3-2-1 contra fugas de quincena</span>
+              </div>
+            </div>
+            <div class="dim-item">
+              <span class="dim-dot" style="background: var(--dim-habitos);"></span>
+              <div>
+                <strong>Hábitos</strong>
+                <span>Triple Ancla sin volver a cero</span>
+              </div>
+            </div>
+          </div>
+          <p class="privacy-note">
+            ✓ Test de 20 preguntas (3 min) sin crear cuenta · ✓ Pago seguro en Hotmart (Tarjeta, OXXO o PayPal) · ✓ Entrega inmediata en tu correo.
+          </p>
+        </section>
       </section>
 
       <!-- VISTA 2: PREGUNTAS DEL TEST -->
@@ -441,6 +550,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=10"></script>
+  <script src="./app.js?v=11"></script>
 </body>
 </html>
