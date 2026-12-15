@@ -4,6 +4,7 @@ Genera Reels verticales (`1080×1920`, 30 fps, ~22 segundos) **con locución en 
 
 ## Reglas permanentes (OBLIGATORIAS para todos los lotes)
 - **Voz obligatoria en todos los Reels (nunca mudos):** locución en español natural, cálida, cercana y ágil estilo **EducArte** (Gemini TTS capa gratuita, voz `Orus` o tu `.gemini_voice_id`, con recorte automático de silencios muertos >260 ms → 130 ms).
+- **3 efectos de sonido locales (SFX en `.wav` nativo, 0 ffmpeg extra, 0 licencias):** generados en local (`npm run sfx` → `public/sfx/`): impacto suave en `0.0 s` (`impact.wav`, 24%), *whoosh* limpio en el corte de `1.3 s` y entrada de la App `2.8 s` (`whoosh.wav`, 20–22%) y *pop* discreto en cada paso/tarjeta (`pop.wav`, 20–22%) para dar ritmo sin tapar jamás la voz.
 - **Duración ganadora:** ~22 segundos (rango probado de 20–24 s; se ajusta automáticamente si la voz dura unas décimas más para no cortar ninguna palabra).
 - **Gancho visual inmediato (0.0 s):** título gigante centrado desde el primer fotograma + corte de contraste antes de los 2.5 s (`frame 38`) con la fórmula *"No es X, es Y"*.
 - **Demo real en pantalla:** muestra capturas reales de tu Test V.I.D.A. y App de 30 Días dentro de un marco de celular con movimiento suave.

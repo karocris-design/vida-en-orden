@@ -16,6 +16,13 @@ const timingsPath = path.join(__dirname, "src", "voice-timings.json");
 const outDir = path.join(__dirname, "out");
 fs.mkdirSync(outDir, { recursive: true });
 
+const sfxFiles = ["impact.wav", "whoosh.wav", "pop.wav"];
+const missingSfx = sfxFiles.some((f) => !fs.existsSync(path.join(__dirname, "public", "sfx", f)));
+if (missingSfx) {
+  console.log("🔊 Generando los 3 efectos de sonido locales (.wav, sin ffmpeg)...");
+  execSync("node generate-sfx.mjs", { cwd: __dirname, stdio: "inherit" });
+}
+
 let timings = {};
 if (fs.existsSync(timingsPath)) {
   try {

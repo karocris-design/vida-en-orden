@@ -451,11 +451,34 @@ export const VidaReel: React.FC<VidaReelProps> = (props) => {
   const progressPct = Math.min(100, (frame / durationInFrames) * 100);
   const ctaDuration = Math.max(165, durationInFrames - 495);
 
+  // Pasos de DemoScene inician en frame 84 cada 135 frames (paso 1 entra suave en frame 90 tras el whoosh)
+  const stepPopFrames = props.steps.map((_, i) => (i === 0 ? 90 : 84 + i * 135));
+
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
+      {/* Locución principal (volumen 100%) */}
       {props.hasAudio && props.audioFile ? (
         <Audio src={staticFile(props.audioFile)} volume={1} />
       ) : null}
+
+      {/* SFX sutiles locales (.wav, 20–24% volumen para nunca tapar la voz) */}
+      <Sequence from={0} durationInFrames={15}>
+        <Audio src={staticFile("sfx/impact.wav")} volume={0.24} />
+      </Sequence>
+      <Sequence from={38} durationInFrames={14}>
+        <Audio src={staticFile("sfx/whoosh.wav")} volume={0.2} />
+      </Sequence>
+      <Sequence from={84} durationInFrames={14}>
+        <Audio src={staticFile("sfx/whoosh.wav")} volume={0.22} />
+      </Sequence>
+      {stepPopFrames.map((popFrame, idx) => (
+        <Sequence key={`pop-${idx}`} from={popFrame} durationInFrames={10}>
+          <Audio src={staticFile("sfx/pop.wav")} volume={0.22} />
+        </Sequence>
+      ))}
+      <Sequence from={495} durationInFrames={10}>
+        <Audio src={staticFile("sfx/pop.wav")} volume={0.2} />
+      </Sequence>
 
       <Sequence from={0} durationInFrames={84}>
         <HookScene
