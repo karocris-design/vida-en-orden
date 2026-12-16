@@ -1269,6 +1269,261 @@
       "primerComentarioIG": "¿Cuándo haces más compras por cansancio: entre semana al salir del trabajo o los fines de semana? 👇 Prueba gratis el Test V.I.D.A. de 3 min en https://linktr.ee/VidaOrden",
       "pinterestTitle": "No compras por antojo, compras por cansancio mental (Cómo frenarlo hoy)",
       "pinterestDesc": "Ordena tu mente en 3 minutos y frena las fugas de quincena con la Regla 3-2-1 de VIDA EN ORDEN. Prueba gratis sin registro."
+    },
+    {
+      "id": "20-valor-dia-clara",
+      "numero": "20",
+      "pilar": "Valor + Historia · Clara y Mateo",
+      "accentDim": "tiempo",
+      "coverImage": "assets/comic-09/slide-04.jpg",
+      "conceptImage": "assets/bg-calma-sage.jpg",
+      "titulo": "Ejemplo real: cómo ordena Clara su día completo en 10 min (sin estresarse)",
+      "captionIG": "«Quiero ordenar mi día sin estresarme ni vivir pegado a una agenda.»\n\nAquí tienes el ejemplo real hora por hora de cómo Clara organiza un martes normal con tráfico, trabajo y pendientes — invirtiendo solo 10 minutos repartidos en 3 anclas.\n\nGuarda este carrusel y cópialo tal cual mañana: te va a ahorrar 2 horas de agotamiento mental.\n\nY si quieres llevarlo guiado día por día en tu celular (con temporizador de 3 min y Plan B de 60 s), prueba gratis el Día 1 sin crear cuenta — o activa los 30 días por $99 MXN (menos que dos cafés, pago único de por vida).\n\n📌 Guárdalo para usarlo mañana temprano.\n📩 Envíalo por DM a alguien que siempre llega fundido a las 4 pm.\n👉 Entra en @vida.orden · linktr.ee/VidaOrden.\n\n#vidaenorden #organizarmidia #ordenmental #rutinareal #productividadsimple #tripleancla #menosruidomasvida",
+      "hashtags": "#vidaenorden #organizarmidia #ordenmental #rutinareal #productividadsimple #tripleancla #menosruidomasvida",
+      "slides": [
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-04.jpg",
+          "leftText": "No me levanto a las 5 am: solo uso **3 anclas de 10 min** al día.",
+          "rightText": "¿En serio? Muéstrame un martes real tuyo, paso a paso.",
+          "leftTop": 135,
+          "rightTop": 215,
+          "leftSize": 41,
+          "rightSize": 40
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Ejemplo real · 7:30 am (3 minutos)",
+          "headline": "Ancla 1: **1 sola prioridad** antes de abrir WhatsApp",
+          "sub": "Clara no hace una lista de 18 cosas. Anota ==solo 1 tarea que sí importa hoy==.",
+          "bullets": [
+            "Ejemplo real: «Terminar cotización del cliente antes de las 11 am»",
+            "Todo lo demás queda como secundario (cero culpa)",
+            "Resultado: arranca el día en calma, no apagando fuegos"
+          ],
+          "closing": "Si solo cumples esa 1 cosa, el día ya valió la pena."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Ejemplo real · 2:00 pm (1 minuto)",
+          "headline": "Ancla 2: **Pausa de 60 seg** para frenar gastos por impulso",
+          "sub": "A media tarde es cuando pega el cansancio y se escapa el dinero.",
+          "bullets": [
+            "Anota 1 gasto del día en la ==Regla 3–2–1== (10 segundos)",
+            "Toma agua + 3 respiraciones antes de pedir café o envío",
+            "Resultado: evita $120–$180 diarios en piloto automático"
+          ],
+          "closing": "1 minuto a las 2 pm protege tu energía y tu quincena."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Ejemplo real · 10:15 pm (3 minutos)",
+          "headline": "Ancla 3: **Descarga Mental** antes de acostarse",
+          "sub": "Para no quedarte mirando el techo repasando 25 pendientes a la 1 am.",
+          "bullets": [
+            "Pone el temporizador de 3 min y vacía todo en su celular",
+            "Deja elegida la ==1 prioridad de mañana== en 1 renglón",
+            "Resultado: su cabeza apaga la alerta y duerme profundo"
+          ],
+          "closing": "Tu mente es para vivir, no para cargar pendientes de noche."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Resumen guardable · Copia esto mañana",
+          "headline": "El mapa completo en **7 minutos reales**",
+          "sub": "Cero agendas eternas, cero apps complicadas, ==100% aplicable mañana==.",
+          "bullets": [
+            "Mañana (3 min): elige 1 sola prioridad real",
+            "Tarde (1 min): anota 1 gasto y haz pausa anti-impulso",
+            "Noche (3 min): Descarga Mental y deja listo mañana"
+          ],
+          "closing": "Guarda esta lámina y pruébalo 3 días seguidos."
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-06.jpg",
+          "leftText": "Todo esto ya viene guiado en **VIDA EN ORDEN**. Prueba el Día 1 gratis hoy.",
+          "highlightCta": "linktr.ee/VidaOrden · $99 pago único",
+          "rightText": "¡Esto sí lo puedo sostener sin estresarme!",
+          "leftTop": 115,
+          "rightTop": 245,
+          "leftSize": 38,
+          "rightSize": 40
+        }
+      ],
+      "primerComentarioIG": "De las 3 anclas de Clara, ¿cuál te urge activar primero mañana: elegir 1 sola prioridad en la mañana o la Descarga Mental antes de dormir? 👇 Prueba el Día 1 gratis (sin cuenta) aquí: https://linktr.ee/VidaOrden",
+      "pinterestTitle": "Ejemplo real: cómo organizar tu día en 10 minutos sin estresarte (Triple Ancla)",
+      "pinterestDesc": "Guía paso a paso con el ejemplo de Clara: 3 micro-anclas de mañana, tarde y noche para bajar el ruido mental y avanzar de verdad."
+    },
+    {
+      "id": "21-valor-ticket-mateo",
+      "numero": "21",
+      "pilar": "Valor + Historia · Dinero Real",
+      "accentDim": "dinero",
+      "coverImage": "assets/comic-09/slide-02.jpg",
+      "conceptImage": "assets/bg-pausa-warm.jpg",
+      "titulo": "El ticket real de $2,600/mes de Mateo (y cómo cortarlo esta semana sin Excel)",
+      "captionIG": "«Yo no compro nada caro, no entiendo por qué no me rinde la quincena.»\n\nEsto decía Mateo… hasta que pusimos sobre la mesa su ticket real de una semana normal.\n\nDesliza para ver el desglose peso por peso y cómo usar la Regla 3–2–1 hoy mismo (te toma 10 segundos al día y cero hojas de Excel).\n\nSeguir sin ver tus fugas te cuesta $2,600+ MXN al mes. Ordenarlo hoy con VIDA EN ORDEN te cuesta $99 MXN — menos que dos cafés — pago único de por vida.\n\n📌 Guárdalo y haz la cuenta de tu propia semana hoy.\n📩 Envíalo por DM a tu pareja o a quien siempre se queda corto el día 12.\n👉 Prueba gratis el Día 1 y la Regla 3-2-1 en @vida.orden · linktr.ee/VidaOrden.\n\n#vidaenorden #gastoshormiga #finanzaspersonales #quincena #ahorroreal #regla321 #menosruidomasvida",
+      "hashtags": "#vidaenorden #gastoshormiga #finanzaspersonales #quincena #ahorroreal #regla321 #menosruidomasvida",
+      "slides": [
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-02.jpg",
+          "leftText": "A ver Mateo: saquemos tu **ticket real** de la semana pasada.",
+          "rightText": "Te apuesto a que no gasté casi nada… puros detallitos.",
+          "leftTop": 135,
+          "rightTop": 215,
+          "leftSize": 41,
+          "rightSize": 40
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Ejemplo real · 1 semana de Mateo",
+          "headline": "Los «detallitos» que **se comieron su quincena**",
+          "sub": "Ninguno pasaba de $180, pero juntos sumaron ==$650 en 7 días==:",
+          "bullets": [
+            "3 cafés + pan de paso: $210 MXN",
+            "2 envíos de comida por llegar cansado: $260 MXN",
+            "1 vuelta sin lista al súper / farmacia: $180 MXN"
+          ],
+          "closing": "$650 × 4 semanas = $2,600 MXN al mes en piloto automático."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Paso 1 · Aplícalo hoy en 10 segundos",
+          "headline": "Clasifica cada gasto con la **Regla 3–2–1**",
+          "sub": "No necesitas Excel ni categorías eternas. Solo ==3 etiquetas claras==:",
+          "bullets": [
+            "3 · Necesario: renta, súper planeado, transporte, salud",
+            "2 · Útil: algo que ahorra tiempo o cuida tu energía real",
+            "1 · Impulso: compras por cansancio, prisa o aburrimiento"
+          ],
+          "closing": "En 3 días ves en pantalla exactamente dónde está tu fuga."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Paso 2 · El ajuste sin sufrimiento",
+          "headline": "No cortes todo: **recorta solo la mitad de los «1»**",
+          "sub": "Las dietas extremas de dinero fallan igual que las rutinas perfectas.",
+          "bullets": [
+            "Mateo dejó 1 café de gusto a la semana (cero castigo)",
+            "Cambiando solo 1 envío y 1 vuelta sin lista recuperó ==$1,300/mes==",
+            "En 1 año son $15,600 MXN que antes desaparecían sin verlos"
+          ],
+          "closing": "Ordenar no es vivir apretado: es decidir en qué sí gastas."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Reto práctico de 48 horas",
+          "headline": "Haz la prueba **hoy y mañana**",
+          "sub": "Anota tus próximos 5 gastos chicos con etiqueta ==3, 2 o 1==.",
+          "bullets": [
+            "Te toma menos de 10 segundos por gasto",
+            "Solo con verlo consciente, frenas el impulso automático",
+            "Compara cuánto rescatas en una sola quincena"
+          ],
+          "closing": "Guarda esta lámina y empieza hoy mismo."
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-05.jpg",
+          "leftText": "La **Regla 3–2–1** ya viene lista en tu celular dentro de **VIDA EN ORDEN** por **$99 pago único**.",
+          "highlightCta": "linktr.ee/VidaOrden · Día 1 gratis",
+          "rightText": "Se paga sola el primer día que freno un envío.",
+          "leftTop": 110,
+          "rightTop": 240,
+          "leftSize": 37,
+          "rightSize": 40
+        }
+      ],
+      "primerComentarioIG": "Si hoy revisaras tu última semana con la Regla 3-2-1, ¿qué te sumaría más en «Impulso (1)»: cafés/antojos o envíos de comida? 👇 Prueba gratis el Día 1 y la Regla 3-2-1 aquí: https://linktr.ee/VidaOrden",
+      "pinterestTitle": "Ejemplo real de gastos hormiga ($2,600/mes) y cómo frenarlos con la Regla 3-2-1",
+      "pinterestDesc": "Mira el ticket real de Mateo peso por peso y aplica hoy la Regla 3-2-1 en 10 segundos al día sin Excel para que te rinda la quincena."
+    },
+    {
+      "id": "22-valor-planb-miercoles",
+      "numero": "22",
+      "pilar": "Valor + Historia · Constancia Real",
+      "accentDim": "habitos",
+      "coverImage": "assets/comic-09/slide-01.jpg",
+      "conceptImage": "assets/bg-calma-sage.jpg",
+      "titulo": "Guía de emergencia para el miércoles pesado: tu Plan B de 60 segundos",
+      "captionIG": "La mayoría no abandona sus hábitos por falta de ganas. Abandona porque solo tiene un «Plan A» diseñado para días perfectos.\n\nCuando llega un miércoles con tráfico, juntas y cero batería, si no tienes Plan B, tiras el mes entero.\n\nGuarda esta guía práctica con 4 ejemplos concretos del Plan B de 60 segundos (Mente, Dinero, Energía y Orden) para usarla hoy mismo si llegas fundido.\n\nEn VIDA EN ORDEN cada uno de los 30 días trae su versión normal y su Plan B de 60 s para que nunca vuelvas a empezar de cero cada lunes. Prueba gratis el Día 1 sin crear cuenta o activa los 30 días por $99 MXN (pago único de por vida).\n\n📌 Guárdala para tu próximo día pesado.\n📩 Envíala por DM a alguien que siempre abandona a media semana.\n👉 Entra en @vida.orden · linktr.ee/VidaOrden.\n\n#vidaenorden #habitosreales #planb60s #constancia #rutinareal #sinestres #menosruidomasvida",
+      "hashtags": "#vidaenorden #habitosreales #planb60s #constancia #rutinareal #sinestres #menosruidomasvida",
+      "slides": [
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-01.jpg",
+          "leftText": "Si llegas fundido el miércoles, **no abandones**: activa tu **Plan B de 60 seg**.",
+          "rightText": "¿Y qué se puede hacer de verdad en solo 60 segundos?",
+          "leftTop": 130,
+          "rightTop": 220,
+          "leftSize": 40,
+          "rightSize": 40
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Plan B #1 · Mente saturada",
+          "headline": "Sin tiempo para planear → **baja solo 3 pendientes**",
+          "sub": "No organices toda la semana a las 9 pm. Haz esto en ==60 segundos==:",
+          "bullets": [
+            "Plan A (día normal): Descarga Mental completa de 3 min",
+            "Plan B (día fundido): escribe solo las 3 cosas que te quitan el sueño",
+            "Subraya ==1 sola== para mañana y cierra la libreta"
+          ],
+          "closing": "Cero culpa y cabeza ligera para dormir."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Plan B #2 · Quincena en riesgo",
+          "headline": "Sin cabeza para cuentas → **anota solo 1 gasto**",
+          "sub": "Cuando estás agotado es cuando más se rompen los registros.",
+          "bullets": [
+            "Plan A (día normal): revisar tus gastos del día",
+            "Plan B (día fundido): anota solo el ==último gasto del día== (3, 2 o 1)",
+            "Mantienes el hábito encendido sin pelearte con números"
+          ],
+          "closing": "Un registro de 10 segundos vale más que 0 por perfección."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Plan B #3 · Energía y Orden",
+          "headline": "Sin pila para ordenar → **regla de los 60 seg**",
+          "sub": "Dos micro-acciones reales que cambian cómo amaneces mañana:",
+          "bullets": [
+            "Energía: 1 vaso de agua + deja el celular cargando lejos de la cama",
+            "Orden: recoge solo ==5 objetos== de tu escritorio o mesa (60 seg)",
+            "Amaneces sin el golpe visual del desorden desde el minuto 1"
+          ],
+          "closing": "Pequeño y constante siempre vence a perfecto y abandonado."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Regla de oro guardable",
+          "headline": "Nunca falles **dos días seguidos**",
+          "sub": "El secreto de la constancia no es hacer el 100%, es ==no caer al 0%==.",
+          "bullets": [
+            "Día con buena pila → haces tu Día Base (10 min)",
+            "Día pesado o con tráfico → activas tu Plan B (60 seg)",
+            "Resultado: llegas al Día 30 sin empezar de cero cada lunes"
+          ],
+          "closing": "Guarda esta guía para cuando te pegue el miércoles pesado."
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-06.jpg",
+          "leftText": "Cada uno de los 30 días en **VIDA EN ORDEN** trae su **Plan B de 60 seg** listo.",
+          "highlightCta": "linktr.ee/VidaOrden · $99 pago único",
+          "rightText": "¡Con Plan B sí llego al día 30!",
+          "leftTop": 115,
+          "rightTop": 250,
+          "leftSize": 38,
+          "rightSize": 42
+        }
+      ],
+      "primerComentarioIG": "Para tu próximo día pesado, ¿cuál de los 3 Planes B de 60 segundos vas a aplicar primero: bajar 3 pendientes, anotar 1 gasto o recoger 5 objetos? 👇 Prueba el Día 1 gratis (sin cuenta) aquí: https://linktr.ee/VidaOrden",
+      "pinterestTitle": "Plan B de 60 segundos: cómo mantener tus hábitos en días pesados sin abandonar",
+      "pinterestDesc": "Guía práctica con 4 ejemplos reales de Plan B (Mente, Dinero, Energía y Orden) para sostener tu semana sin estrés."
     }
   ]
 }

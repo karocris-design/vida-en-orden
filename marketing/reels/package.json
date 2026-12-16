@@ -22,6 +22,11 @@
     "render:10": "node generate-voice.mjs --only=Reel10-OxxoYTarjeta && remotion render src/index.ts Reel10-OxxoYTarjeta out/10-por-dentro-sin-humo.mp4",
     "render:11": "node generate-voice.mjs --only=Reel11-QuincenaApretada && remotion render src/index.ts Reel11-QuincenaApretada out/11-quincena-dia-12.mp4",
     "render:12": "node generate-voice.mjs --only=Reel12-Plan99vs199 && remotion render src/index.ts Reel12-Plan99vs199 out/12-99-vs-199-completo.mp4",
+    "render:13": "node generate-voice.mjs --only=Reel13-HistoriaQuincenaMateo && remotion render src/index.ts Reel13-HistoriaQuincenaMateo out/13-historia-quincena-mateo.mp4",
+    "render:14": "node generate-voice.mjs --only=Reel14-HistoriaNocheClara && remotion render src/index.ts Reel14-HistoriaNocheClara out/14-historia-11pm-clara.mp4",
+    "render:15": "node generate-voice.mjs --only=Reel15-HistoriaMiercolesMateo && remotion render src/index.ts Reel15-HistoriaMiercolesMateo out/15-historia-miercoles-mateo.mp4",
+    "render:16": "node generate-voice.mjs --only=Reel16-HistoriaCansancio8pm && remotion render src/index.ts Reel16-HistoriaCansancio8pm out/16-historia-gasto-cansancio.mp4",
+    "render:lote4": "npm run render:13 && npm run render:14 && npm run render:15 && npm run render:16",
     "render:master": "node generate-voice.mjs --only=ReelMaster-SinHumo && remotion render src/index.ts ReelMaster-SinHumo out/00-bienvenida-sin-humo-60s.mp4",
     "render:all": "node render-all.mjs",
     "typecheck": "tsc --noEmit"
