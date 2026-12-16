@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { VidaReel, type VidaReelProps } from "./VidaReel";
+import { MasterReel, type MasterReelProps } from "./MasterReel";
 import data from "./reels.json";
 import rawTimings from "./voice-timings.json";
 
@@ -10,9 +11,47 @@ export const RemotionRoot: React.FC = () => {
   const { brand, reels } = data;
   return (
     <>
-      {reels.map((r) => {
+      {reels.map((r: any) => {
         const audioDur = voiceTimings[r.id];
         const hasAudio = typeof audioDur === "number" && audioDur > 0 && Boolean(r.audioFile);
+
+        if (r.template === "master") {
+          const durationInFrames = hasAudio
+            ? Math.max(1740, Math.ceil((audioDur + 0.6) * 30))
+            : 1740;
+          const masterProps: MasterReelProps = {
+            id: r.id,
+            pilar: r.pilar,
+            accent: r.accent,
+            hookTop: r.hookTop,
+            hookTurn: r.hookTurn,
+            hookSub: r.hookSub,
+            notItems: r.notItems || [],
+            demos: r.demos || [],
+            quote: r.quote,
+            ctaHeadline: r.ctaHeadline,
+            ctaSub: r.ctaSub,
+            audioFile: r.audioFile,
+            hasAudio,
+            brandName: brand.name,
+            brandSlogan: brand.slogan,
+            brandHandle: brand.handle,
+            linkLabel: brand.linkLabel,
+          };
+          return (
+            <Composition
+              key={r.id}
+              id={r.id}
+              component={MasterReel}
+              durationInFrames={durationInFrames}
+              fps={30}
+              width={1080}
+              height={1920}
+              defaultProps={masterProps}
+            />
+          );
+        }
+
         const durationInFrames = hasAudio
           ? Math.max(660, Math.ceil((audioDur + 0.5) * 30))
           : 660;

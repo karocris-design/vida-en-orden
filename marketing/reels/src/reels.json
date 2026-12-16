@@ -288,6 +288,56 @@
       "voiceScript": "¿Plan Esencial de noventa y nueve pesos o Completo de ciento noventa y nueve? Ambos son pago único de por vida, sin mensualidades y con garantía de siete días en Hotmart. Con el Esencial tienes la App de treinta días; por solo cien pesos más te llevas también la guía PDF y bonos. Enlace en el perfil.",
       "caption": "Todo claro para empezar hoy mismo sin letras chiquitas:\n\n• Plan Esencial ($99 MXN): App interactiva de 30 días + Descarga Mental 3 min + Regla 3-2-1 + Plan B 60 s.\n• Plan Completo ($199 MXN — la opción inteligente): Todo lo anterior + Guía PDF imprimible + Diario Bono + Hoja SOS + actualizaciones.\n\nPago único seguro en Hotmart (Tarjeta, OXXO o PayPal) · Acceso en 60 segundos · Garantía 7 días.\n\n👉 Elige tu plan hoy en @vida.orden · linktr.ee/VidaOrden.\n\n#vidaenorden #sistema30dias #ordenpersonal #productividadsimple #finanzaspersonales #menosruidomasvida",
       "primerComentario": "¿Con cuál arrancas hoy: Plan Esencial ($99 MXN) o Plan Completo con PDF y Bonos ($199 MXN)? 👇 Entra directo aquí (entrega inmediata en 60 s): https://linktr.ee/VidaOrden"
+    },
+    {
+      "id": "ReelMaster-SinHumo",
+      "template": "master",
+      "outputFile": "00-bienvenida-sin-humo-60s.mp4",
+      "audioFile": "audio/00-bienvenida-sin-humo-60s.wav",
+      "pilar": "Video Maestro 60 s · Sin humo",
+      "accent": "#1E3A2A",
+      "hookTop": "ANTES DE GASTAR UN SOLO PESO…",
+      "hookTurn": "TE DIGO SIN HUMO QUÉ ES VIDA EN ORDEN.",
+      "hookSub": "Qué incluye por dentro y qué NO es (en menos de 60 segundos).",
+      "demoImage": "demos/demo-test-radar.png",
+      "demoLabel": "Video Maestro 60 s · Bienvenida / Venta",
+      "notItems": [
+        "No es un curso eterno de 15 horas que nunca terminas.",
+        "No son frases mágicas de motivación ni rutinas de 5 am.",
+        "No es otra app con cobro mensual escondido."
+      ],
+      "demos": [
+        {
+          "image": "demos/demo-test-radar.png",
+          "tag": "01 · DIAGNÓSTICO",
+          "title": "Test V.I.D.A. gratis en 3 min",
+          "sub": "Ves en tu radar dónde se te escapa el tiempo, el dinero y la energía."
+        },
+        {
+          "image": "demos/demo-descarga-mental.png",
+          "tag": "02 · CLARIDAD",
+          "title": "Descarga Mental de 3 minutos",
+          "sub": "Vacías el ruido de tu cabeza y eliges 1 sola prioridad real hoy."
+        },
+        {
+          "image": "demos/demo-dinero-321.png",
+          "tag": "03 · DINERO",
+          "title": "Regla 3–2–1 en 10 segundos",
+          "sub": "Detectas tus fugas invisibles de la quincena sin abrir Excel."
+        },
+        {
+          "image": "demos/demo-dia1-planb.png",
+          "tag": "04 · CONSTANCIA",
+          "title": "30 días guiados + Plan B de 60 s",
+          "sub": "Para sostener tu orden incluso los miércoles que llegas fundido."
+        }
+      ],
+      "quote": "Sin cuentas obligatorias. Sin mensualidades. Garantía 7 días en Hotmart.",
+      "ctaHeadline": "Prueba el Día 1 gratis hoy",
+      "ctaSub": "Esencial $99 · Completo $199 MXN (pago único) · linktr.ee/VidaOrden",
+      "voiceScript": "Antes de gastar un solo peso, te digo sin humo qué es Vida en Orden y qué no es. Primero, qué no es: no es un curso eterno de quince horas que nunca terminas, no son frases mágicas ni rutinas de cinco de la mañana, y no es otra app con cobro mensual escondido. Ahora, qué sí incluye por dentro: primero, el Test Vida gratis de tres minutos para ver dónde se te escapa el tiempo, el dinero y la energía. Segundo, la Descarga Mental con temporizador de tres minutos para sacar el ruido de tu cabeza y elegir una sola prioridad real. Tercero, la Regla tres dos uno para detectar tus fugas de dinero en diez segundos, sin Excel. Y cuarto, treinta días guiados con Plan B de sesenta segundos para los días pesados. Pruébalo hoy con el Día Uno gratis, sin crear cuenta. Si te sirve, el Plan Esencial cuesta noventa y nueve pesos y el Completo ciento noventa y nueve, pago único de por vida. Enlace en el perfil.",
+      "caption": "Antes de gastar un solo peso, aquí está sin humo qué es VIDA EN ORDEN por dentro (y qué NO es).\n\n✕ NO es un curso eterno de 15 horas ni frases mágicas de motivación.\n✕ NO tiene cobros mensuales ni suscripciones escondidas.\n\n✓ SÍ incluye la App interactiva de 30 días: Test V.I.D.A. de 3 min, Descarga Mental con temporizador, Regla 3-2-1 contra fugas de dinero y Plan B de 60 segundos para días pesados.\n\nSeguir en piloto automático te cuesta $2,600+ MXN al mes en fugas y horas de cansancio mental. Ordenarlo hoy cuesta $99 MXN (Plan Esencial — menos que dos cafés) o $199 MXN (Plan Completo con Guía PDF + bonos) — pago único de por vida con Garantía de 7 días en Hotmart.\n\n📩 Envíale este video a esa persona que quiere ordenarse sin complicarse la vida.\n👉 Prueba gratis el Día 1 (sin crear cuenta) o desbloquea los 30 días en @vida.orden · linktr.ee/VidaOrden.\n\n#vidaenorden #ordenpersonal #ruidomental #finanzaspersonales #habitosreales #menosruidomasvida",
+      "primerComentario": "¿Qué te frena más hoy: no saber dónde se va tu quincena o llegar fundido con 20 pendientes en la cabeza? 👇 Prueba gratis el Día 1 (sin cuenta) o elige tu plan de $99 / $199 pago único aquí: https://linktr.ee/VidaOrden"
     }
   ]
 }

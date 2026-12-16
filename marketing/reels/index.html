@@ -313,6 +313,7 @@
 
     <div class="filters">
       <button class="filter-btn active" data-filter="all">Todos (<span id="count-all">0</span>)</button>
+      <button class="filter-btn" data-filter="master">★ Video Maestro 60s</button>
       <button class="filter-btn" data-filter="lote1">Lote 1 (01–04)</button>
       <button class="filter-btn" data-filter="lote2">Lote 2 · Venta (05–08)</button>
       <button class="filter-btn" data-filter="lote3">Lote 3 · Venta Directa (09–12)</button>
@@ -367,25 +368,34 @@
 
     function render() {
       const items = allReels.filter((r, idx) => {
-        if (currentFilter === 'lote1') return idx < 4;
-        if (currentFilter === 'lote2') return idx >= 4 && idx < 8;
-        if (currentFilter === 'lote3') return idx >= 8;
+        if (currentFilter === 'master') return r.template === 'master';
+        if (currentFilter === 'lote1') return r.template !== 'master' && idx < 4;
+        if (currentFilter === 'lote2') return r.template !== 'master' && idx >= 4 && idx < 8;
+        if (currentFilter === 'lote3') return r.template !== 'master' && idx >= 8;
         return true;
       });
 
-      listEl.innerHTML = items.map((reel) => {
-        const num = allReels.indexOf(reel) + 1;
-        const numPad = String(num).padStart(2, '0');
-        const isSales = num >= 5;
-        const loteLabel = num >= 9 ? 'Lote 3 · Cierre' : (num >= 5 ? 'Lote 2 · Venta' : 'Lote 1 · Test');
+      // Keep Master Reel pinned first when viewing "all"
+      const ordered = currentFilter === 'all'
+        ? [...items.filter((r) => r.template === 'master'), ...items.filter((r) => r.template !== 'master')]
+        : items;
+
+      listEl.innerHTML = ordered.map((reel) => {
         const idx = allReels.indexOf(reel);
+        const isMaster = reel.template === 'master';
+        const num = idx + 1;
+        const numPad = String(num).padStart(2, '0');
+        const isSales = isMaster || num >= 5;
+        const badgeText = isMaster
+          ? '★ Video Maestro 60s'
+          : (num >= 9 ? `Lote 3 · Cierre #${numPad}` : (num >= 5 ? `Lote 2 · Venta #${numPad}` : `Lote 1 · Test #${numPad}`));
         return `
-          <article class="card">
+          <article class="card" ${isMaster ? 'style="border: 2px solid var(--primary);"' : ''}>
             <div class="card-head">
               <img class="thumb" src="./public/${escapeHtml(reel.demoImage)}" alt="${escapeHtml(reel.demoLabel)}" loading="lazy" />
               <div style="flex:1; min-width:0;">
                 <div class="meta-row">
-                  <span class="badge ${isSales ? 'sales' : ''}">${loteLabel} #${numPad}</span>
+                  <span class="badge ${isSales ? 'sales' : ''}">${badgeText}</span>
                   <span class="file-tag">${escapeHtml(reel.outputFile)}</span>
                 </div>
                 <h2 class="hook-title">${escapeHtml(reel.hookTop)} ${escapeHtml(reel.hookTurn)}</h2>

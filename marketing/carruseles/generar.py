@@ -623,6 +623,160 @@ def build_grid_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, t
 """
 
 
+def build_verdad_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total: int) -> str:
+    img_uri = load_data_uri(slide.get("image", ""))
+    kicker = slide.get("kicker", "VIDA EN ORDEN")
+    headline = slide.get("headline", "")
+    body = slide.get("body", "")
+    footer_note = slide.get("footerNote", "Guárdalo · Envíalo a alguien que lo necesite")
+
+    def fmt_accent(txt: str) -> str:
+        parts = esc(txt).split("**")
+        out = []
+        for i, p in enumerate(parts):
+            out.append(f'<span class="v-accent">{p}</span>' if i % 2 == 1 else p)
+        return "".join(out).replace("\n", "<br/>")
+
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    html, body {{
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #FAF7F2;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }}
+    .v-canvas {{
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      background: #F6F0E4;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 44px 64px 28px;
+    }}
+    .v-top {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }}
+    .v-handle {{
+      font-size: 24px;
+      font-weight: 800;
+      color: #1E3A2A;
+      letter-spacing: 0.04em;
+    }}
+    .v-kicker {{
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #9A3314;
+      background: #FCECE6;
+      padding: 8px 18px;
+      border-radius: 999px;
+    }}
+    .v-copy {{
+      margin-top: 34px;
+      margin-bottom: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }}
+    .v-headline {{
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.026em;
+      color: #0E110F;
+      margin-bottom: 18px;
+    }}
+    .v-accent {{
+      color: #C44D28;
+    }}
+    .v-rule {{
+      width: 72px;
+      height: 5px;
+      border-radius: 999px;
+      background: #1E3A2A;
+      margin: 0 auto 18px;
+    }}
+    .v-body {{
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.34;
+      color: #262B28;
+      max-width: 900px;
+      margin: 0 auto;
+    }}
+    .v-art-wrap {{
+      flex: 1;
+      min-height: 0;
+      width: 1080px;
+      margin: 0 -64px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }}
+    .v-art {{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 88%;
+      mix-blend-mode: multiply;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 14%);
+      pointer-events: none;
+    }}
+    .v-footer {{
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 21px;
+      font-weight: 700;
+      color: #1E3A2A;
+      flex-shrink: 0;
+    }}
+    .v-footer-right {{
+      color: #C44D28;
+    }}
+  </style>
+</head>
+<body>
+  <div class="v-canvas">
+    <header class="v-top">
+      <span class="v-handle">@vida.orden</span>
+      <span class="v-kicker">{esc(kicker)}</span>
+    </header>
+    <section class="v-copy">
+      <h1 class="v-headline">{fmt_accent(headline)}</h1>
+      <div class="v-rule"></div>
+      <p class="v-body">{fmt_accent(body)}</p>
+    </section>
+    <div class="v-art-wrap">
+      <img class="v-art" src="{img_uri}" alt="" />
+    </div>
+    <footer class="v-footer">
+      <span>VIDA EN ORDEN · Menos ruido. Más vida.</span>
+      <span class="v-footer-right">{esc(footer_note)}</span>
+    </footer>
+  </div>
+</body>
+</html>
+"""
+
+
 def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total: int) -> str:
     colors = tokens["colors"]
     accent = colors["dimensions"].get(carousel.get("accentDim", "mente"), colors["primary"])
@@ -632,6 +786,8 @@ def build_slide_html(tokens: dict, carousel: dict, slide: dict, idx: int, total:
         return build_comic_slide_html(tokens, carousel, slide, idx, total)
     if stype == "grid":
         return build_grid_slide_html(tokens, carousel, slide, idx, total)
+    if stype == "verdad":
+        return build_verdad_slide_html(tokens, carousel, slide, idx, total)
 
     is_dark_slide = stype in ("cover", "quote", "cta")
     bg_class = "theme-dark" if is_dark_slide else "theme-light"
