@@ -10,6 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { DuckedMusic } from "./DuckedMusic";
 
 export type MasterDemoSlide = {
   image: string;
@@ -506,6 +507,9 @@ export const MasterReel: React.FC<MasterReelProps> = (props) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: C.bg }}>
+      {/* Música de fondo con auto-ducking estilo Edits */}
+      <DuckedMusic reelId={props.id} hasAudio={props.hasAudio} />
+
       {/* Locución principal (100% volumen) */}
       {props.hasAudio && props.audioFile ? (
         <Audio src={staticFile(props.audioFile)} volume={1} />

@@ -10,6 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { DuckedMusic } from "./DuckedMusic";
 
 export type ReelStep = {
   num: string;
@@ -456,6 +457,9 @@ export const VidaReel: React.FC<VidaReelProps> = (props) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
+      {/* Música de fondo con auto-ducking estilo Edits (baja al hablar, sube en pausas y cierre) */}
+      <DuckedMusic reelId={props.id} hasAudio={props.hasAudio} />
+
       {/* Locución principal (volumen 100%) */}
       {props.hasAudio && props.audioFile ? (
         <Audio src={staticFile(props.audioFile)} volume={1} />

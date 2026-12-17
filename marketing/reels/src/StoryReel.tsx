@@ -10,6 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { DuckedMusic } from "./DuckedMusic";
 
 export type StoryExampleItem = {
   label: string;
@@ -650,6 +651,9 @@ export const StoryReel: React.FC<StoryReelProps> = (props) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: C.forestDark }}>
+      {/* Música de fondo con auto-ducking estilo Edits */}
+      <DuckedMusic reelId={props.id} hasAudio={props.hasAudio} />
+
       {/* EducArte-style agile narration */}
       {props.hasAudio && props.audioFile ? (
         <Audio src={staticFile(props.audioFile)} volume={1} />

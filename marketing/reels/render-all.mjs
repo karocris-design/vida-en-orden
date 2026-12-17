@@ -48,6 +48,13 @@ if (missingVoice && !process.argv.includes("--sin-voz")) {
   });
 }
 
+if (!fs.existsSync(path.join(__dirname, "public", "music", "bg-calma.wav"))) {
+  console.log("🎵 Generando música ambiental local libre de derechos (public/music/bg-calma.wav)...");
+  execSync("node generate-music.mjs", { cwd: __dirname, stdio: "inherit" });
+}
+console.log("🎚️  Calculando curvas de auto-ducking (sube/baja volumen según la voz, estilo Edits)...");
+execSync("node analyze-ducking.mjs", { cwd: __dirname, stdio: "inherit" });
+
 for (const reel of data.reels) {
   const outPath = path.join("out", reel.outputFile);
   console.log(`\n→ Renderizando ${reel.id} → ${outPath} (1080x1920, con voz, 30fps)...`);
