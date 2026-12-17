@@ -24,19 +24,25 @@ const targetDir = dirArg ? dirArg.slice("--dir=".length).trim() : path.join(__di
 const markerPath = path.join(targetDir, ".music-mixed.json");
 
 function findFfmpeg() {
-  // 1. Intentar ffmpeg del sistema (Homebrew en Mac)
+  // 1. Intentar ffmpeg del sistema (PATH o rutas estándar de Homebrew en Mac Apple Silicon / Intel)
+  for (const sysPath of ["/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg"]) {
+    if (fs.existsSync(sysPath)) return { bin: sysPath, libDir: null };
+  }
   try {
-    execSync("which ffmpeg", { stdio: "ignore" });
-    return "ffmpeg";
+    const resolved = execSync("which ffmpeg", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    if (resolved) return { bin: resolved, libDir: null };
   } catch {
-    // 2. Fallback al ffmpeg incluido con Remotion en node_modules/@remotion/compositor-*
-    const remotionDir = path.join(__dirname, "node_modules", "@remotion");
-    if (fs.existsSync(remotionDir)) {
-      for (const entry of fs.readdirSync(remotionDir)) {
-        if (entry.startsWith("compositor-")) {
-          const candidate = path.join(remotionDir, entry, "ffmpeg");
-          if (fs.existsSync(candidate)) return candidate;
-        }
+    // continuar al fallback de Remotion
+  }
+
+  // 2. Fallback al ffmpeg incluido con Remotion en node_modules/@remotion/compositor-*
+  const remotionDir = path.join(__dirname, "node_modules", "@remotion");
+  if (fs.existsSync(remotionDir)) {
+    for (const entry of fs.readdirSync(remotionDir)) {
+      if (entry.startsWith("compositor-")) {
+        const dir = path.join(remotionDir, entry);
+        const candidate = path.join(dir, "ffmpeg");
+        if (fs.existsSync(candidate)) return { bin: candidate, libDir: dir };
       }
     }
   }
@@ -48,10 +54,16 @@ if (!fs.existsSync(musicPath)) {
   execSync("node generate-music.mjs", { cwd: __dirname, stdio: "inherit" });
 }
 
-const ffmpegBin = findFfmpeg();
-if (!ffmpegBin) {
+const ffmpegInfo = findFfmpeg();
+if (!ffmpegInfo) {
   console.error("❌ No se encontró ffmpeg. Instálalo en tu Mac con: brew install ffmpeg");
   process.exit(1);
+}
+
+const ffmpegEnv = { ...process.env };
+if (ffmpegInfo.libDir) {
+  ffmpegEnv.DYLD_LIBRARY_PATH = ffmpegInfo.libDir + (ffmpegEnv.DYLD_LIBRARY_PATH ? `:${ffmpegEnv.DYLD_LIBRARY_PATH}` : "");
+  ffmpegEnv.LD_LIBRARY_PATH = ffmpegInfo.libDir + (ffmpegEnv.LD_LIBRARY_PATH ? `:${ffmpegEnv.LD_LIBRARY_PATH}` : "");
 }
 
 if (!fs.existsSync(targetDir)) {
@@ -78,16 +90,21 @@ if (mp4s.length === 0) {
   process.exit(0);
 }
 
-function supportsSidechain(bin) {
+function supportsSidechain() {
   try {
-    const out = execFileSync(bin, ["-hide_banner", "-filters"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    const out = execFileSync(ffmpegInfo.bin, ["-hide_banner", "-filters"], {
+      encoding: "utf8",
+      env: ffmpegEnv,
+      cwd: ffmpegInfo.libDir || __dirname,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
     return out.includes("sidechaincompress") && out.includes("asplit") && out.includes("afade");
   } catch {
     return false;
   }
 }
 
-const hasSidechain = supportsSidechain(ffmpegBin);
+const hasSidechain = supportsSidechain();
 console.log(
   hasSidechain
     ? `🎚️  Agregando música con auto-ducking real estilo Edits (sidechaincompress) a ${mp4s.length} videos...\n`
@@ -118,7 +135,7 @@ for (const file of mp4s) {
 
   try {
     execFileSync(
-      ffmpegBin,
+      ffmpegInfo.bin,
       [
         "-y",
         "-i", fullPath,
@@ -134,7 +151,11 @@ for (const file of mp4s) {
         "-movflags", "+faststart",
         tmpPath,
       ],
-      { stdio: "pipe" }
+      {
+        stdio: "pipe",
+        env: ffmpegEnv,
+        cwd: ffmpegInfo.libDir || __dirname,
+      }
     );
 
     fs.renameSync(tmpPath, fullPath);
