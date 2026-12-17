@@ -9,11 +9,13 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { syncReelsToIcloud } from "./sync-icloud.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, "src", "reels.json"), "utf8"));
 const timingsPath = path.join(__dirname, "src", "voice-timings.json");
 const outDir = path.join(__dirname, "out");
+const skipIcloud = process.argv.includes("--no-icloud");
 fs.mkdirSync(outDir, { recursive: true });
 
 const sfxFiles = ["impact.wav", "whoosh.wav", "pop.wav"];
@@ -53,6 +55,9 @@ for (const reel of data.reels) {
     cwd: __dirname,
     stdio: "inherit",
   });
+  if (!skipIcloud) {
+    syncReelsToIcloud(path.join(__dirname, outPath));
+  }
 }
 
 console.log(`\n✓ Listo: ${data.reels.length} Reels MP4 CON VOZ renderizados en marketing/reels/out/ a costo $0.`);
