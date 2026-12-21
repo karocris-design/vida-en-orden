@@ -315,6 +315,128 @@
     .note-card { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 5px; }
     .note-text { margin: 0; font-size: 13px; color: var(--fg); white-space: pre-wrap; }
 
+    /* Priority List styles (Tab 2 — replaces Kanban, scales to 10+ projects) */
+    .prio-summary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .prio-summary-title { font-size: 14px; font-weight: 800; }
+    .prio-summary-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .prio-list { display: flex; flex-direction: column; gap: 12px; }
+    .prio-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .prio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .prio-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .prio-rank {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .prio-rank.top3 { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+    .prio-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .prio-badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--card-inner);
+      color: var(--fg);
+    }
+    .prio-badge.alta { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #dc2626; }
+    .prio-badge.media { background: rgba(37, 99, 235, 0.12); border-color: rgba(37, 99, 235, 0.35); color: var(--accent); }
+    .prio-badge.pausa { background: rgba(217, 119, 6, 0.12); border-color: rgba(217, 119, 6, 0.35); color: #d97706; }
+    @media (prefers-color-scheme: dark) {
+      .prio-badge.alta { color: #f87171; }
+      .prio-badge.pausa { color: #fbbf24; }
+    }
+    .move-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+      color: var(--fg);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .move-btn:disabled { opacity: 0.32; cursor: default; }
+    .prio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 720px) { .prio-grid { grid-template-columns: 1fr; } }
+    .prio-done-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+    .prio-next-box {
+      background: var(--inst-bg);
+      border: 1px solid var(--inst-bd);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+    .prio-next-box .lbl { color: var(--accent); }
+    .prio-done-box p, .prio-next-box p { margin: 0; font-size: 13px; line-height: 1.45; white-space: pre-line; color: var(--fg); }
+    .prio-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prio-extra {
+      background: var(--card-inner);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slots-box {
+      background: var(--card-inner);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     .toast {
       position: fixed;
       bottom: 22px;
@@ -1248,11 +1370,18 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STATE_KEY);
-          if (raw) { const p = JSON.parse(raw); p.netDone = p.netDone || {}; return p; }
+          if (raw) {
+            const p = JSON.parse(raw);
+            p.netDone = p.netDone || {};
+            p.openPreview = p.openPreview || {};
+            p.priorityOrder = Array.isArray(p.priorityOrder) ? p.priorityOrder : [];
+            p.priorityLevel = p.priorityLevel || {};
+            return p;
+          }
         } catch (_) {}
         const dMap = { 11:'vie-11', 12:'sab-12', 13:'dom-13', 14:'lun-14', 15:'mar-15', 16:'mie-16', 17:'jue-17', 18:'vie-18', 19:'sab-19', 20:'dom-20', 21:'lun-21', 22:'mar-22', 23:'mie-23', 24:'jue-24', 25:'vie-25', 26:'sab-26', 27:'dom-27', 28:'lun-28', 29:'mar-29' };
-        const todayId = dMap[new Date().getDate()] || 'jue-17';
-        return { mode: 'hoy', activeDay: todayId, done: {}, netDone: {}, openPreview: {} };
+        const todayId = dMap[new Date().getDate()] || 'lun-21';
+        return { mode: 'hoy', activeDay: todayId, done: {}, netDone: {}, openPreview: {}, priorityOrder: [], priorityLevel: {} };
       }
 
       let state = loadState();
@@ -1269,10 +1398,53 @@
         { id: 'En espera', title: '⏸️ En espera', desc: 'En pausa o por límite', dot: '#d97706' },
         { id: 'Entregado', title: '✅ Entregado', desc: 'Bloque cerrado', dot: 'var(--muted)' }
       ];
-      const GROUP_COLORS = { 'VIDA EN ORDEN': 'var(--c1)', 'EducArte': 'var(--c2)', 'Motivación': 'var(--c3)', 'Arcoíris de Fe': 'var(--c5)' };
-      const FALLBACK_COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)'];
+      const GROUP_COLORS = {
+        'VIDA EN ORDEN': 'var(--c1)',
+        'Lectura Maestra': '#0891b2',
+        'EducArte': 'var(--c2)',
+        'Motivación': 'var(--c3)',
+        'Arcoíris de Fe': 'var(--c5)'
+      };
+      const FALLBACK_COLORS = ['var(--c1)', '#0891b2', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)'];
+      const PROJECT_LINKS = {
+        'lectura maestra': { url: 'https://drive.google.com/drive/folders/1fgpm_33XHuPSsnsjOTMaSPGeB8jn8djH', label: '📂 Carpeta Drive ↗' },
+        'vida en orden': { url: 'https://karocris-design.github.io/vida-en-orden/', label: '🌐 Abrir Web ↗' },
+        'motivación — reels': { url: 'https://app.notion.com/p/41b50601984a81fb8541d332868f0555', label: '📓 Notion Reels ↗' },
+        'educarte': { url: 'https://studio.youtube.com', label: '▶️ YouTube Studio ↗' }
+      };
+      const EXTRA_PROJECTS = [
+        {
+          proyecto: 'Lectura Maestra',
+          grupo: 'Lectura Maestra',
+          columna: 'Listo hoy',
+          avance: '90',
+          ultima_instruccion: 'Reconstruir Lectura Maestra Vol. 1 para Amazon KDP y Hotmart y preparar kit de marketing pasivo (Muestra gratis + Pines Pinterest V2)',
+          fecha: '20 dic 2026',
+          que_hicimos: 'Quedó listo todo Lectura Maestra Vol. 1 para venta pasiva en Drive: los PDFs finales de Alumno, Maestros/Padres y Kit de 10 Organizadores para Amazon KDP, las portadas, el Mega-Pack completo en ZIP para Hotmart, la Muestra Gratis y el Kit de Marketing Pasivo con Pines de Pinterest V2.',
+          que_sigue: 'Te quedaste justo en la fase de publicación (todo el material ya está terminado). Opciones sugeridas para seguir:\n1) Subir los 2 libros físicos (Alumno y Maestros/Padres) a Amazon KDP con la guía lista.\n2) Subir el Mega-Pack ZIP a Hotmart y activar afiliados.\n3) Publicar los Pines V2 en Pinterest apuntando a tu muestra gratis / página de venta.',
+          bloqueo: '',
+          notas: 'Carpeta en Drive: Lectura-Maestra-Vol1-Lanzamiento (todo listo para subir a KDP, Hotmart y Pinterest).'
+        }
+      ];
+      const DEFAULT_PRIORITY_ORDER = [
+        'VIDA EN ORDEN',
+        'Lectura Maestra',
+        'Motivación — Reels',
+        'Motivación — Carruseles',
+        'EducArte',
+        'Arcoíris de Fe'
+      ];
+      const DEFAULT_PRIORITY_LEVEL = {
+        'VIDA EN ORDEN': 'alta',
+        'Lectura Maestra': 'alta',
+        'Motivación — Reels': 'alta',
+        'Motivación — Carruseles': 'media',
+        'EducArte': 'media',
+        'Arcoíris de Fe': 'pausa'
+      };
+      const TARGET_PROJECTS = 10;
       let sheetRows = [];
-      let selectedGroup = 'Todos';
+      let selectedPrioFilter = 'todos';
       let lastSyncLabel = '';
 
       function saveState() {
@@ -1287,9 +1459,11 @@
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const remote = await res.json();
-          if (remote && (remote.done || remote.netDone)) {
+          if (remote && (remote.done || remote.netDone || remote.priorityOrder || remote.priorityLevel)) {
             state.done = remote.done || {};
             state.netDone = remote.netDone || {};
+            if (Array.isArray(remote.priorityOrder)) state.priorityOrder = remote.priorityOrder;
+            if (remote.priorityLevel && typeof remote.priorityLevel === 'object') state.priorityLevel = remote.priorityLevel;
             saveState();
             const hora = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
             cloudSyncLabel = '☁️ Sincronizado iPhone ↔ Mac · ' + hora;
@@ -1316,6 +1490,8 @@
           const payload = {
             done: state.done || {},
             netDone: state.netDone || {},
+            priorityOrder: state.priorityOrder || [],
+            priorityLevel: state.priorityLevel || {},
             updatedAt: new Date().toISOString()
           };
           const res = await fetch(FIREBASE_STATE_URL, {
@@ -1787,60 +1963,150 @@ ${esc(yt.tags)}</div>` : ''}
         return GROUP_COLORS[item.grupo] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length];
       }
 
-      function renderKanbanMode() {
-        const groups = ['Todos'];
-        sheetRows.forEach(r => { if (r.grupo && !groups.includes(r.grupo)) groups.push(r.grupo); });
-        const visible = selectedGroup === 'Todos' ? sheetRows : sheetRows.filter(r => r.grupo === selectedGroup);
+      function getMergedProjects() {
+        const list = (sheetRows || []).map(r => Object.assign({}, r));
+        const existingNames = new Set(list.map(r => String(r.proyecto || '').trim().toLowerCase()));
+        EXTRA_PROJECTS.forEach(ep => {
+          if (!existingNames.has(String(ep.proyecto || '').trim().toLowerCase())) {
+            list.push(Object.assign({}, ep));
+          }
+        });
+        return list;
+      }
 
-        const filtersHtml = groups.map(g =>
-          `<button type="button" data-group="${esc(g)}" class="chip ${g === selectedGroup ? 'active' : ''}">${esc(g)}</button>`
+      function getOrderedProjects() {
+        const all = getMergedProjects();
+        const savedOrder = Array.isArray(state.priorityOrder) && state.priorityOrder.length
+          ? state.priorityOrder
+          : DEFAULT_PRIORITY_ORDER;
+        const rankOf = (name) => {
+          const low = String(name || '').trim().toLowerCase();
+          const i = savedOrder.findIndex(x => String(x || '').trim().toLowerCase() === low);
+          return i === -1 ? 999 : i;
+        };
+        return all.slice().sort((a, b) => rankOf(a.proyecto) - rankOf(b.proyecto));
+      }
+
+      function getProjectLevel(name) {
+        const map = state.priorityLevel || {};
+        if (map[name]) return map[name];
+        const low = String(name || '').trim().toLowerCase();
+        for (const k of Object.keys(DEFAULT_PRIORITY_LEVEL)) {
+          if (k.toLowerCase() === low) return DEFAULT_PRIORITY_LEVEL[k];
+        }
+        return 'media';
+      }
+
+      function levelLabel(lvl) {
+        if (lvl === 'alta') return '🔥 Alta';
+        if (lvl === 'pausa') return '⏸️ Pausa';
+        return '⚡ Media';
+      }
+
+      function renderKanbanMode() {
+        const ordered = getOrderedProjects();
+        const counts = { todos: ordered.length, alta: 0, media: 0, pausa: 0 };
+        ordered.forEach(p => {
+          const lv = getProjectLevel(p.proyecto);
+          if (counts[lv] !== undefined) counts[lv]++;
+        });
+
+        const visible = selectedPrioFilter === 'todos'
+          ? ordered
+          : ordered.filter(p => getProjectLevel(p.proyecto) === selectedPrioFilter);
+
+        const filterDefs = [
+          { id: 'todos', label: `Todos (${counts.todos})` },
+          { id: 'alta', label: `🔥 Alta (${counts.alta})` },
+          { id: 'media', label: `⚡ Media (${counts.media})` },
+          { id: 'pausa', label: `⏸️ Pausa (${counts.pausa})` }
+        ];
+        const filtersHtml = filterDefs.map(f =>
+          `<button type="button" data-prio-filter="${f.id}" class="chip ${f.id === selectedPrioFilter ? 'active' : ''}">${esc(f.label)}</button>`
         ).join('');
 
-        const boardHtml = COLUMNS.map(col => {
-          const items = visible.filter(r => normalizeColumn(r.columna) === col.id);
-          const cardsHtml = items.length ? items.map((c, idx) => {
-            const pct = Math.max(0, Math.min(100, parseInt(c.avance, 10) || 0));
-            const color = pickColor(c, idx);
-            return `
-              <article class="card">
-                <div class="card-top">
-                  <div>
-                    <h3 class="card-name"><span class="dot" style="background:${color}"></span><span>${esc(c.proyecto)}</span></h3>
-                    <div class="card-date">${esc(c.fecha)}</div>
-                  </div>
-                  <div class="pct" style="color:${color}">${pct}%</div>
-                </div>
-                <div class="bar"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
-                <div class="box-inst"><div class="lbl">Último que pediste</div><p>${esc(c.ultima_instruccion)}</p></div>
-                ${c.bloqueo ? `<div class="box-warn"><b>Pausa:</b> ${esc(c.bloqueo)}</div>` : ''}
-                <div><div class="lbl">Qué hicimos</div><p class="txt">${esc(c.que_hicimos)}</p></div>
-                <div class="box-next"><div class="lbl">Qué sigue</div><p>${esc(c.que_sigue)}</p></div>
-              </article>
-            `;
-          }).join('') : `<div class="empty">Nada aquí por ahora</div>`;
-          return `
-            <section class="col">
-              <div class="col-head">
-                <div><h2 class="col-title"><span class="dot" style="background:${col.dot}"></span><span>${col.title}</span></h2><div class="col-desc">${col.desc}</div></div>
-                <span class="count">${items.length}</span>
-              </div>
-              ${cardsHtml}
-            </section>
-          `;
-        }).join('');
+        const remainingSlots = Math.max(0, TARGET_PROJECTS - ordered.length);
 
-        const withNotes = visible.filter(r => r.notas && r.notas.trim() !== '');
+        const listHtml = visible.length ? visible.map((c) => {
+          const globalIdx = ordered.findIndex(x => x.proyecto === c.proyecto);
+          const rank = globalIdx + 1;
+          const pct = Math.max(0, Math.min(100, parseInt(c.avance, 10) || 0));
+          const color = pickColor(c, globalIdx);
+          const lvl = getProjectLevel(c.proyecto);
+          const detailKey = 'prio_det_' + c.proyecto;
+          const isOpen = Boolean(state.openPreview[detailKey]);
+          const linkObj = PROJECT_LINKS[String(c.proyecto || '').trim().toLowerCase()] || null;
+          return `
+            <article class="prio-card">
+              <div class="prio-head">
+                <div class="prio-left">
+                  <span class="prio-rank ${rank <= 3 ? 'top3' : ''}">#${rank}</span>
+                  <div style="min-width:0;flex:1">
+                    <h3 class="card-name"><span class="dot" style="background:${color}"></span><span>${esc(c.proyecto)}</span></h3>
+                    <div class="card-date">Actualizado: ${esc(c.fecha || 'Reciente')} · Avance: <strong style="color:${color}">${pct}%</strong></div>
+                  </div>
+                </div>
+                <div class="prio-controls">
+                  <button type="button" class="prio-badge ${lvl}" data-prio-level="${esc(c.proyecto)}" title="Toca para cambiar prioridad">${levelLabel(lvl)}</button>
+                  <button type="button" class="move-btn" data-prio-move-up="${esc(c.proyecto)}" ${globalIdx <= 0 ? 'disabled' : ''} title="Subir prioridad">↑</button>
+                  <button type="button" class="move-btn" data-prio-move-down="${esc(c.proyecto)}" ${globalIdx >= ordered.length - 1 ? 'disabled' : ''} title="Bajar prioridad">↓</button>
+                </div>
+              </div>
+              <div class="bar"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
+              <div class="prio-grid">
+                <div class="prio-done-box">
+                  <div class="lbl">✅ Acción que se hizo</div>
+                  <p>${esc(c.que_hicimos || c.ultima_instruccion || 'Sin registro aún')}</p>
+                </div>
+                <div class="prio-next-box">
+                  <div class="lbl">👉 En qué te quedaste y opciones para seguir</div>
+                  <p>${esc(c.que_sigue || 'Definir siguiente paso')}</p>
+                </div>
+              </div>
+              ${c.bloqueo ? `<div class="box-warn"><b>Pausa / bloqueo:</b> ${esc(c.bloqueo)}</div>` : ''}
+              <div class="prio-foot">
+                <div class="btn-group">
+                  <button type="button" class="btn" data-toggle-prev="${esc(detailKey)}">${isOpen ? 'Ocultar detalles' : 'Ver detalles y notas'}</button>
+                  ${linkObj ? `<a href="${linkObj.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${esc(linkObj.label)}</a>` : ''}
+                </div>
+              </div>
+              ${isOpen ? `
+                <div class="prio-extra">
+                  <div><div class="lbl">Último que pediste</div><p class="txt">${esc(c.ultima_instruccion || '—')}</p></div>
+                  ${c.notas ? `<div><div class="lbl">Tus notas</div><p class="txt" style="white-space:pre-line">${esc(c.notas)}</p></div>` : ''}
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('') : `<div class="empty">No hay proyectos en este filtro.</div>`;
+
+        const withNotes = ordered.filter(r => r.notas && r.notas.trim() !== '');
         const notesHtml = withNotes.length ? withNotes.map((r, idx) => `
           <div class="note-card">
             <div class="card-name"><span class="dot" style="background:${pickColor(r, idx)}"></span><span>${esc(r.proyecto)}</span></div>
             <p class="note-text">${esc(r.notas)}</p>
           </div>
-        `).join('') : `<div class="empty">Sin notas en la hoja por ahora.</div>`;
+        `).join('') : `<div class="empty">Sin notas por ahora.</div>`;
 
         return `
+          <div class="prio-summary">
+            <div>
+              <div class="prio-summary-title">📋 Lista de Prioridades · ${ordered.length} de ${TARGET_PROJECTS} proyectos</div>
+              <div class="prio-summary-sub">Usa ↑ y ↓ para mover el orden o toca la etiqueta (🔥/⚡/⏸️). Se sincroniza entre tu iPhone y Mac.</div>
+            </div>
+            <a href="${SHEET_EDIT_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">➕ Agregar proyecto en Sheet ↗</a>
+          </div>
           <div class="filters">${filtersHtml}</div>
           <div class="layout">
-            <main class="board">${boardHtml}</main>
+            <main class="prio-list">
+              ${listHtml}
+              ${remainingSlots > 0 ? `
+                <div class="slots-box">
+                  <span>🎯 Meta: <b>${ordered.length} / ${TARGET_PROJECTS} proyectos</b> · Te quedan <b>${remainingSlots} espacios</b> listos para sumar nuevos proyectos.</span>
+                  <a href="${SHEET_EDIT_URL}" target="_blank" rel="noopener noreferrer" class="btn">Abrir Google Sheet ↗</a>
+                </div>
+              ` : ''}
+            </main>
             <aside class="notes-panel">
               <div class="col-head">
                 <div><h2 class="col-title">📝 Mis notas</h2><div class="col-desc">${esc(lastSyncLabel || 'Google Sheet')}</div></div>
@@ -1863,7 +2129,7 @@ ${esc(yt.tags)}</div>` : ''}
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <div class="mode-tabs">
                 <button type="button" data-mode="hoy" class="mode-tab ${state.mode === 'hoy' ? 'active' : ''}">📅 Hoy</button>
-                <button type="button" data-mode="kanban" class="mode-tab ${state.mode === 'kanban' ? 'active' : ''}">📊 Tablero</button>
+                <button type="button" data-mode="kanban" class="mode-tab ${state.mode === 'kanban' ? 'active' : ''}">📋 Prioridades</button>
               </div>
               <button type="button" id="btn-sync-all" class="btn">↻</button>
             </div>
@@ -2020,8 +2286,41 @@ ${esc(yt.tags)}</div>` : ''}
             if (r) copyText(r.primerComentario || '', '1er comentario de Reel copiado');
           });
         });
-        document.querySelectorAll('[data-group]').forEach(btn => {
-          btn.addEventListener('click', () => { selectedGroup = btn.dataset.group; render(); });
+        document.querySelectorAll('[data-prio-filter]').forEach(btn => {
+          btn.addEventListener('click', () => { selectedPrioFilter = btn.dataset.prioFilter; render(); });
+        });
+        document.querySelectorAll('[data-prio-level]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.prioLevel;
+            const cur = getProjectLevel(name);
+            const next = cur === 'alta' ? 'media' : (cur === 'media' ? 'pausa' : 'alta');
+            state.priorityLevel = state.priorityLevel || {};
+            state.priorityLevel[name] = next;
+            saveState();
+            scheduleCloudSave();
+            render();
+            showToast(name + ' → ' + levelLabel(next));
+          });
+        });
+        const movePrio = (name, dir) => {
+          const names = getOrderedProjects().map(p => p.proyecto);
+          const idx = names.indexOf(name);
+          const target = idx + dir;
+          if (idx < 0 || target < 0 || target >= names.length) return;
+          const tmp = names[idx];
+          names[idx] = names[target];
+          names[target] = tmp;
+          state.priorityOrder = names;
+          saveState();
+          scheduleCloudSave();
+          render();
+          showToast(name + ' → #' + (target + 1));
+        };
+        document.querySelectorAll('[data-prio-move-up]').forEach(btn => {
+          btn.addEventListener('click', () => movePrio(btn.dataset.prioMoveUp, -1));
+        });
+        document.querySelectorAll('[data-prio-move-down]').forEach(btn => {
+          btn.addEventListener('click', () => movePrio(btn.dataset.prioMoveDown, 1));
         });
       }
 
