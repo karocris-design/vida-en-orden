@@ -413,6 +413,8 @@
     }
     .prio-next-box .lbl { color: var(--accent); }
     .prio-done-box p, .prio-next-box p { margin: 0; font-size: 13px; line-height: 1.45; white-space: pre-line; color: var(--fg); }
+    .prio-bullets { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; line-height: 1.42; color: var(--fg); }
+    .prio-bullets li { padding-left: 2px; }
     .prio-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .prio-extra {
       background: var(--card-inner);
@@ -1401,6 +1403,7 @@
       const GROUP_COLORS = {
         'VIDA EN ORDEN': 'var(--c1)',
         'Lectura Maestra': '#0891b2',
+        'Bitácoras de la NEM': '#0d9488',
         'EducArte': 'var(--c2)',
         'Motivación': 'var(--c3)',
         'Arcoíris de Fe': 'var(--c5)'
@@ -1408,6 +1411,7 @@
       const FALLBACK_COLORS = ['var(--c1)', '#0891b2', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)'];
       const PROJECT_LINKS = {
         'lectura maestra': { url: 'https://drive.google.com/drive/folders/1fgpm_33XHuPSsnsjOTMaSPGeB8jn8djH', label: '📂 Carpeta Drive ↗' },
+        'bitácoras de la nem': { url: 'https://karocris-design.github.io/bitacora-docente-artes-2026-2027/', label: '🏫 Abrir Bitácora ↗' },
         'vida en orden': { url: 'https://karocris-design.github.io/vida-en-orden/', label: '🌐 Abrir Web ↗' },
         'motivación — reels': { url: 'https://app.notion.com/p/41b50601984a81fb8541d332868f0555', label: '📓 Notion Reels ↗' },
         'educarte': { url: 'https://studio.youtube.com', label: '▶️ YouTube Studio ↗' }
@@ -1424,6 +1428,18 @@
           que_sigue: 'Te quedaste justo en la fase de publicación (todo el material ya está terminado). Opciones sugeridas para seguir:\n1) Subir los 2 libros físicos (Alumno y Maestros/Padres) a Amazon KDP con la guía lista.\n2) Subir el Mega-Pack ZIP a Hotmart y activar afiliados.\n3) Publicar los Pines V2 en Pinterest apuntando a tu muestra gratis / página de venta.',
           bloqueo: '',
           notas: 'Carpeta en Drive: Lectura-Maestra-Vol1-Lanzamiento (todo listo para subir a KDP, Hotmart y Pinterest).'
+        },
+        {
+          proyecto: 'Bitácoras de la NEM',
+          grupo: 'Bitácoras de la NEM',
+          columna: 'Listo hoy',
+          avance: '95',
+          ultima_instruccion: 'Actualizar íconos y diseño Bitácora Escolar con horario real, clase en curso y sincronización entre Mac y iPhone',
+          fecha: '16 dic 2026',
+          que_hicimos: 'App web funcionando para grupos 1° A–F y 2° A–D sincronizada con Google Sheets.\nRegistro rápido de avances, incidencias y acciones positivas (con fecha y hora).\nHorario semanal real con clase en curso, vista "Todos los registros" y barra móvil.\nÍconos actualizados y lista para usar como app en la pantalla de inicio de Mac y iPhone.',
+          que_sigue: 'Sugerencia principal: usarla en clase real una semana completa y guardar evidencia lista para tu cierre NEM.\nActivar el filtro rápido o resumen por grupo para sacar reportes de evaluación en 1 clic.\nConfirmar que la sincronización Mac ↔ iPhone siga limpia al agregar registros nuevos.',
+          bloqueo: '',
+          notas: 'App en vivo para Artes Visuales 2026–2027 (grupos 1° A–F y 2° A–D). Lista para usar en escuela y convertirla en reporte trimestral NEM.'
         }
       ];
       const DEFAULT_PRIORITY_ORDER = [
@@ -1431,6 +1447,7 @@
         'Lectura Maestra',
         'Motivación — Reels',
         'Motivación — Carruseles',
+        'Bitácoras de la NEM',
         'EducArte',
         'Arcoíris de Fe'
       ];
@@ -1439,6 +1456,7 @@
         'Lectura Maestra': 'alta',
         'Motivación — Reels': 'alta',
         'Motivación — Carruseles': 'media',
+        'Bitácoras de la NEM': 'media',
         'EducArte': 'media',
         'Arcoíris de Fe': 'pausa'
       };
@@ -2003,6 +2021,23 @@ ${esc(yt.tags)}</div>` : ''}
         return '⚡ Media';
       }
 
+      function renderBullets(text, fallback) {
+        const raw = String(text || fallback || '').trim();
+        if (!raw) return '<p>—</p>';
+        let parts = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        if (parts.length === 1) {
+          // Split numbered items like "1) ... 2) ..." or sentences cleanly into bullets
+          if (/(?:^|\s)\d+[\)\.]\s+/.test(raw)) {
+            parts = raw.split(/(?=\b\d+[\)\.]\s+)/).map(s => s.trim()).filter(Boolean);
+          } else {
+            parts = raw.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ¡¿])/).map(s => s.trim()).filter(Boolean);
+          }
+        }
+        const cleaned = parts.map(p => p.replace(/^[•\-\*]\s+/, '').trim()).filter(Boolean);
+        if (!cleaned.length) return '<p>—</p>';
+        return `<ul class="prio-bullets">${cleaned.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+      }
+
       function renderKanbanMode() {
         const ordered = getOrderedProjects();
         const counts = { todos: ordered.length, alta: 0, media: 0, pausa: 0 };
@@ -2056,11 +2091,11 @@ ${esc(yt.tags)}</div>` : ''}
               <div class="prio-grid">
                 <div class="prio-done-box">
                   <div class="lbl">✅ Acción que se hizo</div>
-                  <p>${esc(c.que_hicimos || c.ultima_instruccion || 'Sin registro aún')}</p>
+                  ${renderBullets(c.que_hicimos || c.ultima_instruccion, 'Sin registro aún')}
                 </div>
                 <div class="prio-next-box">
                   <div class="lbl">👉 En qué te quedaste y opciones para seguir</div>
-                  <p>${esc(c.que_sigue || 'Definir siguiente paso')}</p>
+                  ${renderBullets(c.que_sigue, 'Definir siguiente paso')}
                 </div>
               </div>
               ${c.bloqueo ? `<div class="box-warn"><b>Pausa / bloqueo:</b> ${esc(c.bloqueo)}</div>` : ''}
