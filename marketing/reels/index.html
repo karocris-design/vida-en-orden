@@ -313,6 +313,7 @@
 
     <div class="filters">
       <button class="filter-btn active" data-filter="all">Todos (<span id="count-all">0</span>)</button>
+      <button class="filter-btn" data-filter="lote5">🔥 Lote 5 · 80/20 Autoridad (17–20)</button>
       <button class="filter-btn" data-filter="master">★ Video Maestro 60s</button>
       <button class="filter-btn" data-filter="lote4">✨ Lote 4 · Historias (13–16)</button>
       <button class="filter-btn" data-filter="lote1">Lote 1 (01–04)</button>
@@ -357,7 +358,7 @@
 
     function ytTitle(reel) {
       const clean = `${reel.hookTop} ${reel.hookTurn}`.replace(/\s+/g, ' ').trim();
-      return clean.length <= 70 ? clean : reel.hookTurn;
+      return clean.length <= 55 ? clean : reel.hookTurn;
     }
 
     function escapeHtml(s) {
@@ -369,6 +370,7 @@
 
     function render() {
       const items = allReels.filter((r, idx) => {
+        if (currentFilter === 'lote5') return r.template === 'authority';
         if (currentFilter === 'master') return r.template === 'master';
         if (currentFilter === 'lote4') return r.template === 'story';
         if (currentFilter === 'lote1') return !r.template && idx < 4;
@@ -377,9 +379,10 @@
         return true;
       });
 
-      // Pin Master Reel + Lote 4 Historias first when viewing "all"
+      // Pin Lote 5 (80/20 Autoridad) + Master Reel + Lote 4 Historias first when viewing "all"
       const ordered = currentFilter === 'all'
         ? [
+            ...items.filter((r) => r.template === 'authority'),
             ...items.filter((r) => r.template === 'master'),
             ...items.filter((r) => r.template === 'story'),
             ...items.filter((r) => !r.template),
@@ -388,20 +391,25 @@
 
       listEl.innerHTML = ordered.map((reel) => {
         const idx = allReels.indexOf(reel);
+        const isAuth = reel.template === 'authority';
         const isMaster = reel.template === 'master';
         const isStory = reel.template === 'story';
         const num = idx + 1;
         const numPad = String(num).padStart(2, '0');
-        const isSales = isMaster || isStory || num >= 5;
-        const storyNum = reel.outputFile ? reel.outputFile.slice(0, 2) : numPad;
-        const badgeText = isMaster
-          ? '★ Video Maestro 60s'
-          : (isStory
-            ? `✨ Lote 4 · Historia #${storyNum}`
-            : (num >= 9 ? `Lote 3 · Cierre #${numPad}` : (num >= 5 ? `Lote 2 · Venta #${numPad}` : `Lote 1 · Test #${numPad}`)));
-        const thumbSrc = isStory && reel.sceneHookImage ? reel.sceneHookImage : reel.demoImage;
+        const isSales = isAuth || isMaster || isStory || num >= 5;
+        const fileNum = reel.outputFile ? reel.outputFile.slice(0, 2) : numPad;
+        const badgeText = isAuth
+          ? `🔥 Lote 5 · 80/20 #${fileNum}`
+          : (isMaster
+            ? '★ Video Maestro 60s'
+            : (isStory
+              ? `✨ Lote 4 · Historia #${fileNum}`
+              : (num >= 9 ? `Lote 3 · Cierre #${numPad}` : (num >= 5 ? `Lote 2 · Venta #${numPad}` : `Lote 1 · Test #${numPad}`))));
+        const thumbSrc = isAuth && reel.heroImage
+          ? reel.heroImage
+          : (isStory && reel.sceneHookImage ? reel.sceneHookImage : reel.demoImage);
         return `
-          <article class="card" ${(isMaster || isStory) ? 'style="border: 2px solid var(--primary);"' : ''}>
+          <article class="card" ${(isAuth || isMaster || isStory) ? 'style="border: 2px solid var(--primary);"' : ''}>
             <div class="card-head">
               <img class="thumb" src="./public/${escapeHtml(thumbSrc)}" alt="${escapeHtml(reel.demoLabel)}" loading="lazy" />
               <div style="flex:1; min-width:0;">
