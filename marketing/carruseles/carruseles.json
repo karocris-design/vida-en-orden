@@ -1524,6 +1524,255 @@
       "primerComentarioIG": "Para tu próximo día pesado, ¿cuál de los 3 Planes B de 60 segundos vas a aplicar primero: bajar 3 pendientes, anotar 1 gasto o recoger 5 objetos? 👇 Prueba el Día 1 gratis (sin cuenta) aquí: https://linktr.ee/VidaOrden",
       "pinterestTitle": "Plan B de 60 segundos: cómo mantener tus hábitos en días pesados sin abandonar",
       "pinterestDesc": "Guía práctica con 4 ejemplos reales de Plan B (Mente, Dinero, Energía y Orden) para sostener tu semana sin estrés."
+    },
+    {
+      "id": "23-reto-10s-errores-agenda",
+      "numero": "23",
+      "pilar": "80/20 Autoridad · Micro-Desafío 10 s",
+      "accentDim": "tiempo",
+      "coverImage": "assets/comic-09/slide-01.jpg",
+      "conceptImage": "assets/bg-calma-sage.jpg",
+      "titulo": "Reto de 10 segundos: encuentra los 3 errores de esta agenda que hacen que truene el miércoles",
+      "captionIG": "Reto rápido de 10 segundos antes de deslizar: mira esta agenda típica de lunes y detecta los 3 errores invisibles que hacen que casi todo el mundo abandone el miércoles.\n\nNo es falta de fuerza de voluntad: es diseñar tu semana para un día perfecto que casi nunca existe.\n\n📌 Guarda este carrusel para corregir tu lista de mañana en 2 minutos.\n📩 Envíalo por DM a quien siempre empieza motivado el lunes y truena a mitad de semana.\n👉 Si quieres ver en 3 minutos qué área te está frenando hoy (Energía, Mente, Tiempo, Dinero o Hábitos), haz tu Test V.I.D.A. gratis (sin crear cuenta ni correo) en @vida.orden · linktr.ee/VidaOrden.\n\n#vidaenorden #organizarmidia #ordenmental #habitosreales #productividadreal #menosruidomasvida",
+      "hashtags": "#vidaenorden #organizarmidia #ordenmental #habitosreales #productividadreal #menosruidomasvida",
+      "slides": [
+        {
+          "type": "cover",
+          "image": "assets/comic-09/slide-01.jpg",
+          "eyebrow": "Reto visual · 10 segundos",
+          "headline": "Encuentra los 3 errores",
+          "highlight": "que hacen que tu agenda truene el miércoles",
+          "subtitle": "Mira la siguiente lámina durante 10 segundos antes de ver la respuesta."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "⏱️ Reto activo · Mira esta lista real de lunes",
+          "headline": "¿Qué está mal en esta **agenda «perfecta»**?",
+          "sub": "Lunes de Mateo (100% real). ==Encuentra 3 fallas== antes de deslizar:",
+          "bullets": [
+            "6:00 am gym + leer 40 min + meditar + cocinar sano",
+            "Lista de 14 pendientes «urgentes» para el mismo martes",
+            "Cero plan para cuando hay tráfico, junta extra o cansancio"
+          ],
+          "closing": "¿Ya ubicaste los 3 errores? Desliza para comprobar →"
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Error #1 y #2 · Por qué te agotas a las 4 pm",
+          "headline": "Todo es «urgente» y **no cabe en un día real**",
+          "sub": "Cuando pones 14 tareas, tu cerebro entra en alerta y ==no termina ninguna==.",
+          "bullets": [
+            "Error #1: Apilar 4 hábitos nuevos a la vez (dura máximo 48 horas)",
+            "Error #2: No elegir 1 sola prioridad real antes de abrir WhatsApp",
+            "Ajuste real: 1 sola prioridad grande + máximo 2 secundarias"
+          ],
+          "closing": "Menos lista = más avance real y cero agotamiento mental."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Error #3 · El que mata tu mes entero",
+          "headline": "Tienes Plan A… pero **cero Plan B de 60 seg**",
+          "sub": "El miércoles con tráfico no falla tu carácter: ==falla tu diseño==.",
+          "bullets": [
+            "Si tu rutina es «todo o nada», 1 mal día te hace abandonar 2 semanas",
+            "Con un Plan B de 60 segundos mantienes tu racha viva sin culpa",
+            "Ejemplo: en vez de 30 min de planeación → bajas solo 3 pendientes"
+          ],
+          "closing": "Constancia real es no caer al 0% en los días pesados."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Checklist guardable · Corrige tu semana hoy",
+          "headline": "Tu nueva regla de **3 filtros**",
+          "sub": "Antes de cerrar tu día hoy, pásale estos ==3 filtros== a mañana:",
+          "bullets": [
+            "1) ¿Cuál es la ÚNICA prioridad que sí o sí mueve mi día?",
+            "2) ¿Quité al menos 3 cosas que no son urgentes hoy?",
+            "3) ¿Cuál es mi Plan B de 60 segundos si llego fundido?"
+          ],
+          "closing": "Guarda esta lámina y aplícala mañana en 2 minutos."
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-06.jpg",
+          "leftText": "¿Quieres ver cuál de tus 5 áreas te frena hoy? Haz el **Test V.I.D.A. gratis** (3 min, sin correo).",
+          "highlightCta": "linktr.ee/VidaOrden · Test gratis",
+          "rightText": "¡Voy directo a ver mi gráfica!",
+          "leftTop": 115,
+          "rightTop": 245,
+          "leftSize": 37,
+          "rightSize": 42
+        }
+      ],
+      "primerComentarioIG": "¿Cuántos de los 3 errores encontraste antes de deslizar: 1–2 o los 3 completos? 👇 Descubre qué área te está drenando hoy con el Test V.I.D.A. gratis (3 min, sin correo): https://linktr.ee/VidaOrden",
+      "pinterestTitle": "3 errores de tu agenda que hacen que abandones el miércoles (y cómo corregirlos)",
+      "pinterestDesc": "Reto práctico para organizar tu día sin estresarte: 3 filtros simples + Plan B de 60 segundos para mantener constancia real."
+    },
+    {
+      "id": "24-mockup-cuaderno-dia1",
+      "numero": "24",
+      "pilar": "80/20 Autoridad · Mockup Día 1 Real",
+      "accentDim": "mente",
+      "coverImage": "assets/mockup-cuaderno-dia1.jpg",
+      "conceptImage": "assets/bg-pausa-warm.jpg",
+      "titulo": "Así se ve tu Día 1 real sobre la mesa (solo 3 casillas y 10 minutos)",
+      "captionIG": "No necesitas una agenda cara de 200 páginas ni una app llena de notificaciones para sentir calma mental.\n\nAsí se ve un Día 1 real que sí puedes sostener con trabajo, tráfico y pendientes encima: solo 3 casillas claras sobre la mesa (o en tu celular) que te toman menos de 10 minutos.\n\nDesliza para copiar las 3 casillas exactas en tu libreta mañana — y conocer los 2 recursos gratis que puedes abrir hoy mismo sin crear cuenta ni dejar correo.\n\n📌 Guárdalo para armar tu hoja del Día 1 mañana con tu café.\n📩 Envíalo a quien quiere ordenarse sin estresarse.\n👉 Abre el Día 1 y el Test V.I.D.A. gratis en @vida.orden · linktr.ee/VidaOrden.\n\n#vidaenorden #organizarmidia #ordenmental #habitosreales #descargamental #menosruidomasvida",
+      "hashtags": "#vidaenorden #organizarmidia #ordenmental #habitosreales #descargamental #menosruidomasvida",
+      "slides": [
+        {
+          "type": "cover",
+          "image": "assets/mockup-cuaderno-dia1.jpg",
+          "eyebrow": "Día 1 real · Sin estrés",
+          "headline": "Así se ve tu Día 1",
+          "highlight": "en solo 3 casillas y 10 minutos",
+          "subtitle": "Cero agendas eternas. Cero rutinas de 5 am. Solo calma práctica."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Casilla 1 · 3 minutos reales",
+          "headline": "**Descarga mental** (saca el ruido)",
+          "sub": "Antes de hacer planes, vacía todo lo que te da vueltas en la cabeza.",
+          "bullets": [
+            "Pon un temporizador de ==3 minutos exactos==",
+            "Anota sin orden todo lo que traes pendiente (pagos, mensajes, tareas)",
+            "Efecto inmediato: baja la ansiedad por miedo a olvidar algo"
+          ],
+          "closing": "Tu cabeza no es bodega: en papel pesa la mitad."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Casilla 2 · 1 minuto real",
+          "headline": "Elige **1 sola prioridad** para hoy",
+          "sub": "Mira tu descarga y encierra en un círculo ==lo único que sí importa hoy==.",
+          "bullets": [
+            "No 8 tareas «importantes»: solo 1 que te dé alivio al terminarla",
+            "Hazla (o avánzala 20 min) antes de abrir redes o WhatsApp",
+            "Todo lo demás pasa a ser extra, nunca culpa"
+          ],
+          "closing": "Avanzar en 1 cosa real vale más que picar 12 a medias."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Casilla 3 · 60 segundos",
+          "headline": "Define tu **Plan B de 60 seg**",
+          "sub": "Tu seguro anti-abandono para cuando el día se complica de golpe.",
+          "bullets": [
+            "Si hoy te da el tiempo → haces tus 10 minutos completos",
+            "Si hoy llegas fundido → haces solo ==1 micro-acción de 60 seg==",
+            "Mantienes tu constancia viva sin empezar de cero cada lunes"
+          ],
+          "closing": "El sistema se adapta a tu vida real, no al revés."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "2 Regalos gratis abiertos hoy (sin correo)",
+          "headline": "Pruébalo en tu celular **en 1 toque**",
+          "sub": "No te pedimos correo ni tarjeta. Entras directo y los usas hoy:",
+          "bullets": [
+            "Regalo 1: ==Test V.I.D.A. de 3 min== (gráfica de tus 5 áreas al instante)",
+            "Regalo 2: ==Día 1 interactivo abierto== (Temporizador 3 min + Plan B)",
+            "En 10 minutos sientes la diferencia real en tu cabeza"
+          ],
+          "closing": "Guarda esta lámina y pruébalo hoy mismo."
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-05.jpg",
+          "leftText": "Tus 2 regalos (Test V.I.D.A. + Día 1 interactivo) están abiertos gratis en **@vida.orden**.",
+          "highlightCta": "linktr.ee/VidaOrden · Sin correo",
+          "rightText": "¡Voy a probar el Día 1 con mi café!",
+          "leftTop": 110,
+          "rightTop": 245,
+          "leftSize": 37,
+          "rightSize": 40
+        }
+      ],
+      "primerComentarioIG": "Si hoy abrieras tu cuaderno del Día 1 con un café, ¿qué casilla te daría más paz primero: vaciar tu mente en 3 min o elegir 1 sola prioridad? 👇 Abre el Día 1 y Test gratis (sin correo): https://linktr.ee/VidaOrden",
+      "pinterestTitle": "Día 1 para organizar tu mente en 10 minutos (Descarga mental + 1 prioridad + Plan B)",
+      "pinterestDesc": "Plantilla práctica de 3 casillas para ordenar tu día sin estresarte. Incluye acceso gratis al Test V.I.D.A. y Día 1 interactivo."
+    },
+    {
+      "id": "25-antiguru-datos-test-vida",
+      "numero": "25",
+      "pilar": "80/20 Autoridad · Anti-Gurú + Datos Reales",
+      "accentDim": "energia",
+      "coverImage": "assets/comic-09/slide-03.jpg",
+      "conceptImage": "assets/bg-calma-sage.jpg",
+      "titulo": "Los gurús te dicen que madrugues a las 5 am. Nuestros datos reales dicen otra cosa.",
+      "captionIG": "En redes todo mundo te grita que te falta disciplina, baños de agua helada y levantarte a las 5 am.\n\nPero cuando analizamos las respuestas reales (y anónimas) de las personas que han hecho nuestro Test V.I.D.A., salió una verdad mucho más humana:\n\n• 63% solo quiere ordenar su día sin estresarse.\n• 25% llega cansado, pero listo para empezar poco a poco.\n• El área más baja NO es disciplina: es Energía (2.5/5) y Mente saturada (2.5/5).\n\n📌 Guárdalo para dejar de culparte por no encajar en rutinas imposibles.\n📩 Envíalo a quien se siente culpable por llegar agotado al final del día.\n👉 Descubre cuál es tu área más baja hoy con el Test V.I.D.A. gratis (3 min, sin correo) en @vida.orden · linktr.ee/VidaOrden.\n\n#vidaenorden #ordenmental #productividadreal #cansanciomental #organizarmidia #menosruidomasvida",
+      "hashtags": "#vidaenorden #ordenmental #productividadreal #cansanciomental #organizarmidia #menosruidomasvida",
+      "slides": [
+        {
+          "type": "cover",
+          "image": "assets/comic-09/slide-03.jpg",
+          "eyebrow": "Anti-Gurú · Datos reales",
+          "headline": "No te falta madrugar a las 5 am.",
+          "highlight": "Esto dicen los datos reales",
+          "subtitle": "Lo que descubrimos al analizar las respuestas del Test V.I.D.A."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Dato real #1 · Qué busca la mayoría",
+          "headline": "**63%** solo quiere ordenar su día **sin estresarse**",
+          "sub": "Nadie quiere otra lista militar de 20 tareas que genere más culpa.",
+          "bullets": [
+            "63% eligió: ==«Con ganas de ordenar mi día sin estresarme»==",
+            "25% eligió: «Cansado, pero listo para empezar poco a poco»",
+            "Conclusión: la gente no busca perfección, busca respiro real"
+          ],
+          "closing": "Si un sistema te estresa más de lo que te calma, no sirve."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Dato real #2 · Dónde está el freno real",
+          "headline": "El área más baja **NO es disciplina**",
+          "sub": "Al evaluar las 5 áreas del 1 al 5, ==dos áreas jalaron todo hacia abajo==:",
+          "bullets": [
+            "Energía física y mental: 2.51 / 5 (la más baja de todas)",
+            "Mente saturada de pendientes: 2.53 / 5 (casi empatada)",
+            "Por eso «echarle más ganas» nunca resuelve el problema de raíz"
+          ],
+          "closing": "Sin energía y con la cabeza llena, cualquier rutina se cae."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Verdad incómoda · Anti-Gurú",
+          "headline": "Dormir mal para **levantarte a las 5 am** empeora todo",
+          "sub": "Si tu área más baja es Energía, quitarte sueño solo ==dispara el caos==.",
+          "bullets": [
+            "Menos sueño = menos foco a las 2 pm = más gastos por cansancio",
+            "Primero se baja el ruido mental (3 min) y se protege tu pila",
+            "Después, con cabeza fresca, el orden y el ahorro fluyen solos"
+          ],
+          "closing": "Orden real es trabajar con tu energía, no contra ella."
+        },
+        {
+          "type": "grid",
+          "eyebrow": "Por dónde empezar hoy (en 3 minutos)",
+          "headline": "No adivines: **mide tus 5 áreas** hoy",
+          "sub": "Ver tu gráfica en pantalla cambia todo porque sabes ==qué arreglar primero==.",
+          "bullets": [
+            "Evalúas Mente, Tiempo, Energía, Dinero y Hábitos en 3 minutos",
+            "100% gratis, sin crear cuenta y sin dejar tu correo",
+            "Te llevas tu radar + primer paso concreto según tu área más baja"
+          ],
+          "closing": "Guarda esta lámina y mide tu punto de partida hoy."
+        },
+        {
+          "type": "comic",
+          "image": "assets/comic-09/slide-04.jpg",
+          "leftText": "¿Cuál de las 5 áreas crees que te saldrá más baja hoy? Haz el **Test V.I.D.A. gratis** en 3 min.",
+          "highlightCta": "linktr.ee/VidaOrden · Sin correo",
+          "rightText": "Seguro me sale Energía o Mente… ¡voy a hacerlo!",
+          "leftTop": 110,
+          "rightTop": 240,
+          "leftSize": 37,
+          "rightSize": 39
+        }
+      ],
+      "primerComentarioIG": "Antes de hacer el test, ¿cuál de estas dos áreas sientes más baja hoy: tu Energía o tu Mente saturada de pendientes? 👇 Haz el Test V.I.D.A. gratis (3 min, sin correo): https://linktr.ee/VidaOrden",
+      "pinterestTitle": "Por qué no necesitas levantarte a las 5 am para organizar tu día (Datos reales)",
+      "pinterestDesc": "63% busca ordenar su día sin estresarse y el área más baja es Energía (2.5/5). Haz gratis tu Test V.I.D.A. de 3 minutos sin correo."
     }
   ]
 }

@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { VidaReel, type VidaReelProps } from "./VidaReel";
 import { MasterReel, type MasterReelProps } from "./MasterReel";
 import { StoryReel, type StoryReelProps } from "./StoryReel";
+import { AuthorityReel, type AuthorityReelProps } from "./AuthorityReel";
 import data from "./reels.json";
 import rawTimings from "./voice-timings.json";
 
@@ -49,6 +50,49 @@ export const RemotionRoot: React.FC = () => {
               width={1080}
               height={1920}
               defaultProps={masterProps}
+            />
+          );
+        }
+
+        if (r.template === "authority") {
+          const durationInFrames = hasAudio
+            ? Math.max(675, Math.ceil((audioDur + 0.5) * 30))
+            : 675;
+          const authProps: AuthorityReelProps = {
+            id: r.id,
+            mode: r.mode || "authority",
+            formatTag: r.formatTag || "Autoridad · VIDA EN ORDEN",
+            heroImage: r.heroImage || "story/slide-01.jpg",
+            secondaryImage: r.secondaryImage || "story/slide-02.jpg",
+            hookTop: r.hookTop,
+            hookHighlight: r.hookHighlight || r.hookTurn,
+            hookSub: r.hookSub || "",
+            sectionTitle: r.sectionTitle || "",
+            cards: r.cards || [],
+            revealPunchline: r.revealPunchline || "",
+            demoImage: r.demoImage || "demos/demo-test-radar.png",
+            demoLabel: r.demoLabel || "Test V.I.D.A. · Gratis",
+            bridgeTitle: r.bridgeTitle || "",
+            bridgeSub: r.bridgeSub || "",
+            ctaHeadline: r.ctaHeadline,
+            ctaSub: r.ctaSub,
+            ctaButton: r.ctaButton || "Haz tu Test V.I.D.A. gratis",
+            audioFile: r.audioFile,
+            hasAudio,
+            brandName: brand.name,
+            brandHandle: brand.handle,
+            linkLabel: brand.linkLabel,
+          };
+          return (
+            <Composition
+              key={r.id}
+              id={r.id}
+              component={AuthorityReel}
+              durationInFrames={durationInFrames}
+              fps={30}
+              width={1080}
+              height={1920}
+              defaultProps={authProps}
             />
           );
         }
